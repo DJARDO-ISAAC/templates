@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const TEMPLATES = join(ROOT, 'templates')
@@ -91,6 +91,14 @@ export async function copyStatic(slug) {
   if (existsSync(join(src, 'assets'))) {
     await rm(join(out, 'assets'), { recursive: true, force: true })
     await cp(join(src, 'assets'), join(out, 'assets'), { recursive: true, filter: (p) => !p.endsWith('.gitkeep') })
+  }
+
+  // Optional per-template build step: prerender.mjs default-exports ({ src, out }) => void and may rewrite the
+  // copied pages in out/ (e.g. fill content from assets/data/*.json). It is not copied into the build.
+  const prerender = join(src, 'prerender.mjs')
+  if (existsSync(prerender)) {
+    const { default: run } = await import(`${pathToFileURL(prerender).href}?v=${Date.now()}`)
+    await run({ src, out })
   }
 }
 

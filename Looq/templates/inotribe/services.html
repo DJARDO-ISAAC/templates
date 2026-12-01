@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="./assets/images/logo-color.png">
   <link rel="preload" href="./assets/fonts/google-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/google-sans-flex-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+  <link rel="preload" href="./assets/fonts/tabler-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/main.js" defer></script>
 </head>
@@ -24,7 +24,7 @@
           <div class="grid gap-6"><h1 class="h-page" id="services-title">Services Built Around<br><span class="gold">The Problem, Not The Template</span></h1></div>
           <p class="lede lg:text-right">Founded by engineers who've built for financial institutions and governments, we deliver systems engineered for scale from day one.</p>
         </div>
-        <div class="tile mt-12 h-[clamp(200px,28vw,380px)]"><img class="object-[center_62%]" src="./assets/images/services-hero.jpg" alt="A team of developers working together at computers in an open office" width="2000" height="1333"></div>
+        <div class="tile mt-12 h-[clamp(200px,28vw,380px)]"><img class="object-[center_62%]" src="./assets/images/services-hero.jpg" srcset="./assets/images/services-hero-800.jpg 800w, ./assets/images/services-hero-1200.jpg 1200w, ./assets/images/services-hero.jpg 2000w" sizes="(min-width: 1340px) 1240px, calc(100vw - 40px)" alt="A team of developers working together at computers in an open office" width="2000" height="1333" fetchpriority="high"></div>
       </div>
     </section>
 
@@ -36,19 +36,19 @@
         </div>
         <div class="mt-12 grid gap-4 md:grid-cols-[1.6fr_1fr] md:grid-rows-[340px_420px]">
           <a class="tile tile-shade flex min-h-[320px] items-end p-8" href="work#data-warehouse" data-reveal>
-            <img src="./assets/images/case-data-warehouse.jpg" alt="Long rows of server cabinets in a warehouse-scale data hall" loading="lazy">
+            <img src="./assets/images/case-data-warehouse.jpg" srcset="./assets/images/case-data-warehouse-800.jpg 800w, ./assets/images/case-data-warehouse-1200.jpg 1200w, ./assets/images/case-data-warehouse.jpg 1600w" sizes="(min-width: 768px) 760px, calc(100vw - 40px)" alt="Long rows of server cabinets in a warehouse-scale data hall" loading="lazy">
             <div class="tile-body grid gap-2"><h3 class="h-card text-2xl">Data Warehouse Migration</h3><p>Consolidating financial data behind one API.</p></div>
           </a>
           <a class="tile tile-shade flex min-h-[260px] items-end p-8" href="work#distributed-systems" data-reveal>
-            <img src="./assets/images/case-distributed.jpg" alt="Dozens of network cables fanning out from a switch" loading="lazy" width="1600" height="1066">
+            <img src="./assets/images/case-distributed.jpg" srcset="./assets/images/case-distributed-800.jpg 800w, ./assets/images/case-distributed-1200.jpg 1200w, ./assets/images/case-distributed.jpg 1600w" sizes="(min-width: 768px) 480px, calc(100vw - 40px)" alt="Dozens of network cables fanning out from a switch" loading="lazy" width="1600" height="1066">
             <div class="tile-body grid gap-2"><h3 class="h-card text-2xl">Distributed Systems</h3><p>Computing balances and notifications for millions — automated or on demand.</p></div>
           </a>
           <a class="tile tile-shade tile-shade-deep flex min-h-[260px] items-end p-8" href="work#geospatial-monitoring" data-reveal>
-            <img src="./assets/images/case-geospatial.jpg" alt="A map of West Africa showing Ghana and its neighbours, country borders lit by a pool of sunlight" loading="lazy" width="2000" height="1333">
+            <img src="./assets/images/case-geospatial.jpg" srcset="./assets/images/case-geospatial-800.jpg 800w, ./assets/images/case-geospatial-1200.jpg 1200w, ./assets/images/case-geospatial.jpg 2000w" sizes="(min-width: 768px) 760px, calc(100vw - 40px)" alt="A map of West Africa showing Ghana and its neighbours, country borders lit by a pool of sunlight" loading="lazy" width="2000" height="1333">
             <div class="tile-body grid gap-2"><h3 class="h-card text-2xl">Cross-Border Monitoring</h3><p>Tracking activity across political boundaries with satellite and geodata.</p></div>
           </a>
           <a class="tile tile-shade flex min-h-[320px] items-end p-8" href="work#id-verification" data-reveal>
-            <img src="./assets/images/case-identity.jpg" alt="A fingerprint scanner in use at an office entrance" loading="lazy">
+            <img src="./assets/images/case-identity.jpg" srcset="./assets/images/case-identity-800.jpg 800w, ./assets/images/case-identity.jpg 1400w" sizes="(min-width: 768px) 480px, calc(100vw - 40px)" alt="A fingerprint scanner in use at an office entrance" loading="lazy">
             <div class="tile-body grid gap-2"><h3 class="h-card text-2xl">Real-Time ID Verification</h3><p>Validating identity across passport, license, and national ID records.</p></div>
           </a>
         </div>

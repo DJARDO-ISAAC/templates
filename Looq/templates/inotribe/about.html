@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="./assets/images/logo-color.png">
   <link rel="preload" href="./assets/fonts/google-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/google-sans-flex-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+  <link rel="preload" href="./assets/fonts/tabler-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/main.js" defer></script>
 </head>
@@ -28,7 +28,7 @@
               <a class="btn btn-primary w-fit" href="contact">Get in Touch <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
-          <ul class="fs" aria-label="How the team works"><li class="fs-panel is-open" tabindex="0"><img src="./assets/images/about-team.jpg" alt="Five colleagues in a meeting around a white table with laptops" width="2000" height="1333" style="object-position:50% 40%" fetchpriority="high"><span class="fs-cap"><small>01</small><b>Plan</b><span>Understanding the data before writing code.</span></span></li><li class="fs-panel" tabindex="0"><img src="./assets/images/about-build.jpg" alt="An engineer writing code across a desktop monitor and a laptop" width="1400" height="933" style="object-position:62% 50%" fetchpriority="high"><span class="fs-cap"><small>02</small><b>Build</b><span>The right tools for the job.</span></span></li><li class="fs-panel" tabindex="0"><img src="./assets/images/about-review.jpg" alt="A colleague presenting at a whiteboard to the team" width="1000" height="1500" style="object-position:50% 30%" loading="lazy" decoding="async"><span class="fs-cap"><small>03</small><b>Review</b><span>Testing the design against real constraints.</span></span></li><li class="fs-panel" tabindex="0"><img src="./assets/images/about-support.jpg" alt="An engineer working on a laptop in a dim room" width="1400" height="935" style="object-position:50% 45%" loading="lazy" decoding="async"><span class="fs-cap"><small>04</small><b>Support</b><span>Staying after launch to keep it running.</span></span></li></ul>
+          <ul class="fs" aria-label="How the team works"><li class="fs-panel is-open" tabindex="0"><img src="./assets/images/about-team.jpg" srcset="./assets/images/about-team-800.jpg 800w, ./assets/images/about-team-1200.jpg 1200w, ./assets/images/about-team.jpg 2000w" sizes="(min-width: 768px) 400px, 45vw" alt="Five colleagues in a meeting around a white table with laptops" width="2000" height="1333" style="object-position:50% 40%" fetchpriority="high"><span class="fs-cap"><small>01</small><b>Plan</b><span>Understanding the data before writing code.</span></span></li><li class="fs-panel" tabindex="0"><img src="./assets/images/about-build.jpg" srcset="./assets/images/about-build-800.jpg 800w, ./assets/images/about-build.jpg 1400w" sizes="(min-width: 768px) 400px, 45vw" alt="An engineer writing code across a desktop monitor and a laptop" width="1400" height="933" style="object-position:62% 50%" fetchpriority="high"><span class="fs-cap"><small>02</small><b>Build</b><span>The right tools for the job.</span></span></li><li class="fs-panel" tabindex="0"><img src="./assets/images/about-review.jpg" srcset="./assets/images/about-review-800.jpg 800w, ./assets/images/about-review.jpg 1000w" sizes="(min-width: 768px) 400px, 45vw" alt="A colleague presenting at a whiteboard to the team" width="1000" height="1500" style="object-position:50% 30%" loading="lazy" decoding="async"><span class="fs-cap"><small>03</small><b>Review</b><span>Testing the design against real constraints.</span></span></li><li class="fs-panel" tabindex="0"><img src="./assets/images/about-support.jpg" srcset="./assets/images/about-support-800.jpg 800w, ./assets/images/about-support.jpg 1400w" sizes="(min-width: 768px) 400px, 45vw" alt="An engineer working on a laptop in a dim room" width="1400" height="935" style="object-position:50% 45%" loading="lazy" decoding="async"><span class="fs-cap"><small>04</small><b>Support</b><span>Staying after launch to keep it running.</span></span></li></ul>
         </div>
       </div>
     </section>
@@ -97,14 +97,16 @@
         <div class="mt-12 grid md:grid-cols-[1.4fr_1fr]" aria-live="polite">
           <figure class="t-quote m-0 flex flex-col justify-between gap-10 p-8 md:p-12">
             <i class="ti ti-quote text-5xl text-[var(--color-accent)]" aria-hidden="true"></i>
-            <blockquote class="m-0 font-[family-name:var(--font-display)] text-[clamp(1.35rem,2.4vw,1.95rem)] font-[420] leading-[1.3] tracking-[-0.015em] text-[var(--color-text-primary)]" data-t-quote>Loading testimonials…</blockquote>
+            <blockquote class="m-0 font-[family-name:var(--font-display)] text-[clamp(1.35rem,2.4vw,1.95rem)] font-[420] leading-[1.3] tracking-[-0.015em] text-[var(--color-text-primary)]" data-t-quote><!--json:t-quote--><!--/json:t-quote--></blockquote>
             <figcaption class="flex flex-wrap items-end justify-between gap-4">
-              <span><span class="block text-lg font-semibold text-[var(--color-text-primary)]" data-t-name></span><span class="block" data-t-title></span></span>
-              <span class="t-bars" data-t-bars aria-hidden="true"></span>
+              <span><span class="block text-lg font-semibold text-[var(--color-text-primary)]" data-t-name><!--json:t-name--><!--/json:t-name--></span><span class="block" data-t-title><!--json:t-title--><!--/json:t-title--></span></span>
+              <span class="t-bars" data-t-bars aria-hidden="true"><!--json:t-bars--><!--/json:t-bars--></span>
             </figcaption>
           </figure>
-          <div class="t-photo min-h-[340px]"><img src="./assets/images/testimonial-1.jpg" alt="" data-t-photo width="800" height="1000"></div>
+          <div class="t-photo min-h-[340px]"><!--json:t-photo--><!--/json:t-photo--></div>
         </div>
+        <!-- Testimonials are written from assets/data/testimonials.json at build time (prerender.mjs) -->
+        <!--json:t-more--><!--/json:t-more-->
         <div class="mt-6 flex gap-3 md:hidden">
           <button class="arrow-btn" type="button" data-t-prev aria-label="Previous testimonial"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
           <button class="arrow-btn" type="button" data-t-next aria-label="Next testimonial"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
@@ -142,7 +144,7 @@
             <h3 class="h-card text-2xl">Proven Track Record</h3>
             <p>Four core solutions in production for named institutions.</p>
           </article>
-          <div class="tile min-h-[260px]" data-reveal><img src="./assets/images/about-capability.jpg" alt="An engineer working at a desk in a dim office" loading="lazy"></div>
+          <div class="tile min-h-[260px]" data-reveal><img src="./assets/images/about-capability.jpg" srcset="./assets/images/about-capability-800.jpg 800w, ./assets/images/about-capability.jpg 1000w" sizes="(min-width: 768px) 410px, calc(100vw - 40px)" alt="An engineer working at a desk in a dim office" loading="lazy"></div>
         </div>
       </div>
     </section>

@@ -286,7 +286,8 @@
    The navbar, mobile menu, footer and scroll-to-top button are built here and inserted into
    [data-component="navbar"] and [data-component="footer"] on every page; <body data-page> marks the
    current page. The mobile menu uses event delegation because its markup is inserted after load.
-   Case studies and testimonials are read from assets/data/*.json. The contact form
+   Case studies and testimonials come from assets/data/*.json, written into the pages at build time by
+   prerender.mjs; the code here only adds the chapter-bar progress and the testimonial slider. The contact form
    ([data-form-relay]) posts to Web3Forms. Contact details and social links live in SITE. */
 ;(() => {
   'use strict'
@@ -381,7 +382,7 @@
   if (footSlot) {
     footSlot.innerHTML = `
       <footer class="site-footer">
-        <img class="footer-bg" src="./assets/images/footer-accra.jpg" alt="" width="2000" height="972" loading="lazy" decoding="async">
+        <img class="footer-bg" src="./assets/images/footer-accra.jpg" srcset="./assets/images/footer-accra-800.jpg 800w, ./assets/images/footer-accra-1200.jpg 1200w, ./assets/images/footer-accra.jpg 2000w" sizes="100vw" alt="" width="2000" height="972" loading="lazy" decoding="async">
         <div class="wrap">
           <div class="footer-top">
             <div class="footer-brand">
@@ -443,10 +444,12 @@
     const title = $('[data-t-title]', slider)
     const photo = $('[data-t-photo]', slider)
     const bars = $('[data-t-bars]', slider)
-    let items = []
+    // The first testimonial is in the HTML; the others are in a <template data-t-more> beside it
+    const more = $('[data-t-more]', slider)
+    const items = [{ quote: quote.textContent, name: name.textContent, title: title.textContent, image: photo.getAttribute('src'), alt: photo.alt }]
+      .concat(more ? [...more.content.querySelectorAll('figure')].map((f) => ({ quote: f.textContent.trim(), name: f.dataset.name, title: f.dataset.title, image: f.dataset.image, alt: f.dataset.alt })) : [])
     let i = 0
     const show = (n) => {
-      if (!items.length) return
       i = (n + items.length) % items.length
       const t = items[i]
       quote.textContent = t.quote
@@ -457,80 +460,36 @@
       if (bars) bars.innerHTML = items.map((_, k) => `<span${k === i ? ' aria-current="true"' : ''}></span>`).join('')
       ;[quote.parentElement, photo.parentElement].forEach((el) => { el.classList.remove('t-fade'); void el.offsetWidth; el.classList.add('t-fade') })
     }
-    fetch('./assets/data/testimonials.json')
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((data) => { items = Array.isArray(data) ? data : []; show(0) })
-      .catch(() => { quote.textContent = 'Testimonials could not be loaded.' })
     // Both arrow groups (desktop beside the heading, mobile below the card) use the same hooks.
     $$('[data-t-prev]').forEach((b) => b.addEventListener('click', () => show(i - 1)))
     $$('[data-t-next]').forEach((b) => b.addEventListener('click', () => show(i + 1)))
   }
 
-  // Work page (from version B): case index cards and one challenge → built → impact flow per study
-  const graphics = {
-    network: `<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="g-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#303030"/></pattern></defs><rect width="800" height="320" fill="url(#g-dots)"/><g stroke="#303030" stroke-width="1.5" fill="none"><path d="M120 160 L300 70 L500 70 L680 160 L500 250 L300 250 Z"/><path d="M300 70 L300 250M500 70 L500 250M120 160 L680 160"/></g><g fill="#1c1c1c" stroke="#6cbccc" stroke-width="2"><circle cx="300" cy="70" r="14"/><circle cx="300" cy="250" r="14"/><circle cx="500" cy="70" r="14"/><circle cx="500" cy="250" r="14"/></g><circle cx="120" cy="160" r="22" fill="#1f7a8c"/><circle cx="680" cy="160" r="22" fill="#e3a857"/><circle r="5" fill="#e3a857" class="packet" style="offset-path:path('M120 160 L300 70 L500 70 L680 160')"/><circle r="5" fill="#6cbccc" class="packet" style="offset-path:path('M120 160 L300 250 L500 250 L680 160');animation-delay:-2s"/><circle r="4" fill="#e3a857" class="packet" style="offset-path:path('M120 160 L680 160');animation-duration:3s"/></svg>`,
-    geo: `<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="geo-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#303030"/></pattern></defs><rect width="800" height="320" fill="url(#geo-dots)"/><path d="M60 280 C160 230 220 250 300 190 S420 120 480 150 S600 90 760 50" fill="none" stroke="#e3a857" stroke-width="2" stroke-dasharray="8 7"/><g fill="none" stroke="#1f7a8c" stroke-width="1.5" opacity=".7"><path d="M0 40 L800 210"/><path d="M0 120 L800 290"/></g><g fill="#6cbccc"><circle cx="250" cy="160" r="5"/><circle cx="410" cy="205" r="5"/><circle cx="540" cy="110" r="5"/></g><g fill="none" stroke="#6cbccc" stroke-width="1.5"><circle cx="410" cy="205" r="16"/><circle cx="410" cy="205" r="30" opacity=".5"/></g><text x="660" y="74" fill="#a3a29c" font-size="12" font-family="Google Sans, sans-serif">boundary</text><text x="40" y="74" fill="#a3a29c" font-size="12" font-family="Google Sans, sans-serif">satellite pass</text></svg>`,
-  }
-  const list = $('[data-case-studies]')
+  // Work page: the studies and the chapter bar are in the HTML. While you scroll, each chapter link's --p is how far
+  // you have read through its study, and the study under the reading line is marked current.
   const index = $('[data-case-index]')
-  if (list) {
-    fetch('./assets/data/case-studies.json')
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((data) => {
-        const studies = Array.isArray(data) ? data : []
-        list.innerHTML = studies.map((s, n) => {
-          const art = s.graphic && graphics[s.graphic]
-          const media = art
-            ? `${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.imageAlt)}" loading="lazy" style="opacity:.3">` : ''}${art}`
-            : `<img src="${esc(s.image)}" alt="${esc(s.imageAlt)}" loading="lazy">`
-          const stack = Array.isArray(s.systems) && s.systems.length ? `<div class="stack" aria-label="Systems involved">${s.systems.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''
-          return `
-          <article class="cs" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-title">
-            <div class="cs-head">
-              <div class="grid gap-4">
-                <div class="case-meta"><span class="tag">${esc(s.sector)}</span></div>
-                <h2 class="h-section" id="${esc(s.id)}-title" style="font-size:clamp(1.9rem,3.6vw,2.9rem)">${esc(s.title)}</h2>
-              </div>
-              <p class="lede lg:text-right">${esc(s.summary)}</p>
-            </div>
-            <div class="cs-media">${media}${stack}</div>
-            <div class="flow">
-              <div class="flow-step"><p class="flow-label"><i class="ti ti-alert-triangle" aria-hidden="true"></i>The challenge</p><p>${esc(s.challenge)}</p></div>
-              <span class="flow-arrow" aria-hidden="true"><i class="ti ti-arrow-right"></i></span>
-              <div class="flow-step is-built"><p class="flow-label"><i class="ti ti-code" aria-hidden="true"></i>What we built</p><p>${esc(s.built)}</p></div>
-              <span class="flow-arrow" aria-hidden="true"><i class="ti ti-arrow-right"></i></span>
-              <div class="flow-step is-impact"><p class="flow-label"><i class="ti ti-target-arrow" aria-hidden="true"></i>Why it matters</p><p>${esc(s.impact)}</p></div>
-            </div>
-          </article>`
-        }).join('')
-        // Chapter bar: each link's --p is how far you have read through its study; the current one is active
-        if (index) {
-          index.innerHTML = studies.map((s, n) => `<li><a href="#${esc(s.id)}"><span class="cs-n">${String(n + 1).padStart(2, '0')}</span><span class="cs-t">${esc(s.title)}</span></a></li>`).join('')
-          const items = $$('li', index)
-          const links = $$('a', index)
-          const arts = $$('.cs', list)
-          const bar = index.closest('.cs-bar') || index
-          let ticking = false
-          const update = () => {
-            ticking = false
-            const line = bar.getBoundingClientRect().bottom + window.innerHeight * 0.25
-            let active = 0
-            arts.forEach((el, k) => {
-              const r = el.getBoundingClientRect()
-              const p = Math.min(1, Math.max(0, (line - r.top) / r.height))
-              links[k]?.style.setProperty('--p', p.toFixed(3))
-              if (p > 0) active = k
-            })
-            items.forEach((li, k) => { li.classList.toggle('is-active', k === active); li.classList.toggle('is-done', k < active) })
-            links.forEach((a, k) => (k === active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
-          }
-          window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true })
-          window.addEventListener('resize', update)
-          update()
-        }
-        if (location.hash) { const target = document.getElementById(location.hash.slice(1)); if (target) setTimeout(() => target.scrollIntoView(), 60) }
+  const arts = $$('[data-case-studies] .cs')
+  if (index && arts.length) {
+    const items = $$('li', index)
+    const links = $$('a', index)
+    const bar = index.closest('.cs-bar') || index
+    let ticking = false
+    const update = () => {
+      ticking = false
+      const line = bar.getBoundingClientRect().bottom + window.innerHeight * 0.25
+      let active = 0
+      arts.forEach((el, k) => {
+        const r = el.getBoundingClientRect()
+        const p = Math.min(1, Math.max(0, (line - r.top) / r.height))
+        links[k]?.style.setProperty('--p', p.toFixed(3))
+        if (p > 0) active = k
       })
-      .catch(() => { list.innerHTML = '<p class="form-error">Case studies could not be loaded. Please refresh the page.</p>' })
+      items.forEach((li, k) => { li.classList.toggle('is-active', k === active); li.classList.toggle('is-done', k < active) })
+      links.forEach((a, k) => (k === active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
+    }
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true })
+    window.addEventListener('resize', update)
+    update()
   }
 
   // "Message sent" pop-up, built once and reused; the sender's name and email are set as text, never as HTML

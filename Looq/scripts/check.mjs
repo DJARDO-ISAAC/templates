@@ -47,6 +47,15 @@ for (const slug of slugs) {
   for (const [msg, pages] of Object.entries(pageIssues)) issues.push(pages.length > 2 ? `${pages.length} pages: ${msg}` : `${pages.join(', ')}: ${msg}`)
   if (js && !/use strict/.test(js)) issues.push('main.js: not wrapped in a strict-mode IIFE')
 
+  // A template that ships a cut-down Tabler icon font must define every ti-* icon its pages and scripts use
+  if (theme.includes('tabler-icons-subset')) {
+    const defined = new Set([...theme.matchAll(/\.(ti-[a-z0-9-]+)::?before/g)].map((m) => m[1]))
+    const pre = join(dir, 'prerender.mjs')
+    const sources = [...pagesOf(dir).map((f) => readFileSync(join(dir, f), 'utf8')), js, existsSync(pre) ? readFileSync(pre, 'utf8') : '']
+    const missing = [...new Set(sources.flatMap((s) => s.match(/\bti-[a-z0-9]+(?:-[a-z0-9]+)*/g) || []))].filter((i) => !defined.has(i))
+    if (missing.length) issues.push(`icons not in the cut-down icon font: ${missing.join(', ')} (see the Tabler note in theme.css)`)
+  }
+
   total += issues.length
   console.log(`${issues.length ? '⚠' : '✓'} ${slug}${issues.length ? ` (${issues.length})` : ''}`)
   for (const i of issues) console.log(`    - ${i}`)

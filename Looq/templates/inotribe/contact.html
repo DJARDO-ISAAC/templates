@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="./assets/images/logo-color.png">
   <link rel="preload" href="./assets/fonts/google-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/google-sans-flex-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+  <link rel="preload" href="./assets/fonts/tabler-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/main.js" defer></script>
 </head>
@@ -24,7 +24,7 @@
           <div class="grid gap-6"><p class="eyebrow">Contact</p><h1 class="h-page" id="contact-title">Let's Talk About<br><span class="gold">What You're Building</span></h1></div>
           <p class="lede lg:text-right">Whether it's a new system or one that's outgrown what it was built on — we're ready to listen.</p>
         </div>
-        <div class="tile mt-12 h-[clamp(200px,28vw,380px)]"><img class="object-[center_40%]" src="./assets/images/contact-hero.jpg" alt="Four colleagues greeting each other with handshakes at the start of a meeting" width="2000" height="1333"></div>
+        <div class="tile mt-12 h-[clamp(200px,28vw,380px)]"><img class="object-[center_40%]" src="./assets/images/contact-hero.jpg" srcset="./assets/images/contact-hero-800.jpg 800w, ./assets/images/contact-hero-1200.jpg 1200w, ./assets/images/contact-hero.jpg 2000w" sizes="(min-width: 1340px) 1240px, calc(100vw - 40px)" alt="Four colleagues greeting each other with handshakes at the start of a meeting" width="2000" height="1333" fetchpriority="high"></div>
       </div>
     </section>
 

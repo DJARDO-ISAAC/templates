@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="./assets/images/logo-color.png">
   <link rel="preload" href="./assets/fonts/google-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/google-sans-flex-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+  <link rel="preload" href="./assets/fonts/tabler-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/main.js" defer></script>
 </head>
@@ -26,9 +26,10 @@
     </section>
 
     <section class="pb-[clamp(4.5rem,9vw,7.5rem)]" aria-label="Case studies">
-      <div class="cs-bar" role="navigation" aria-label="Case studies"><div class="wrap"><ol class="cs-index" data-case-index></ol></div></div>
+      <div class="cs-bar" role="navigation" aria-label="Case studies"><div class="wrap"><ol class="cs-index" data-case-index><!--json:cs-index--><!--/json:cs-index--></ol></div></div>
       <div class="wrap" data-case-studies>
-        <p>Loading case studies…</p>
+        <!-- Written from assets/data/case-studies.json at build time (prerender.mjs) -->
+        <!--json:cs-studies--><!--/json:cs-studies-->
       </div>
     </section>
 

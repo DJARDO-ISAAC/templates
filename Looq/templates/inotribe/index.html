@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="./assets/images/logo-color.png">
   <link rel="preload" href="./assets/fonts/google-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/google-sans-flex-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+  <link rel="preload" href="./assets/fonts/tabler-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/main.js" defer></script>
 </head>
@@ -88,19 +88,19 @@
         </div>
         <div class="mt-12 grid gap-5 md:grid-cols-3">
           <a class="case-card p-7" href="work#data-warehouse" data-reveal>
-            <img src="./assets/images/case-data-warehouse.jpg" alt="Long rows of server cabinets in a warehouse-scale data hall" loading="lazy">
+            <img src="./assets/images/case-data-warehouse.jpg" srcset="./assets/images/case-data-warehouse-800.jpg 800w, ./assets/images/case-data-warehouse-1200.jpg 1200w, ./assets/images/case-data-warehouse.jpg 1600w" sizes="(min-width: 768px) 400px, calc(100vw - 40px)" alt="Long rows of server cabinets in a warehouse-scale data hall" loading="lazy">
             <span class="case-tag">Financial Services</span>
             <h3 class="h-card mt-4 text-2xl">Data Warehouse Migration</h3>
             <span class="case-go mt-3">Read the case study <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
           </a>
           <a class="case-card p-7" href="work#geospatial-monitoring" data-reveal>
-            <img src="./assets/images/case-geospatial.jpg" alt="A map of West Africa showing Ghana and its neighbours, country borders lit by a pool of sunlight" loading="lazy">
+            <img src="./assets/images/case-geospatial.jpg" srcset="./assets/images/case-geospatial-800.jpg 800w, ./assets/images/case-geospatial-1200.jpg 1200w, ./assets/images/case-geospatial.jpg 2000w" sizes="(min-width: 768px) 400px, calc(100vw - 40px)" alt="A map of West Africa showing Ghana and its neighbours, country borders lit by a pool of sunlight" loading="lazy">
             <span class="case-tag">Government / Geospatial</span>
             <h3 class="h-card mt-4 text-2xl">Cross-Border Monitoring</h3>
             <span class="case-go mt-3">Read the case study <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
           </a>
           <a class="case-card p-7" href="work#id-verification" data-reveal>
-            <img src="./assets/images/case-identity.jpg" alt="A finger on a fingerprint scanner" loading="lazy">
+            <img src="./assets/images/case-identity.jpg" srcset="./assets/images/case-identity-800.jpg 800w, ./assets/images/case-identity.jpg 1400w" sizes="(min-width: 768px) 400px, calc(100vw - 40px)" alt="A finger on a fingerprint scanner" loading="lazy">
             <span class="case-tag">Identity &amp; Compliance</span>
             <h3 class="h-card mt-4 text-2xl">Real-Time ID Verification</h3>
             <span class="case-go mt-3">Read the case study <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
