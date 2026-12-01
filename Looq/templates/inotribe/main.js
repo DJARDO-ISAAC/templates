@@ -9,7 +9,8 @@
    data-menu-button + aria-controls   opens/closes the [data-menu-panel]; Escape closes; focus returns
    data-reveal                        fades in when scrolled into view (only below-the-fold elements start hidden)
    data-count="1234"                  counts up once when visible (keep the final number as the text)
-   data-capx                          capabilities index: .capx-item > .capx-tab + .capx-panel, one open at a time
+   data-proc                          About process rail: fills on scroll, lights steps (--p, .is-on)
+   data-orbit-scroll                  sets --p (0 -> 1 -> 0, eased) as the element scrolls in and out
    data-assemble                      on a list: its items start scattered and glide into place when it scrolls into view
    data-nav                           in-page nav link that gets aria-current="true" for the section in view
    data-faq-group                     on a wrapper of <details>: only one open at a time
@@ -81,21 +82,46 @@
     })
   }
 
-  // Capabilities index: one capability open at a time (accordion on phones; list + panel on desktop, where hover also picks)
-  $$('[data-capx]').forEach((root) => {
-    const items = $$('.capx-item', root)
-    const open = (item) => items.forEach((it) => {
-      const on = it === item
-      it.classList.toggle('is-active', on)
-      $('.capx-tab', it).setAttribute('aria-expanded', String(on))
-    })
-    items.forEach((item) => {
-      const tab = $('.capx-tab', item)
-      tab.addEventListener('click', () => open(item))
-      tab.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover) and (min-width: 64rem)').matches) open(item) })
-    })
-    root.classList.add('is-ready')
-  })
+  // About client orbit: eased in as it scrolls into view and eased out as it leaves (CSS reads --p)
+  const orbit = $('[data-orbit-scroll]')
+  if (orbit && !reduceMotion) {
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+    let ticking = false
+    const update = () => {
+      ticking = false
+      const r = orbit.getBoundingClientRect()
+      const span = window.innerHeight * 0.55
+      const enter = (window.innerHeight - r.top) / span // 0 as its top meets the bottom edge, 1 once it is 55% of the screen up
+      const leave = r.bottom / span // 1 until its bottom is 55% of the screen from the top, 0 as it leaves
+      orbit.style.setProperty('--p', ease(Math.max(0, Math.min(1, enter, leave))).toFixed(3))
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    update()
+  }
+
+  // About process (from version C): the rail fills as it passes through the screen; steps light up when the fill
+  // reaches them. With reduced motion everything shows complete
+  const proc = $('[data-proc]')
+  if (proc) {
+    const steps = $$('.proc-step', proc)
+    const setP = (p) => {
+      proc.style.setProperty('--p', p.toFixed(3))
+      steps.forEach((s) => s.classList.toggle('is-on', p >= Number(s.style.getPropertyValue('--at')) - 0.001))
+    }
+    if (reduceMotion) setP(1)
+    else {
+      const update = () => {
+        const r = proc.getBoundingClientRect()
+        const vh = window.innerHeight
+        setP(Math.min(Math.max((vh * 0.8 - r.top) / (r.height + vh * 0.3), 0), 1))
+      }
+      window.addEventListener('scroll', update, { passive: true })
+      window.addEventListener('resize', update)
+      update()
+    }
+  }
 
   // Tech logos: scatter them while the grid is below the fold, then let them glide into place once it is in view
   const assemble = $('[data-assemble]')
@@ -302,23 +328,32 @@
   ]
   const current = (id) => (id === page ? ' aria-current="page"' : '')
 
-  // Navbar and full-screen mobile menu
+  // Navbar and full-screen menu
   const navSlot = $('[data-component="navbar"]')
   if (navSlot) {
     navSlot.innerHTML = `
-      <nav class="nav-island" aria-label="Main">
-        <a class="nav-logo" href="./" aria-label="Inotribe home"><img src="./assets/images/logo-color.png" alt="Inotribe" width="80" height="41"></a>
-        <div class="nav-links">${LINKS.map((l) => `<a class="nav-link" href="${l.href}"${current(l.id)}>${l.label}</a>`).join('')}</div>
-        <a class="btn btn-primary btn-sm nav-cta" href="contact">Contact Us</a>
-        <button class="nav-burger" type="button" data-menu-open aria-controls="menu-overlay" aria-expanded="false" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
-      </nav>
+      <div class="rail">
+        <nav class="rail-inner" aria-label="Main">
+          <div class="rail-left">
+            <a class="nav-logo" href="./" aria-label="Inotribe home"><img src="./assets/images/logo-color.png" alt="Inotribe" width="80" height="41"></a>
+          </div>
+          <div class="nav-links">${LINKS.map((l) => `<a class="nav-link" href="${l.href}"${current(l.id)}>${l.label}</a>`).join('')}</div>
+          <div class="rail-right">
+            <a class="btn btn-primary btn-sm nav-cta" href="contact">Contact Us</a>
+            <button class="nav-burger" type="button" data-menu-open aria-controls="menu-overlay" aria-expanded="false" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+          </div>
+        </nav>
+      </div>
       <div class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Menu" inert>
         <div class="menu-top">
           <a class="inline-flex" href="./" aria-label="Inotribe home"><img src="./assets/images/logo-color.png" alt="Inotribe" width="72" height="37" style="height:36px;width:auto"></a>
           <button class="nav-burger" type="button" data-menu-close aria-label="Close menu" style="display:grid"><i class="ti ti-x" aria-hidden="true"></i></button>
         </div>
-        <div class="menu-list">${LINKS.map((l) => `<a class="menu-item" href="${l.href}"${current(l.id)}>${l.label}<i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>`).join('')}</div>
-        <a class="btn btn-primary" href="contact" style="margin-top:2.2rem">Contact Us <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        <div class="menu-list">${LINKS.map((l) => `<a class="menu-item" href="${l.href}"${current(l.id)}>${l.label}</a>`).join('')}</div>
+        <div class="menu-foot">
+          <a class="btn btn-primary" href="contact">Contact Us <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          <a class="text-center font-semibold text-[var(--color-text-primary)]" href="mailto:${SITE.email}">${SITE.email}</a>
+        </div>
       </div>`
   }
 
@@ -341,16 +376,17 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay?.classList.contains('is-open')) setMenu(false) })
   window.addEventListener('resize', () => { if (window.innerWidth >= 768 && overlay?.classList.contains('is-open')) setMenu(false) })
 
-  // Footer
+  // Footer (from version C): logo, Navigation and Company columns, socials, over a photo of Accra at dusk
   const footSlot = $('[data-component="footer"]')
   if (footSlot) {
     footSlot.innerHTML = `
       <footer class="site-footer">
+        <img class="footer-bg" src="./assets/images/footer-accra.jpg" alt="" width="2000" height="972" loading="lazy" decoding="async">
         <div class="wrap">
           <div class="footer-top">
-            <div>
-              <a class="inline-flex" href="./" aria-label="Inotribe home"><img src="./assets/images/logo-white.png" alt="Inotribe" width="80" height="41" style="height:40px;width:auto"></a>
-              <p style="margin-top:1.2rem;max-width:30ch">We build the systems institutions can't afford to get wrong.</p>
+            <div class="footer-brand">
+              <a class="inline-flex w-fit" href="./" aria-label="Inotribe home"><img src="./assets/images/logo-color.png" alt="Inotribe" width="80" height="41"></a>
+              <p class="footer-line">Software engineering for institutions, from Accra.</p>
             </div>
             <div class="footer-cols">
               <div><p class="footer-head">Navigation</p>${LINKS.map((l) => `<a class="footer-link" href="${l.href}">${l.label}</a>`).join('')}</div>
@@ -359,7 +395,7 @@
           </div>
           <div class="footer-bottom">
             <p>© ${new Date().getFullYear()} Inotribe. All rights reserved.</p>
-            <div style="display:flex;gap:10px">${SITE.social.map((s) => `<a class="social" href="${esc(s.href || '#')}" aria-label="${esc(s.label)}"${s.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><i class="ti ${s.icon}" aria-hidden="true"></i></a>`).join('')}</div>
+            <div style="display:flex;gap:8px">${SITE.social.map((s) => `<a class="social" href="${esc(s.href || '#')}" aria-label="${esc(s.label)}"${s.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><i class="ti ${s.icon}" aria-hidden="true"></i></a>`).join('')}</div>
           </div>
         </div>
       </footer>`
@@ -406,6 +442,7 @@
     const name = $('[data-t-name]', slider)
     const title = $('[data-t-title]', slider)
     const photo = $('[data-t-photo]', slider)
+    const bars = $('[data-t-bars]', slider)
     let items = []
     let i = 0
     const show = (n) => {
@@ -417,6 +454,7 @@
       title.textContent = t.title
       photo.src = t.image
       photo.alt = t.alt || `Portrait of ${t.name}`
+      if (bars) bars.innerHTML = items.map((_, k) => `<span${k === i ? ' aria-current="true"' : ''}></span>`).join('')
       ;[quote.parentElement, photo.parentElement].forEach((el) => { el.classList.remove('t-fade'); void el.offsetWidth; el.classList.add('t-fade') })
     }
     fetch('./assets/data/testimonials.json')
@@ -428,10 +466,10 @@
     $$('[data-t-next]').forEach((b) => b.addEventListener('click', () => show(i + 1)))
   }
 
-  // Case studies for the Work page, with an index that follows the scroll
+  // Work page (from version B): case index cards and one challenge → built → impact flow per study
   const graphics = {
-    network: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="g-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#2e2e2d"/></pattern></defs><rect width="400" height="300" fill="url(#g-dots)"/><g stroke="#2e2e2d" stroke-width="1.5" fill="none"><path id="e1" d="M70 150 L200 70"/><path id="e2" d="M70 150 L200 230"/><path id="e3" d="M200 70 L330 150"/><path id="e4" d="M200 230 L330 150"/><path d="M200 70 L200 230"/><path d="M330 150 L370 90M330 150 L370 210M70 150 L30 90M70 150 L30 210"/></g><g fill="#1b1b1b" stroke="#6cbccc" stroke-width="2"><circle cx="70" cy="150" r="16"/><circle cx="200" cy="70" r="12"/><circle cx="200" cy="230" r="12"/></g><circle cx="330" cy="150" r="20" fill="#1f7a8c"/><g fill="#a3a29c"><circle cx="370" cy="90" r="5"/><circle cx="370" cy="210" r="5"/><circle cx="30" cy="90" r="5"/><circle cx="30" cy="210" r="5"/></g><circle r="4" fill="#e3a857" class="packet" style="offset-path:path('M70 150 L200 70 L330 150')"/><circle r="4" fill="#e3a857" class="packet" style="offset-path:path('M70 150 L200 230 L330 150');animation-delay:-2.2s"/></svg>`,
-    geo: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="geo-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#2e2e2d"/></pattern></defs><rect width="400" height="300" fill="url(#geo-dots)"/><path d="M40 260 C90 210 120 230 150 180 S210 120 240 140 S300 90 360 60" fill="none" stroke="#e3a857" stroke-width="2" stroke-dasharray="7 6"/><g fill="none" stroke="#1f7a8c" stroke-width="1.5" opacity=".7"><path d="M0 40 L400 200"/><path d="M0 110 L400 270"/></g><g fill="#6cbccc"><circle cx="128" cy="150" r="5"/><circle cx="206" cy="196" r="5"/><circle cx="268" cy="104" r="5"/></g><g fill="none" stroke="#6cbccc" stroke-width="1.5"><circle cx="206" cy="196" r="14"/><circle cx="206" cy="196" r="26" opacity=".5"/></g><text x="300" y="52" fill="#a3a29c" font-size="11" font-family="Google Sans, sans-serif">boundary</text><text x="20" y="34" fill="#a3a29c" font-size="11" font-family="Google Sans, sans-serif">satellite pass</text></svg>`,
+    network: `<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="g-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#303030"/></pattern></defs><rect width="800" height="320" fill="url(#g-dots)"/><g stroke="#303030" stroke-width="1.5" fill="none"><path d="M120 160 L300 70 L500 70 L680 160 L500 250 L300 250 Z"/><path d="M300 70 L300 250M500 70 L500 250M120 160 L680 160"/></g><g fill="#1c1c1c" stroke="#6cbccc" stroke-width="2"><circle cx="300" cy="70" r="14"/><circle cx="300" cy="250" r="14"/><circle cx="500" cy="70" r="14"/><circle cx="500" cy="250" r="14"/></g><circle cx="120" cy="160" r="22" fill="#1f7a8c"/><circle cx="680" cy="160" r="22" fill="#e3a857"/><circle r="5" fill="#e3a857" class="packet" style="offset-path:path('M120 160 L300 70 L500 70 L680 160')"/><circle r="5" fill="#6cbccc" class="packet" style="offset-path:path('M120 160 L300 250 L500 250 L680 160');animation-delay:-2s"/><circle r="4" fill="#e3a857" class="packet" style="offset-path:path('M120 160 L680 160');animation-duration:3s"/></svg>`,
+    geo: `<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="geo-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#303030"/></pattern></defs><rect width="800" height="320" fill="url(#geo-dots)"/><path d="M60 280 C160 230 220 250 300 190 S420 120 480 150 S600 90 760 50" fill="none" stroke="#e3a857" stroke-width="2" stroke-dasharray="8 7"/><g fill="none" stroke="#1f7a8c" stroke-width="1.5" opacity=".7"><path d="M0 40 L800 210"/><path d="M0 120 L800 290"/></g><g fill="#6cbccc"><circle cx="250" cy="160" r="5"/><circle cx="410" cy="205" r="5"/><circle cx="540" cy="110" r="5"/></g><g fill="none" stroke="#6cbccc" stroke-width="1.5"><circle cx="410" cy="205" r="16"/><circle cx="410" cy="205" r="30" opacity=".5"/></g><text x="660" y="74" fill="#a3a29c" font-size="12" font-family="Google Sans, sans-serif">boundary</text><text x="40" y="74" fill="#a3a29c" font-size="12" font-family="Google Sans, sans-serif">satellite pass</text></svg>`,
   }
   const list = $('[data-case-studies]')
   const index = $('[data-case-index]')
@@ -441,33 +479,56 @@
       .then((data) => {
         const studies = Array.isArray(data) ? data : []
         list.innerHTML = studies.map((s, n) => {
-          const num = String(n + 1).padStart(2, '0')
-          const media = s.graphic && graphics[s.graphic]
-            ? `${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.imageAlt)}" loading="lazy" style="opacity:.35">` : ''}${graphics[s.graphic]}`
+          const art = s.graphic && graphics[s.graphic]
+          const media = art
+            ? `${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.imageAlt)}" loading="lazy" style="opacity:.3">` : ''}${art}`
             : `<img src="${esc(s.image)}" alt="${esc(s.imageAlt)}" loading="lazy">`
+          const stack = Array.isArray(s.systems) && s.systems.length ? `<div class="stack" aria-label="Systems involved">${s.systems.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''
           return `
           <article class="cs" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-title">
-            <div class="cs-media">${media}</div>
-            <div style="display:grid;gap:1.3rem;align-content:start">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.8rem"><span class="cs-id">CS-${num}</span><span class="case-tag">${esc(s.sector)}</span></div>
-              <div><h2 class="h-section" id="${esc(s.id)}-title" style="font-size:clamp(1.7rem,3vw,2.4rem)">${esc(s.title)}</h2><p class="lede" style="margin-top:.7rem">${esc(s.summary)}</p></div>
-              <div class="cs-block"><p class="cs-label"><i class="ti ti-alert-triangle" aria-hidden="true"></i>The challenge</p><p>${esc(s.challenge)}</p></div>
-              <div class="cs-block"><p class="cs-label"><i class="ti ti-code" aria-hidden="true"></i>What we built</p><p>${esc(s.built)}</p></div>
-              <div class="cs-block"><p class="cs-label"><i class="ti ti-target-arrow" aria-hidden="true"></i>Why it matters</p><p>${esc(s.impact)}</p></div>
-              ${Array.isArray(s.systems) && s.systems.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${s.systems.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
+            <div class="cs-head">
+              <div class="grid gap-4">
+                <div class="case-meta"><span class="tag">${esc(s.sector)}</span></div>
+                <h2 class="h-section" id="${esc(s.id)}-title" style="font-size:clamp(1.9rem,3.6vw,2.9rem)">${esc(s.title)}</h2>
+              </div>
+              <p class="lede lg:text-right">${esc(s.summary)}</p>
+            </div>
+            <div class="cs-media">${media}${stack}</div>
+            <div class="flow">
+              <div class="flow-step"><p class="flow-label"><i class="ti ti-alert-triangle" aria-hidden="true"></i>The challenge</p><p>${esc(s.challenge)}</p></div>
+              <span class="flow-arrow" aria-hidden="true"><i class="ti ti-arrow-right"></i></span>
+              <div class="flow-step is-built"><p class="flow-label"><i class="ti ti-code" aria-hidden="true"></i>What we built</p><p>${esc(s.built)}</p></div>
+              <span class="flow-arrow" aria-hidden="true"><i class="ti ti-arrow-right"></i></span>
+              <div class="flow-step is-impact"><p class="flow-label"><i class="ti ti-target-arrow" aria-hidden="true"></i>Why it matters</p><p>${esc(s.impact)}</p></div>
             </div>
           </article>`
         }).join('')
-        if (index) index.innerHTML = studies.map((s, n) => `<a href="#${esc(s.id)}"><span>${String(n + 1).padStart(2, '0')}</span>${esc(s.title)}</a>`).join('')
-        // Jump to a study linked from another page (work#id) now that it exists.
-        if (location.hash) { const target = document.getElementById(location.hash.slice(1)); if (target) setTimeout(() => target.scrollIntoView(), 60) }
-        if (index && 'IntersectionObserver' in window) {
-          const links = new Map($$('a', index).map((a) => [a.hash.slice(1), a]))
-          const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-            if (en.isIntersecting) { links.forEach((a) => a.removeAttribute('aria-current')); links.get(en.target.id)?.setAttribute('aria-current', 'true') }
-          }), { rootMargin: '-40% 0px -55% 0px' })
-          $$('.cs', list).forEach((el) => io.observe(el))
+        // Chapter bar: each link's --p is how far you have read through its study; the current one is active
+        if (index) {
+          index.innerHTML = studies.map((s, n) => `<li><a href="#${esc(s.id)}"><span class="cs-n">${String(n + 1).padStart(2, '0')}</span><span class="cs-t">${esc(s.title)}</span></a></li>`).join('')
+          const items = $$('li', index)
+          const links = $$('a', index)
+          const arts = $$('.cs', list)
+          const bar = index.closest('.cs-bar') || index
+          let ticking = false
+          const update = () => {
+            ticking = false
+            const line = bar.getBoundingClientRect().bottom + window.innerHeight * 0.25
+            let active = 0
+            arts.forEach((el, k) => {
+              const r = el.getBoundingClientRect()
+              const p = Math.min(1, Math.max(0, (line - r.top) / r.height))
+              links[k]?.style.setProperty('--p', p.toFixed(3))
+              if (p > 0) active = k
+            })
+            items.forEach((li, k) => { li.classList.toggle('is-active', k === active); li.classList.toggle('is-done', k < active) })
+            links.forEach((a, k) => (k === active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
+          }
+          window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true })
+          window.addEventListener('resize', update)
+          update()
         }
+        if (location.hash) { const target = document.getElementById(location.hash.slice(1)); if (target) setTimeout(() => target.scrollIntoView(), 60) }
       })
       .catch(() => { list.innerHTML = '<p class="form-error">Case studies could not be loaded. Please refresh the page.</p>' })
   }

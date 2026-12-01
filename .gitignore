@@ -28,3 +28,7 @@ Thumbs.db
 # Separate repos (have their own GitHub remotes)
 Looq/Single/bank-5/
 Looq/Single/manya-krobo/
+
+# Inotribe versions B and C: kept locally for comparison, not published (only version A, Looq/templates/inotribe, goes online)
+Looq/templates/inotribe-2/
+Looq/templates/inotribe-3/

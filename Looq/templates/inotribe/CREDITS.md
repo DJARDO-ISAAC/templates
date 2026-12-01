@@ -36,30 +36,25 @@ Open item 6 (heading colour mismatch) is resolved: all headings use the near-whi
 - **Tech stack logos (Home "Tools we build with"):** official logos as SVGs from Devicon (https://devicon.dev, MIT), saved in `assets/logos/`. Copied from version B. The near-black Django, Next.js and WordPress marks are shown inverted (their light versions) on the dark tiles. The logos are trademarks of their owners and are used only to name the tools Inotribe works with.
 - **UI icons:** Tabler Icons webfont 3.31 from jsDelivr, MIT.
 - **Capability icons (Home):** Tabler Icons (same webfont as the UI icons), MIT.
-- **Logo:** supplied by Inotribe (`logo-color.png`); `logo-white.png` is the same mark recoloured white.
+- **Logo:** supplied by Inotribe (`logo-color.png`); `logo-white.png` is the same mark recoloured white (kept, not used: the footer now uses the colour logo, as in version C).
 - **World map:** generated with `dotted-map` (MIT).
 - **Photos:** Pexels License. All are placeholders; replace them with real team and office photography.
 
 | File | Pexels photo |
 |---|---|
-| about-hero-1.jpg | https://www.pexels.com/photo/19805876/ |
-| about-hero-2.jpg | https://www.pexels.com/photo/30677714/ |
-| about-hero-3.jpg | https://www.pexels.com/photo/9301248/ |
-| about-hero-4.jpg | https://www.pexels.com/photo/1181330/ |
+| about-team.jpg | https://www.pexels.com/photo/30677714/ |
+| about-build.jpg | https://www.pexels.com/photo/19805876/ |
+| about-review.jpg | https://www.pexels.com/photo/9301248/ |
+| about-support.jpg | https://www.pexels.com/photo/1181330/ |
 | about-capability.jpg | https://www.pexels.com/photo/5483158/ |
 | services-hero.jpg | https://www.pexels.com/photo/6804068/ |
 | services-offered.jpg | https://www.pexels.com/photo/1181243/ |
-| contact-hero.jpg | https://www.pexels.com/photo/3869649/ |
+| contact-hero.jpg | https://www.pexels.com/photo/30677598/ |
 | case-data-warehouse.jpg | Unsplash, Unsplash License: https://unsplash.com/photos/lVZjvw-u9V8 (@ismailenesayhan) |
-| case-geospatial.jpg | Unsplash, Unsplash License: https://unsplash.com/photos/VBNb52J8Trk (SpaceX (@spacex)) |
+| case-geospatial.jpg | https://www.pexels.com/photo/6564816/ |
 | case-identity.jpg | https://www.pexels.com/photo/17155842/ |
 | case-distributed.jpg | Unsplash, Unsplash License: https://unsplash.com/photos/PSpf_XgOM5w (Scott Rodgerson (@scottrodgerson)) |
-| cap-software.jpg | Unsplash, Unsplash License: https://unsplash.com/photos/kwzWjTnDPLk (@disruptxn). Home capabilities 01: two developers coding together |
-| cap-data.jpg | Unsplash, Unsplash License: https://unsplash.com/photos/fImCPTZ026U (@tonymarinescu). 02: rows of server cabinets in a data hall |
-| cap-integration.jpg | Unsplash, Unsplash License: https://unsplash.com/photos/40XgDxBfYXM (@jouwdan). 03: network patch panel with cables plugged in |
-| cap-geospatial.jpg | Unsplash, Unsplash License: https://unsplash.com/photos/ZuN44o80Bn0 (@usgs). 04: satellite view of a West African river delta and islands |
-| cap-identity.jpg | Unsplash, Unsplash License: https://unsplash.com/photos/CqSpoJs2ehg (@shaikhulud). 05: face-recognition access terminal |
-| cap-distributed.jpg | Unsplash, Unsplash License: https://unsplash.com/photos/iYnpYeyu57k (@matthieu_cabri). 06: a wall of servers |
+| footer-accra.jpg | Unsplash, Unsplash License: https://unsplash.com/photos/nw3yDem7SdM (@seyiram, "Accra from my Balcony") |
 | testimonial-1.jpg | https://www.pexels.com/photo/36053652/ |
 | testimonial-2.jpg | https://www.pexels.com/photo/29852895/ |
 | testimonial-3.jpg | https://www.pexels.com/photo/38670854/ |

@@ -21,13 +21,12 @@
   <div data-component="navbar" data-header></div>
 
   <main id="main">
-    <section class="relative isolate flex min-h-[100svh] items-center pb-24 pt-[160px] text-center" aria-labelledby="hero-title">
-      <div class="glow-map" aria-hidden="true">
-        <div class="map-dots"><img src="./assets/images/world-map-dots.svg" alt="" width="1350" height="640"><span class="map-ping" style="left:50%;top:56.8%"></span></div>
+    <section class="relative isolate flex items-center pb-[clamp(4.5rem,9vw,7.5rem)] pt-[clamp(150px,20vh,200px)] text-center" aria-labelledby="hero-title">
+      <div class="glow-map hero-map" aria-hidden="true">
+        <div class="map-dots"><img src="./assets/images/world-map-dots.svg" alt="" width="1350" height="640"><span class="accra-label">Accra</span><svg class="routes" viewBox="0 0 135 64" preserveAspectRatio="none" aria-hidden="true"><path class="route" pathLength="1" d="M67.43 36.35 Q67.44 22.11 67.45 15.86" style="animation-delay:0.50s"/><circle class="city" cx="67.45" cy="15.86" r=".32" style="animation-delay:1.60s"/><path class="route route-gold" pathLength="1" d="M67.43 36.35 Q53.59 19.08 39.75 21.7" style="animation-delay:0.85s"/><circle class="city" cx="39.75" cy="21.7" r=".32" style="animation-delay:1.95s"/><path class="route" pathLength="1" d="M67.43 36.35 Q77.84 25.53 88.24 28.67" style="animation-delay:1.20s"/><circle class="city" cx="88.24" cy="28.67" r=".32" style="animation-delay:2.30s"/><path class="route route-gold" pathLength="1" d="M67.43 36.35 Q74.37 33.37 81.3 38.94" style="animation-delay:1.55s"/><circle class="city" cx="81.3" cy="38.94" r=".32" style="animation-delay:2.65s"/><path class="route" pathLength="1" d="M67.43 36.35 Q72.72 37.69 78.0 48.64" style="animation-delay:1.90s"/><circle class="city" cx="78.0" cy="48.64" r=".32" style="animation-delay:3.00s"/><circle class="hub-ring" cx="67.43" cy="36.35" r="1"/><circle class="hub" cx="67.43" cy="36.35" r=".6"/></svg></div>
       </div>
       <div class="wrap grid justify-items-center gap-7">
-        <h1 class="h-display max-w-[16ch]" id="hero-title">We build the systems institutions can't afford to <span class="gold">get wrong.</span></h1>
-        <p class="lede max-w-[62ch]">Inotribe designs and engineers the software institutions depend on — data infrastructure, identity verification, and monitoring systems — for financial institutions, governments, and enterprises operating at scale.</p>
+        <h1 class="h-display words max-w-[15ch]" id="hero-title"><span style="--i:0">We</span> <span style="--i:1">build</span> <span style="--i:2">the</span> <span style="--i:3">systems</span> <span style="--i:4">institutions</span> <span style="--i:5">can't</span> <span style="--i:6">afford</span> <span style="--i:7">to</span> <span class="gold" style="--i:9">get wrong.</span></h1>
         <div class="mt-2 flex flex-wrap justify-center gap-3">
           <a class="btn btn-primary" href="contact">Start a project</a>
           <a class="btn btn-outline" href="work">See our work <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
@@ -36,105 +35,45 @@
     </section>
 
     <section class="section" aria-labelledby="capabilities-title">
-      <div class="wrap">
-        <div class="mx-auto grid max-w-3xl justify-items-center gap-5 text-center" data-reveal>
-          <p class="eyebrow">Our capabilities</p>
-          <h2 class="h-section" id="capabilities-title">Engineered for<br><span class="gold">systems people depend on</span></h2>
-        </div>
-        <div class="capx mt-16" data-capx data-reveal>
-          <div class="capx-item is-active">
-            <button class="capx-tab" type="button" id="capx-tab-1" aria-expanded="true" aria-controls="capx-panel-1"><span class="capx-n">01</span><span class="capx-t">Custom software development</span><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-            <div class="capx-panel" id="capx-panel-1" role="region" aria-labelledby="capx-tab-1">
-              <img class="capx-bg" src="./assets/images/cap-software.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
-              <i class="ti ti-devices capx-ic" aria-hidden="true"></i>
-              <span class="capx-big" aria-hidden="true">01</span>
-              <div class="capx-copy"><h3 class="h-card">Custom software development</h3><p>Web and mobile applications built around how your institution actually works, not a generic template.</p><a class="btn btn-outline btn-sm w-fit" href="contact">Discuss a project <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
-            </div>
-          </div>
-          <div class="capx-item">
-            <button class="capx-tab" type="button" id="capx-tab-2" aria-expanded="false" aria-controls="capx-panel-2"><span class="capx-n">02</span><span class="capx-t">Data engineering &amp; warehousing</span><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-            <div class="capx-panel" id="capx-panel-2" role="region" aria-labelledby="capx-tab-2">
-              <img class="capx-bg" src="./assets/images/cap-data.jpg" alt="" width="1200" height="1320" loading="lazy" decoding="async">
-              <i class="ti ti-database capx-ic" aria-hidden="true"></i>
-              <span class="capx-big" aria-hidden="true">02</span>
-              <div class="capx-copy"><h3 class="h-card">Data engineering &amp; warehousing</h3><p>Migrating, consolidating and structuring data so it is trustworthy and usable across your organization.</p><a class="btn btn-outline btn-sm w-fit" href="contact">Discuss a project <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
-            </div>
-          </div>
-          <div class="capx-item">
-            <button class="capx-tab" type="button" id="capx-tab-3" aria-expanded="false" aria-controls="capx-panel-3"><span class="capx-n">03</span><span class="capx-t">Systems integration &amp; APIs</span><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-            <div class="capx-panel" id="capx-panel-3" role="region" aria-labelledby="capx-tab-3">
-              <img class="capx-bg" src="./assets/images/cap-integration.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
-              <i class="ti ti-plug-connected capx-ic" aria-hidden="true"></i>
-              <span class="capx-big" aria-hidden="true">03</span>
-              <div class="capx-copy"><h3 class="h-card">Systems integration &amp; APIs</h3><p>Turning fragmented data sources into a single, reliable access point.</p><a class="btn btn-outline btn-sm w-fit" href="contact">Discuss a project <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
-            </div>
-          </div>
-          <div class="capx-item">
-            <button class="capx-tab" type="button" id="capx-tab-4" aria-expanded="false" aria-controls="capx-panel-4"><span class="capx-n">04</span><span class="capx-t">Geospatial &amp; monitoring systems</span><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-            <div class="capx-panel" id="capx-panel-4" role="region" aria-labelledby="capx-tab-4">
-              <img class="capx-bg" src="./assets/images/cap-geospatial.jpg" alt="" width="1200" height="1239" loading="lazy" decoding="async">
-              <i class="ti ti-satellite capx-ic" aria-hidden="true"></i>
-              <span class="capx-big" aria-hidden="true">04</span>
-              <div class="capx-copy"><h3 class="h-card">Geospatial &amp; monitoring systems</h3><p>Satellite and geodata platforms for tracking activity across territory and political boundaries.</p><a class="btn btn-outline btn-sm w-fit" href="contact">Discuss a project <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
-            </div>
-          </div>
-          <div class="capx-item">
-            <button class="capx-tab" type="button" id="capx-tab-5" aria-expanded="false" aria-controls="capx-panel-5"><span class="capx-n">05</span><span class="capx-t">Identity verification</span><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-            <div class="capx-panel" id="capx-panel-5" role="region" aria-labelledby="capx-tab-5">
-              <img class="capx-bg" src="./assets/images/cap-identity.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
-              <i class="ti ti-fingerprint capx-ic" aria-hidden="true"></i>
-              <span class="capx-big" aria-hidden="true">05</span>
-              <div class="capx-copy"><h3 class="h-card">Identity verification</h3><p>Real-time validation against official identity data sources.</p><a class="btn btn-outline btn-sm w-fit" href="contact">Discuss a project <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
-            </div>
-          </div>
-          <div class="capx-item">
-            <button class="capx-tab" type="button" id="capx-tab-6" aria-expanded="false" aria-controls="capx-panel-6"><span class="capx-n">06</span><span class="capx-t">Distributed &amp; high-scale systems</span><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-            <div class="capx-panel" id="capx-panel-6" role="region" aria-labelledby="capx-tab-6">
-              <img class="capx-bg" src="./assets/images/cap-distributed.jpg" alt="" width="1200" height="1320" loading="lazy" decoding="async">
-              <i class="ti ti-topology-star-3 capx-ic" aria-hidden="true"></i>
-              <span class="capx-big" aria-hidden="true">06</span>
-              <div class="capx-copy"><h3 class="h-card">Distributed &amp; high-scale systems</h3><p>Infrastructure built to compute and deliver reliably across millions of records.</p><a class="btn btn-outline btn-sm w-fit" href="contact">Discuss a project <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
-            </div>
+      <div class="wrap split2">
+        <div class="split2-side" data-reveal>
+          <h2 class="h-section" id="capabilities-title">Engineered for <span class="gold whitespace-nowrap">mission-critical</span> delivery</h2>
+          <div class="mini-stats" aria-label="Inotribe in numbers">
+            <p><b data-count="4">4</b><span>Core solution areas</span></p>
+            <p><b data-count="8">8</b><span>Institutional clients</span></p>
+            <p><b><span data-count="12">12</span><sup>+</sup></b><span>Technologies</span></p>
+            <p><b data-count="1">1</b><span>National-scale deployment</span></p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section aria-label="Inotribe in numbers">
-      <div class="wrap">
-        <ul class="tally">
-          <li class="tally-item" data-reveal><span class="tally-dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span><p class="tally-num"><span data-count="4">4</span></p><p class="tally-label">Core solution areas</p></li>
-          <li class="tally-item" data-reveal><span class="tally-dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></span><p class="tally-num"><span data-count="8">8</span></p><p class="tally-label">Institutional clients</p></li>
-          <li class="tally-item" data-reveal><span class="tally-dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i class="tally-more" style="--i:12"></i></span><p class="tally-num"><span data-count="12">12</span><span class="tally-plus">+</span></p><p class="tally-label">Technologies</p></li>
-          <li class="tally-item tally-one" data-reveal><span class="tally-dots" aria-hidden="true"><i style="--i:0"></i></span><p class="tally-num"><span data-count="1">1</span></p><p class="tally-label">National-scale deployment</p></li>
-        </ul>
+        <ul class="cap2-grid m-0 list-none p-0"><li class="cap2" data-reveal><span class="cap2-ic" aria-hidden="true"><i class="ti ti-devices"></i></span><h3 class="h-card">Custom software development</h3><p>Web and mobile applications built around how your institution actually works, not a generic template.</p></li><li class="cap2" data-reveal><span class="cap2-ic" aria-hidden="true"><i class="ti ti-database"></i></span><h3 class="h-card">Data engineering &amp; warehousing</h3><p>Migrating, consolidating and structuring data so it is trustworthy and usable across your organization.</p></li><li class="cap2" data-reveal><span class="cap2-ic" aria-hidden="true"><i class="ti ti-plug-connected"></i></span><h3 class="h-card">Systems integration &amp; APIs</h3><p>Turning fragmented data sources into a single, reliable access point.</p></li><li class="cap2" data-reveal><span class="cap2-ic" aria-hidden="true"><i class="ti ti-satellite"></i></span><h3 class="h-card">Geospatial &amp; monitoring systems</h3><p>Satellite and geodata platforms for tracking activity across territory and political boundaries.</p></li><li class="cap2" data-reveal><span class="cap2-ic" aria-hidden="true"><i class="ti ti-fingerprint"></i></span><h3 class="h-card">Identity verification</h3><p>Real-time validation against official identity data sources.</p></li><li class="cap2" data-reveal><span class="cap2-ic" aria-hidden="true"><i class="ti ti-topology-star-3"></i></span><h3 class="h-card">Distributed &amp; high-scale systems</h3><p>Infrastructure built to compute and deliver reliably across millions of records.</p></li></ul>
       </div>
     </section>
 
     <section class="section" aria-labelledby="featured-title">
       <div class="wrap">
-        <div class="panel grid items-center gap-10 overflow-hidden p-8 md:p-12 lg:grid-cols-[1.05fr_0.95fr]" data-reveal>
+        <div class="panel grid items-center gap-10 overflow-hidden p-8 md:p-12 lg:grid-cols-[1fr_1fr]" data-reveal>
           <div class="grid gap-6">
             <p class="eyebrow">Featured work</p>
             <h2 class="h-section" id="featured-title">Real Systems. Real Institutions. <span class="gold">Real Scale.</span></h2>
             <p class="lede">We moved a financial data warehouse from SQL Server and Microgen to PostgreSQL and put it behind one API. We built a geospatial system that follows activity across borders using satellite and geodata. And we verify identity in real time against passport, driver's licence and SSNIT records.</p>
             <a class="btn btn-primary w-fit" href="work">View Case Studies <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
           </div>
-          <div class="relative aspect-[4/3] w-full">
-            <svg class="absolute inset-0 h-full w-full" viewBox="0 0 480 360" aria-hidden="true">
-              <defs><pattern id="fw-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#2e2e2d"/></pattern></defs>
-              <rect width="480" height="360" rx="20" fill="url(#fw-dots)"/>
-              <g fill="none" stroke="#2e2e2d" stroke-width="1.6">
-                <path d="M80 180 L200 90 L330 120 L410 70"/><path d="M80 180 L200 270 L330 240 L410 290"/>
-                <path d="M200 90 L200 270"/><path d="M330 120 L330 240"/><path d="M200 90 L330 240"/><path d="M80 180 L30 110M80 180 L30 250"/>
-              </g>
-              <g fill="#1b1b1b" stroke="#6cbccc" stroke-width="2"><circle cx="80" cy="180" r="22"/><circle cx="200" cy="90" r="15"/><circle cx="200" cy="270" r="15"/><circle cx="330" cy="240" r="15"/></g>
-              <circle cx="330" cy="120" r="24" fill="#1f7a8c"/>
-              <g fill="#e3a857"><circle cx="410" cy="70" r="8"/><circle cx="410" cy="290" r="8"/></g>
-              <g fill="#a3a29c"><circle cx="30" cy="110" r="5"/><circle cx="30" cy="250" r="5"/></g>
-              <circle r="5" fill="#e3a857" class="packet" style="offset-path:path('M80 180 L200 90 L330 120 L410 70')"/>
-              <circle r="5" fill="#6cbccc" class="packet" style="offset-path:path('M80 180 L200 270 L330 240 L410 290');animation-delay:-2s"/>
-              <circle r="4" fill="#e3a857" class="packet" style="offset-path:path('M200 90 L330 240');animation-duration:3s"/>
+          <div class="rounded-[18px] border border-[var(--color-border)] bg-[var(--color-background)] p-4 md:p-6">
+            <svg class="pipe h-auto w-full" viewBox="0 0 520 380" role="img" aria-labelledby="pipe-title">
+              <title id="pipe-title">How the warehouse migration fits together: SQL Server and Microgen feed PostgreSQL, the Data Access Manager exposes it through one API used by applications.</title>
+              <path id="w1" class="wire" d="M150 70 C205 70 205 160 250 160"/>
+              <path id="w2" class="wire" d="M150 250 C205 250 205 160 250 160"/>
+              <path id="w3" class="wire" d="M370 160 L400 160"/>
+              <path id="w4" class="wire" d="M460 190 C460 240 460 260 460 290"/>
+              <rect class="node" x="20" y="44" width="130" height="52" rx="26"/><text x="85" y="75" text-anchor="middle">SQL Server</text>
+              <rect class="node" x="20" y="224" width="130" height="52" rx="26"/><text x="85" y="255" text-anchor="middle">Microgen</text>
+              <rect class="node-hot" x="250" y="134" width="120" height="52" rx="26"/><text x="310" y="165" text-anchor="middle" style="fill:#fff">PostgreSQL</text>
+              <rect class="node" x="400" y="130" width="100" height="60" rx="30"/><text x="450" y="157" text-anchor="middle">Data Access</text><text x="450" y="173" text-anchor="middle">Manager</text>
+              <rect class="node" x="400" y="290" width="100" height="52" rx="26" style="stroke:#e3a857"/><text x="450" y="321" text-anchor="middle">One API</text>
+              <text class="t-muted" x="20" y="28">SOURCES</text><text class="t-muted" x="250" y="118">WAREHOUSE</text><text class="t-muted" x="400" y="114">ACCESS</text>
+              <circle r="4.5" fill="#e3a857" class="packet" style="offset-path:path('M150 70 C205 70 205 160 250 160')"/>
+              <circle r="4.5" fill="#6cbccc" class="packet" style="offset-path:path('M150 250 C205 250 205 160 250 160');animation-delay:-2.1s"/>
+              <circle r="4" fill="#e3a857" class="packet" style="offset-path:path('M450 190 L450 290');animation-duration:2.6s"/>
             </svg>
           </div>
         </div>
@@ -155,7 +94,7 @@
             <span class="case-go mt-3">Read the case study <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
           </a>
           <a class="case-card p-7" href="work#geospatial-monitoring" data-reveal>
-            <img src="./assets/images/case-geospatial.jpg" alt="A satellite passing over a coastline seen from orbit" loading="lazy">
+            <img src="./assets/images/case-geospatial.jpg" alt="A map of West Africa showing Ghana and its neighbours, country borders lit by a pool of sunlight" loading="lazy">
             <span class="case-tag">Government / Geospatial</span>
             <h3 class="h-card mt-4 text-2xl">Cross-Border Monitoring</h3>
             <span class="case-go mt-3">Read the case study <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
@@ -205,11 +144,13 @@
 
     <section class="pb-[clamp(4.5rem,9vw,7.5rem)]" aria-labelledby="cta-title">
       <div class="wrap">
-        <div class="panel relative isolate grid justify-items-center gap-6 overflow-hidden px-6 py-16 text-center md:py-20" data-reveal>
-          <div class="glow-map" aria-hidden="true"></div>
-          <h2 class="h-section max-w-[18ch]" id="cta-title">Have a system that has to work the first time?</h2>
-          <p class="lede">Let's talk about what you're building.</p>
-          <a class="btn btn-primary" href="contact">Get in Touch <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        <div class="panel relative isolate grid gap-8 overflow-hidden p-8 md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-end" data-reveal>
+          <div class="glow-map" aria-hidden="true"><div class="map-dots" style="left:78%;top:70%;width:1100px"><img src="./assets/images/world-map-dots.svg" alt="" width="1350" height="640"></div></div>
+          <h2 class="h-section max-w-[16ch]" id="cta-title">Have a system that has to work the first time?</h2>
+          <div class="grid gap-6 lg:justify-items-end lg:text-right">
+            <p class="lede">Let's talk about what you're building.</p>
+            <a class="btn btn-primary w-fit" href="contact">Get in Touch <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </div>
       </div>
     </section>

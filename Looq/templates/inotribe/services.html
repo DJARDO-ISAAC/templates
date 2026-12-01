@@ -24,7 +24,7 @@
           <div class="grid gap-6"><h1 class="h-page" id="services-title">Services Built Around<br><span class="gold">The Problem, Not The Template</span></h1></div>
           <p class="lede lg:text-right">Founded by engineers who've built for financial institutions and governments, we deliver systems engineered for scale from day one.</p>
         </div>
-        <div class="tile mt-12 h-[clamp(240px,42vw,560px)]"><img src="./assets/images/services-hero.jpg" alt="A team of developers working together at computers in an open office" width="2000" height="1333"></div>
+        <div class="tile mt-12 h-[clamp(200px,28vw,380px)]"><img class="object-[center_62%]" src="./assets/images/services-hero.jpg" alt="A team of developers working together at computers in an open office" width="2000" height="1333"></div>
       </div>
     </section>
 
@@ -43,8 +43,8 @@
             <img src="./assets/images/case-distributed.jpg" alt="Dozens of network cables fanning out from a switch" loading="lazy" width="1600" height="1066">
             <div class="tile-body grid gap-2"><h3 class="h-card text-2xl">Distributed Systems</h3><p>Computing balances and notifications for millions — automated or on demand.</p></div>
           </a>
-          <a class="tile tile-shade flex min-h-[260px] items-end p-8" href="work#geospatial-monitoring" data-reveal>
-            <img src="./assets/images/case-geospatial.jpg" alt="A satellite passing over a coastline seen from orbit" loading="lazy" width="1600" height="1067">
+          <a class="tile tile-shade tile-shade-deep flex min-h-[260px] items-end p-8" href="work#geospatial-monitoring" data-reveal>
+            <img src="./assets/images/case-geospatial.jpg" alt="A map of West Africa showing Ghana and its neighbours, country borders lit by a pool of sunlight" loading="lazy" width="2000" height="1333">
             <div class="tile-body grid gap-2"><h3 class="h-card text-2xl">Cross-Border Monitoring</h3><p>Tracking activity across political boundaries with satellite and geodata.</p></div>
           </a>
           <a class="tile tile-shade flex min-h-[320px] items-end p-8" href="work#id-verification" data-reveal>
@@ -84,13 +84,13 @@
           <h2 class="h-section" id="apart-title">Discover What Sets Us Apart</h2>
           <p class="lede">The practical differences in how we work with institutions — not just what we build.</p>
         </div>
-        <div class="mt-12 grid gap-4 md:grid-cols-3">
+        <div class="hl-cards mt-12 grid gap-4 md:grid-cols-3">
           <article class="card grid content-start gap-4 p-7" data-reveal><span class="icon-chip"><i class="ti ti-list-check" aria-hidden="true"></i></span><h3 class="h-card">Fixed-Scope Clarity</h3><p>You know what is being built, by when, before work starts.</p></article>
           <article class="card grid content-start gap-4 p-7" data-reveal><span class="icon-chip"><i class="ti ti-lock" aria-hidden="true"></i></span><h3 class="h-card">Security By Default</h3><p>Access control, encryption and audit trails are part of the design, not added at the end.</p></article>
           <article class="card grid content-start gap-4 p-7" data-reveal><span class="icon-chip"><i class="ti ti-arrows-join" aria-hidden="true"></i></span><h3 class="h-card">Built to Integrate</h3><p>New systems work with the databases and services you already run.</p></article>
         </div>
-        <div class="mt-4 grid gap-4 md:grid-cols-[1.6fr_1fr]">
-          <article class="card card-teal grid content-start gap-4 p-7" data-reveal><span class="icon-chip"><i class="ti ti-lifebuoy" aria-hidden="true"></i></span><h3 class="h-card">Post-Launch Support</h3><p>We stay after go-live to monitor, fix and improve the system in production.</p></article>
+        <div class="hl-cards mt-4 grid gap-4 md:grid-cols-[1.6fr_1fr]">
+          <article class="card grid content-start gap-4 p-7" data-reveal><span class="icon-chip"><i class="ti ti-lifebuoy" aria-hidden="true"></i></span><h3 class="h-card">Post-Launch Support</h3><p>We stay after go-live to monitor, fix and improve the system in production.</p></article>
           <article class="card grid content-start gap-4 p-7" data-reveal><span class="icon-chip"><i class="ti ti-messages" aria-hidden="true"></i></span><h3 class="h-card">Transparent Communication</h3><p>Regular, plain updates on progress, risks and decisions.</p></article>
         </div>
       </div>
@@ -98,11 +98,13 @@
 
     <section class="pb-[clamp(4.5rem,9vw,7.5rem)]" aria-labelledby="cta-title">
       <div class="wrap">
-        <div class="panel relative isolate grid justify-items-center gap-6 overflow-hidden px-6 py-16 text-center md:py-20" data-reveal>
-          <div class="glow-map" aria-hidden="true"></div>
-          <h2 class="h-section max-w-[18ch]" id="cta-title">Have a Project That Needs the Right Partner?</h2>
-          <p class="lede">Let's talk about what you're building.</p>
-          <a class="btn btn-primary" href="contact">Start a Project <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        <div class="panel relative isolate grid gap-8 overflow-hidden p-8 md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-end" data-reveal>
+          <div class="glow-map" aria-hidden="true"><div class="map-dots" style="left:78%;top:70%;width:1100px"><img src="./assets/images/world-map-dots.svg" alt="" width="1350" height="640"></div></div>
+          <h2 class="h-section max-w-[16ch]" id="cta-title">Have a Project That Needs the Right Partner?</h2>
+          <div class="grid gap-6 lg:justify-items-end lg:text-right">
+            <p class="lede">Let's talk about what you're building.</p>
+            <a class="btn btn-primary w-fit" href="contact">Start a Project <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </div>
       </div>
     </section>

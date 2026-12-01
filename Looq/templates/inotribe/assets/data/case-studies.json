@@ -21,8 +21,7 @@
     "impact": "Monitoring teams work from one consistent view of the ground instead of piecing sources together by hand.",
     "systems": ["Google", "Planet.com", "OpenStreetMap", "Satellite imagery", "Geodata"],
     "image": "./assets/images/case-geospatial.jpg",
-    "imageAlt": "A satellite passing over a coastline seen from orbit",
-    "graphic": "geo"
+    "imageAlt": "A map of West Africa showing Ghana and its neighbours, country borders lit by a pool of sunlight"
   },
   {
     "id": "distributed-systems",
