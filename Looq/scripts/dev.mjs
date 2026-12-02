@@ -16,11 +16,14 @@ for (const slug of slugs) {
   children.push(runTailwind(slug, { watch: true }))
 
   let timer
+  // Copies run one at a time: overlapping copies can delete each other's files mid-copy
+  let queue = Promise.resolve()
   watch(srcDir(slug), { recursive: true }, (_event, file) => {
     if (!file || file === 'theme.css' || file === 'meta.json') return
     clearTimeout(timer)
     timer = setTimeout(() => {
-      copyStatic(slug)
+      queue = queue
+        .then(() => copyStatic(slug))
         .then(() => console.log(`[${slug}] copied ${file}`))
         .catch((err) => console.error(`[${slug}] ${err.message}`))
     }, 50)

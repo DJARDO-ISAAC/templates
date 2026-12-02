@@ -112,13 +112,22 @@ export function readMeta(slug) {
 
 const escape = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
+// meta.json industry slug -> readable label ("real-estate-agent" -> "Real estate agent")
+const INDUSTRY_LABELS = { 'childrens-education': "Children's education", nonprofit: 'Non-profit' }
+// Looq archetype map: the job a site does (meta.json "archetype")
+const ARCHETYPES = { A: 'Brochure', B: 'Lead generation', C: 'Booking', D: 'Catalogue', E: 'Online shop', F: 'Events & content', G: 'Membership' }
+const industryLabel = (s) => INDUSTRY_LABELS[s] || s.charAt(0).toUpperCase() + s.slice(1).replaceAll('-', ' ')
+
 // dist/index.html: a plain list of every built template, for browsing locally.
 export async function writeGallery() {
   const items = listSlugs()
     .filter((slug) => existsSync(join(outDir(slug), 'index.html')))
     .map((slug) => {
       const meta = readMeta(slug)
-      return `<li><a href="./${slug}/">${escape(meta.name)}</a> <span>${escape(meta.industry)}</span><p>${escape(meta.description)}</p></li>`
+      const industry = meta.industry ? `<span class="tag">Industry: <b>${escape(industryLabel(meta.industry))}</b></span>` : ''
+      const types = [].concat(meta.archetype || []).map((a) => `${a} · ${ARCHETYPES[a] || '?'}`)
+      const archetype = types.length ? `<span class="tag">Archetype: <b>${escape(types.join(', '))}</b></span>` : ''
+      return `<li><a href="./${slug}/">${escape(meta.name)}</a><div class="tags">${industry}${archetype}</div><p>${escape(meta.description)}</p></li>`
     })
   const html = `<!doctype html>
 <html lang="en">
@@ -130,6 +139,9 @@ export async function writeGallery() {
   body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 16px; color: #111; background: #fff; }
   ul { list-style: none; padding: 0; } li { padding: 16px 0; border-bottom: 1px solid #eee; }
   a { font-weight: 600; color: inherit; } span { color: #888; font-size: 14px; margin-left: 8px; } p { margin: 4px 0 0; color: #555; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag { margin: 0; padding: 2px 10px; border: 1px solid #ccc; border-radius: 999px; color: #555; font-size: 13px; }
+  .tag b { color: #111; font-weight: 600; }
 </style>
 </head>
 <body>
