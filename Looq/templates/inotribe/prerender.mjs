@@ -50,15 +50,15 @@ function studyHtml(s, src) {
   const stack = s.systems?.length ? `<div class="stack" aria-label="Systems involved">${s.systems.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''
   return `
         <article class="cs" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-title">
-          <div class="cs-head">
+          <div class="cs-head" data-reveal>
             <div class="grid gap-4">
               <div class="case-meta"><span class="tag">${esc(s.sector)}</span></div>
               <h2 class="h-section" id="${esc(s.id)}-title" style="font-size:clamp(1.9rem,3.6vw,2.9rem)">${esc(s.title)}</h2>
             </div>
             <p class="lede lg:text-right">${esc(s.summary)}</p>
           </div>
-          <div class="cs-media">${img}${art}${stack}</div>
-          <div class="flow">
+          <div class="cs-media" data-reveal>${img}${art}${stack}</div>
+          <div class="flow" data-reveal>
             <div class="flow-step"><p class="flow-label"><i class="ti ti-alert-triangle" aria-hidden="true"></i>The challenge</p><p>${esc(s.challenge)}</p></div>
             <span class="flow-arrow" aria-hidden="true"><i class="ti ti-arrow-right"></i></span>
             <div class="flow-step is-built"><p class="flow-label"><i class="ti ti-code" aria-hidden="true"></i>What we built</p><p>${esc(s.built)}</p></div>

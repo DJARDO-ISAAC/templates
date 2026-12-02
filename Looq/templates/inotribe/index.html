@@ -21,13 +21,13 @@
   <div data-component="navbar" data-header></div>
 
   <main id="main">
-    <section class="relative isolate flex items-center pb-[clamp(4.5rem,9vw,7.5rem)] pt-[clamp(150px,20vh,200px)] text-center" aria-labelledby="hero-title">
+    <section class="relative isolate flex items-center pb-[clamp(10rem,21vw,18.75rem)] pt-[clamp(180px,26vh,260px)] text-center" aria-labelledby="hero-title">
       <div class="glow-map hero-map" aria-hidden="true">
         <div class="map-dots"><img src="./assets/images/world-map-dots.svg" alt="" width="1350" height="640"><span class="accra-label">Accra</span><svg class="routes" viewBox="0 0 135 64" preserveAspectRatio="none" aria-hidden="true"><path class="route" pathLength="1" d="M67.43 36.35 Q67.44 22.11 67.45 15.86" style="animation-delay:0.50s"/><circle class="city" cx="67.45" cy="15.86" r=".32" style="animation-delay:1.60s"/><path class="route route-gold" pathLength="1" d="M67.43 36.35 Q53.59 19.08 39.75 21.7" style="animation-delay:0.85s"/><circle class="city" cx="39.75" cy="21.7" r=".32" style="animation-delay:1.95s"/><path class="route" pathLength="1" d="M67.43 36.35 Q77.84 25.53 88.24 28.67" style="animation-delay:1.20s"/><circle class="city" cx="88.24" cy="28.67" r=".32" style="animation-delay:2.30s"/><path class="route route-gold" pathLength="1" d="M67.43 36.35 Q74.37 33.37 81.3 38.94" style="animation-delay:1.55s"/><circle class="city" cx="81.3" cy="38.94" r=".32" style="animation-delay:2.65s"/><path class="route" pathLength="1" d="M67.43 36.35 Q72.72 37.69 78.0 48.64" style="animation-delay:1.90s"/><circle class="city" cx="78.0" cy="48.64" r=".32" style="animation-delay:3.00s"/><circle class="hub-ring" cx="67.43" cy="36.35" r="1"/><circle class="hub" cx="67.43" cy="36.35" r=".6"/></svg></div>
       </div>
       <div class="wrap grid justify-items-center gap-7">
         <h1 class="h-display words max-w-[15ch]" id="hero-title"><span style="--i:0">We</span> <span style="--i:1">build</span> <span style="--i:2">the</span> <span style="--i:3">systems</span> <span style="--i:4">institutions</span> <span style="--i:5">can't</span> <span style="--i:6">afford</span> <span style="--i:7">to</span> <span class="gold" style="--i:9">get wrong.</span></h1>
-        <div class="mt-2 flex flex-wrap justify-center gap-3">
+        <div class="mt-[clamp(1.25rem,3vw,2.75rem)] flex flex-wrap justify-center gap-3">
           <a class="btn btn-primary" href="contact">Start a project</a>
           <a class="btn btn-outline" href="work">See our work <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
         </div>
@@ -56,7 +56,7 @@
             <p class="eyebrow">Featured work</p>
             <h2 class="h-section" id="featured-title">Real Systems. Real Institutions. <span class="gold">Real Scale.</span></h2>
             <p class="lede">We moved a financial data warehouse from SQL Server and Microgen to PostgreSQL and put it behind one API. We built a geospatial system that follows activity across borders using satellite and geodata. And we verify identity in real time against passport, driver's licence and SSNIT records.</p>
-            <a class="btn btn-primary w-fit" href="work">View Case Studies <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-primary mt-4 w-fit" href="work">View Case Studies <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
           </div>
           <div class="rounded-[18px] border border-[var(--color-border)] bg-[var(--color-background)] p-4 md:p-6">
             <svg class="pipe h-auto w-full" viewBox="0 0 520 380" role="img" aria-labelledby="pipe-title">
@@ -82,7 +82,7 @@
 
     <section class="pb-[clamp(4.5rem,9vw,7.5rem)]" aria-labelledby="cases-title">
       <div class="wrap">
-        <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-10" data-reveal>
           <div class="grid gap-4"><h2 class="h-section" id="cases-title">Case Studies</h2></div>
           <a class="btn btn-outline btn-sm" href="work">All case studies <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
         </div>
@@ -134,7 +134,7 @@
 
     <section class="pb-[clamp(4.5rem,9vw,7.5rem)]" id="clients" aria-labelledby="trusted-title">
       <div class="wrap">
-        <div class="grid justify-items-center gap-5 text-center" data-reveal>
+        <div class="grid justify-items-center gap-6 text-center" data-reveal>
           <p class="eyebrow">Trusted by</p>
           <h2 class="h-section" id="trusted-title">Institutions that build with Inotribe</h2>
         </div>
@@ -144,12 +144,12 @@
 
     <section class="pb-[clamp(4.5rem,9vw,7.5rem)]" aria-labelledby="cta-title">
       <div class="wrap">
-        <div class="panel relative isolate grid gap-8 overflow-hidden p-8 md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-end" data-reveal>
+        <div class="panel relative isolate grid gap-6 overflow-hidden p-8 md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-8" data-reveal>
           <div class="glow-map" aria-hidden="true"><div class="map-dots" style="left:78%;top:70%;width:1100px"><img src="./assets/images/world-map-dots.svg" alt="" width="1350" height="640"></div></div>
           <h2 class="h-section max-w-[16ch]" id="cta-title">Have a system that has to work the first time?</h2>
           <div class="grid gap-6 lg:justify-items-end lg:text-right">
             <p class="lede">Let's talk about what you're building.</p>
-            <a class="btn btn-primary w-fit" href="contact">Get in Touch <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-primary mt-4 w-fit" href="contact">Get in Touch <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>

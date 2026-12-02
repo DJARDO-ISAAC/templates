@@ -131,7 +131,8 @@
   .wrap { width: min(100% - 2 * var(--gutter), var(--wrap-max)); margin-inline: auto; }
   .skip { position: absolute; left: 16px; top: -80px; z-index: 100; padding: 10px 18px; border-radius: var(--radius-full); background: var(--color-primary); color: #fff; font-weight: 600; }
   .skip:focus { top: 16px; }
-  .section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+  /* Section rhythm: every section spaces itself from the next with bottom padding only (120px desktop, 72px phone) */
+  .section { padding-bottom: clamp(4.5rem, 9vw, 7.5rem); }
 
   /* Eyebrow: the logo's chevrons around an uppercase label */
   .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--color-accent); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -374,7 +375,7 @@
   /* About hero: one filmstrip; the headline is its first panel, then four team photos (the hovered/focused one widens) */
   .about-hero { padding-block: calc(var(--nav-h) + clamp(32px, 4vw, 64px)) clamp(4.5rem, 9vw, 7.5rem); }
   .fs-frame { display: grid; gap: 8px; }
-  .fs-intro { display: grid; gap: 32px; align-content: center; padding: clamp(28px, 3.4vw, 48px); border-radius: var(--radius-lg); background: var(--color-surface-2); }
+  .fs-intro { display: grid; gap: 24px; align-content: center; padding: clamp(28px, 3.4vw, 48px); border-radius: var(--radius-lg); background: var(--color-surface-2); }
   .fs-title { font-size: clamp(2.6rem, 4.4vw, 4.6rem); line-height: .98; letter-spacing: -0.05em; }
   .fs-intro-foot { display: grid; gap: 24px; justify-items: start; }
   .fs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -428,11 +429,11 @@
   .proc-card h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); letter-spacing: -0.035em; }
   .proc-card p { color: var(--color-muted); font-size: 15.5px; }
   @media (min-width: 1024px) {
-    .proc { height: clamp(470px, 640px - 12vw, 560px); }
-    .proc-rail { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 2px; transform: translateY(-50%); }
+    .proc { height: var(--proc-h, clamp(470px, 640px - 12vw, 560px)); }
+    .proc-rail { left: 0; right: 0; top: var(--proc-mid, 50%); bottom: auto; width: auto; height: 2px; transform: translateY(-50%); }
     .proc-rail i { transform-origin: left; transform: scaleX(var(--p)); }
     .proc-steps { display: block; position: absolute; inset: 0; padding: 0; }
-    .proc-step { position: absolute; left: calc(6% + var(--at) * 88%); top: 50%; width: min(250px, 19vw); transform: translateX(-50%); }
+    .proc-step { position: absolute; left: calc(6% + var(--at) * 88%); top: var(--proc-mid, 50%); width: min(250px, 19vw); transform: translateX(-50%); }
     .proc-node { left: 50%; top: 0; margin: -12px 0 0 -12px; }
     .proc-card { position: absolute; left: 0; right: 0; text-align: center; justify-items: center; }
     .proc-step.is-up .proc-card { bottom: 40px; }
@@ -534,7 +535,12 @@
   .dialog-body h2 { margin-bottom: 1rem; font-size: 1.6rem; }
   .dialog-body p + p { margin-top: 0.8rem; }
 
-  /* Reveal (shared main.js adds .reveal-pending below the fold) */
-  .reveal-pending { opacity: 0; transform: translateY(18px); }
-  [data-reveal] { transition: opacity 700ms var(--ease-soft), transform 700ms var(--ease-soft); }
+  /* Scroll reveal: main.js hides below-the-fold [data-reveal] blocks (.reveal-pending) and plays .reveal-in as each
+     one reaches the screen. Blocks arriving together are staggered (--reveal-delay); photos settle from a slight zoom. */
+  .reveal-pending { opacity: 0; }
+  .reveal-in { --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1); animation: reveal-rise 1100ms var(--ease-reveal) var(--reveal-delay, 0ms) both; }
+  :is(.tile, .case-card, .t-photo, .cs-media).reveal-in > img,
+  .reveal-in :is(.tile, .case-card, .t-photo, .cs-media) > img { animation: reveal-settle 1600ms var(--ease-reveal) var(--reveal-delay, 0ms) both; }
+  @keyframes reveal-rise { from { opacity: 0; transform: translateY(48px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes reveal-settle { from { transform: scale(1.12); } to { transform: none; } }
 }

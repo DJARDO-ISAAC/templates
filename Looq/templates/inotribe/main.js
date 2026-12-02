@@ -68,18 +68,44 @@
     window.addEventListener('resize', () => { if (open && window.innerWidth >= 1024) setMenu(false) })
   }
 
-  // Scroll reveals (below the fold only, so content never starts hidden without JS)
+  // Scroll reveals: blocks below the fold start hidden and rise into place as they reach the screen; blocks that
+  // arrive together follow each other 120ms apart. Nothing starts hidden above the fold, without JS or with reduced motion.
   const reveals = $$('[data-reveal]')
   if (reveals.length && !reduceMotion && 'IntersectionObserver' in window) {
     const fold = window.innerHeight * 0.92
-    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return
-      entry.target.classList.remove('reveal-pending')
-      io.unobserve(entry.target)
-    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
+    const play = (list) => {
+      const arriving = []
+      list.forEach((el) => {
+        if (!el.classList.contains('reveal-pending')) return
+        io.unobserve(el)
+        // Already scrolled past (fast scroll or jump link): show it as it is, no animation, no stagger slot
+        if (el.getBoundingClientRect().bottom < 0) el.classList.remove('reveal-pending')
+        else arriving.push(el)
+      })
+      arriving.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.top - rb.top || ra.left - rb.left })
+      // 120ms apart, closer together when many arrive at once (after a jump) so the last one starts within 600ms
+      const step = Math.min(120, 600 / Math.max(1, arriving.length - 1))
+      arriving.forEach((el, k) => {
+        const delay = Math.round(k * step)
+        el.style.setProperty('--reveal-delay', `${delay}ms`)
+        el.classList.replace('reveal-pending', 'reveal-in')
+        // Drop the animation once it has played, so hover effects on the block and its photo work again
+        setTimeout(() => { el.classList.remove('reveal-in'); el.style.removeProperty('--reveal-delay') }, delay + 1700)
+      })
+    }
+    const io = new IntersectionObserver((entries) => play(entries.filter((e) => e.isIntersecting).map((e) => e.target)), { rootMargin: '0px 0px -20% 0px', threshold: 0 })
     reveals.forEach((el) => {
       if (el.getBoundingClientRect().top > fold) { el.classList.add('reveal-pending'); io.observe(el) }
     })
+    // Backup for fast scrolls and jump links, which can carry a block past the screen without the observer seeing it
+    let ticking = false
+    const sweep = () => {
+      ticking = false
+      const line = window.innerHeight * 0.8
+      const passed = $$('.reveal-pending').filter((el) => el.getBoundingClientRect().top < line)
+      if (passed.length) play(passed)
+    }
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep) } }, { passive: true })
   }
 
   // About client orbit: eased in as it scrolls into view and eased out as it leaves (CSS reads --p)
@@ -106,6 +132,16 @@
   const proc = $('[data-proc]')
   if (proc) {
     const steps = $$('.proc-step', proc)
+    // Desktop: fit the timeline to its tallest card above and below the line (cards sit 40px from it)
+    const fit = () => {
+      const tallest = (sel) => Math.max(0, ...$$(sel, proc).map((c) => c.offsetHeight))
+      const up = tallest('.is-up .proc-card') + 40
+      proc.style.setProperty('--proc-mid', `${up}px`)
+      proc.style.setProperty('--proc-h', `${up + tallest('.is-down .proc-card') + 40}px`)
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    document.fonts?.ready.then(fit)
     const setP = (p) => {
       proc.style.setProperty('--p', p.toFixed(3))
       steps.forEach((s) => s.classList.toggle('is-on', p >= Number(s.style.getPropertyValue('--at')) - 0.001))
