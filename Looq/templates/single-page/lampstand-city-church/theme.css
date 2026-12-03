@@ -189,7 +189,7 @@
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-canvas); border-bottom: 1px solid transparent; transition: border-color var(--dur-base); }
   .site-header.is-stuck, .site-header.menu-open { border-bottom-color: var(--color-line); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); height: var(--header-h); }
-  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--color-ink); }
+  .logo { width: fit-content; justify-self: start; display: inline-flex; align-items: center; gap: 10px; color: var(--color-ink); }
   .logo-mark { width: 22px; height: 30px; fill: var(--color-ink); flex: none; }
   .logo-mark .flame { fill: var(--color-marker); stroke: var(--color-ink); stroke-width: 1.2; }
   .logo-text { display: grid; line-height: 1; }
