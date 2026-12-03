@@ -1,0 +1,13 @@
+{
+  "slug": "single-page/nkwa-asuo-assembly",
+  "name": "Nkwa Asuo Gospel Assembly",
+  "industry": "church",
+  "wave": 1,
+  "type": "landing-page",
+  "archetype": ["A", "B"],
+  "pages": ["index.html"],
+  "tags": ["one-page", "church", "pentecostal", "prayer", "dawn-prayer", "all-night", "kasoa", "central-region", "ghana", "twi-and-english", "prayer-clock", "live-status", "testimonies", "building-fund", "buy-a-block", "calculator", "whatsapp-pledge", "momo", "prayer-request", "stylised-map", "dark", "cocoa", "ember", "amber", "duotone", "blob-badges", "wide-type"],
+  "description": "Dark, glowing one-page site for a prayer-centred Pentecostal church in Millennium City, Kasoa: cocoa night, ember orange and lamp amber with Syne headings and Barlow text, a water-drop-and-flame mark and soft lamp light behind key blocks. A full-bleed worship hero with a live pill that says when dawn prayer is on (with the prayer line) or what is next; a 24-hour prayer clock with day tabs, coloured arcs for each gathering, a hand on the current Kasoa time and a 'next in 7 h 46 min' centre, all read from one editable schedule table (including the last-Friday all-night); an all-night band with the next date; three beliefs on sepia-ember duotone photos with amber blob number badges; testimony time with arched portraits; a building project with a block-by-block progress wall, phases and a 'buy a block' calculator (blocks, cement, roofing sheets in GH₵) that writes a WhatsApp pledge; MoMo and bank details with copy buttons; a prayer request form with anonymous and call-me options; and a dark visit card over a hand-drawn Kasoa map with directions, prayer line and Ghana Post GPS.",
+  "designSystem": { "version": "0.2.0", "theme": "own" },
+  "tailwindVersion": "4.x"
+}
