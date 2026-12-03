@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asbury Methodist Church · A Methodist society in Pedu, Cape Coast</title>
+  <meta name="description" content="Asbury Methodist Church, Pedu, Cape Coast. Sunday worship in English at 6:30 and in Fante at 9:00, ministries for every age, upcoming events, sermons online, prayer requests and giving by MoMo.">
+  <meta name="theme-color" content="#fbfaf8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Asbury Methodist Church · Pedu, Cape Coast">
+  <meta property="og:description" content="Worship in English and Fante every Sunday. Come as you are; there is a seat for you.">
+  <meta property="og:image" content="./assets/images/chapel-interior.jpg">
+  <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/schibsted-grotesk-400-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/jost-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Set the liturgical season before the first paint so the colour never flashes. main.js uses the same rules for the labels. */
+    (function () {
+      var h = document.documentElement; h.classList.add('js')
+      var D = 864e5, now = new Date(), t = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) /* Ghana is GMT all year */
+      function easter(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), k = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), l = (32 + 2 * e + 2 * i - k - c % 4) % 7, m = Math.floor((a + 11 * k + 22 * l) / 451), n = k + l - 7 * m + 114; return Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1) }
+      function advent(y) { var x = Date.UTC(y, 11, 25); return x - ((new Date(x).getUTCDay() || 7) + 21) * D }
+      var y = new Date(t).getUTCFullYear(), y0 = t >= advent(y) ? y : y - 1, y1 = y0 + 1, E = easter(y1)
+      var j6 = Date.UTC(y1, 0, 6), bap = j6 + (7 - new Date(j6).getUTCDay()) * D, s = 'ordinary'
+      if (t < Date.UTC(y0, 11, 25)) s = 'advent'
+      else if (t < j6) s = 'christmas'
+      else if (t <= bap) s = 'epiphany'
+      else if (t >= E - 46 * D && t < E - 7 * D) s = 'lent'
+      else if (t >= E - 7 * D && t < E) s = 'holyweek'
+      else if (t >= E && t < E + 49 * D) s = 'easter'
+      else if (t >= E + 49 * D && t < E + 56 * D) s = 'pentecost'
+      h.dataset.season = s
+    })()
+  </script>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/main.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    "name": "Asbury Methodist Church",
+    "description": "A society of the Methodist Church Ghana in Pedu, Cape Coast, worshipping in English and Fante.",
+    "telephone": "+233332134180",
+    "email": "office@asburymethodistpedu.org.gh",
+    "address": { "@type": "PostalAddress", "streetAddress": "Pedu Estate Road, Pedu (CC-089-4417)", "addressLocality": "Cape Coast", "addressRegion": "Central Region", "addressCountry": "GH" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "06:30", "closes": "11:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "18:00", "closes": "19:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "05:30", "closes": "06:30" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap bar">
+      <a href="#top" class="logo" aria-label="Asbury Methodist Church, back to top">
+        <svg class="logo-mark" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 46V20C4 10.6 11.2 3 20 3s16 7.6 16 17v26Z" fill="var(--color-brand)"/><path d="M20 13v24M13.5 20.5h13" stroke="var(--color-canvas)" stroke-width="3.2" stroke-linecap="square"/><path d="M9 46V21c0-6.6 4.9-12 11-12s11 5.4 11 12v25" fill="none" stroke="var(--color-canvas)" stroke-width="1.2" opacity=".55"/></svg>
+        <span class="logo-text"><span class="logo-name">Asbury Methodist</span><span class="logo-place">Pedu · Cape Coast</span></span>
+      </a>
+      <nav class="nav-wrap" aria-label="Main">
+        <ul class="nav">
+          <li><a class="nav-item" href="#visit" data-nav>Visit</a></li>
+          <li><a class="nav-item" href="#about" data-nav>About</a></li>
+          <li><a class="nav-item" href="#ministries" data-nav>Ministries</a></li>
+          <li><a class="nav-item" href="#events" data-nav>Events</a></li>
+          <li><a class="nav-item" href="#sermons" data-nav>Sermons</a></li>
+          <li><a class="nav-item" href="#contact" data-nav>Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="#give" class="btn btn-brand btn-sm">Give</a>
+        <button type="button" class="round-btn menu-btn" data-menu-button aria-controls="menu-panel" aria-expanded="false" aria-label="Open menu"><span class="burger"><i></i><i></i></span></button>
+      </div>
+    </div>
+    <div class="menu-panel" id="menu-panel">
+      <nav class="wrap" aria-label="Mobile">
+        <ul>
+          <li><a class="menu-link" href="#visit">Service times and location</a></li>
+          <li><a class="menu-link" href="#about">About us</a></li>
+          <li><a class="menu-link" href="#ministries">Ministries</a></li>
+          <li><a class="menu-link" href="#events">Upcoming events</a></li>
+          <li><a class="menu-link" href="#calendar">Church calendar</a></li>
+          <li><a class="menu-link" href="#sermons">Sermons</a></li>
+          <li><a class="menu-link" href="#prayer">Prayer request</a></li>
+          <li><a class="menu-link" href="#give">Give</a></li>
+          <li><a class="menu-link" href="#gallery">Gallery</a></li>
+          <li><a class="menu-link" href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-whatsapp menu-wa" href="https://wa.me/233244182290?text=Hello%20Asbury%20Methodist%2C%20"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>WhatsApp the church office</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ 1. Hero / Welcome ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-panel">
+        <span class="hero-glow" aria-hidden="true"></span>
+        <div class="wrap hero-grid">
+          <div class="hero-body">
+            <p class="season-badge"><span class="season-dot" aria-hidden="true"></span><span data-season-label>Ordinary time</span></p>
+            <h1 id="hero-title" class="d-hero">Hearts still <em>strangely warmed</em>, every Sunday at Pedu.</h1>
+            <p class="lede">Welcome to Asbury Methodist Church, a society of the Methodist Church Ghana on the hill at Pedu, Cape Coast. Come as you are. There is a seat for you, and someone at the door who will learn your name.</p>
+            <div class="hero-actions">
+              <a href="#visit" class="btn btn-light"><span>Plan your visit</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <a href="#sermons" class="btn btn-ghost"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg><span>Watch online</span></a>
+            </div>
+          </div>
+
+          <div class="mosaic">
+            <span class="mosaic-sun" aria-hidden="true"></span>
+            <span class="mosaic-coral" aria-hidden="true"></span>
+            <span class="mosaic-grid" aria-hidden="true"></span>
+            <div class="mosaic-frame">
+              <figure class="tile tile-a"><img src="./assets/images/chapel-interior.jpg" width="1400" height="2100" alt="Inside a simple chapel with white walls, a timber roof and rows of wooden pews facing the altar" fetchpriority="high"></figure>
+              <figure class="tile tile-b"><img src="./assets/images/congregation-bw.jpg" width="1000" height="610" alt="A congregation during a Sunday service in black and white, a man in a suit standing in the aisle"></figure>
+              <div class="tile tile-season" aria-hidden="true"><span class="tile-season-inner"><span class="tile-season-word" data-season-word>Ordinary</span><span class="tile-season-small">the church year</span></span></div>
+              <figure class="tile tile-d"><img src="./assets/images/communion-table.jpg" width="1000" height="668" alt="Brass communion plates, a chalice and bread laid out on a table"></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. Service times and location ============ -->
+    <section class="sec" id="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <div class="sec-head sec-head-split">
+          <div class="grid gap-4"><p class="eyebrow">Service times and location</p><h2 id="visit-title" class="d-lg">Join us this Sunday</h2></div>
+          <p class="lede sec-aside">Two services every Sunday, one in English and one in Fante, and two short gatherings in the week. Everyone is welcome at all of them.</p>
+        </div>
+
+        <div class="visit-grid">
+          <div class="card times-card" data-reveal>
+            <div class="card-head">
+              <h3 class="d-sm">Service times</h3>
+              <p class="next-service" data-next-service aria-live="polite">Services every Sunday, Wednesday and Friday</p>
+            </div>
+            <h4 class="times-group">Sunday services</h4>
+            <ul class="service-list">
+              <li data-service-time='{"day":0,"start":"06:30","end":"08:30","name":"English service"}'><span class="svc-when"><span class="svc-time">6:30</span><span class="svc-until">to 8:30</span></span><span class="svc-name">English service<small>Hymns, sermon and prayers. Holy Communion on the first Sunday of the month.</small></span></li>
+              <li data-service-time='{"day":0,"start":"09:00","end":"11:30","name":"Fante service"}'><span class="svc-when"><span class="svc-time">9:00</span><span class="svc-until">to 11:30</span></span><span class="svc-name">Fante service<small>With Ebibindwom lyrics; the sermon is interpreted into English. Children's church at the same time.</small></span></li>
+            </ul>
+            <h4 class="times-group">Midweek</h4>
+            <ul class="service-list">
+              <li data-service-time='{"day":3,"start":"18:00","end":"19:30","name":"Bible class"}'><span class="svc-when"><span class="svc-time">18:00</span><span class="svc-until">Wednesday</span></span><span class="svc-name">Bible class and class meetings<small>Small groups led by class leaders, in the chapel and the vestry.</small></span></li>
+              <li data-service-time='{"day":5,"start":"05:30","end":"06:30","name":"Morning devotion"}'><span class="svc-when"><span class="svc-time">5:30</span><span class="svc-until">Friday</span></span><span class="svc-name">Morning devotion<small>Prayer and a short word before work, done by 6:30.</small></span></li>
+            </ul>
+            <div class="card-foot"><a class="link" href="#sermons"><span>Can't come in person? Watch online</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+
+          <div class="card place-card" data-reveal>
+            <!-- The map and the "Get directions" link both come from data-lat and data-lng (main.js). Set them to the church's own location. -->
+            <div class="place-map" data-map data-lat="5.12121" data-lng="-1.27186" data-place="Pedu Junction, Cape Coast">
+              <a class="map-fallback" href="https://www.openstreetmap.org/?mlat=5.12121&amp;mlon=-1.27186#map=17/5.12121/-1.27186">Open the map of Pedu Junction</a>
+            </div>
+            <div class="place-body">
+              <h3 class="d-sm">Find us</h3>
+              <dl class="visit-facts">
+                <div><dt>Address</dt><dd>Pedu Estate Road, Pedu, Cape Coast<br>Ghana Post GPS CC-089-4417</dd></div>
+                <div><dt>Directions</dt><dd>Two minutes' walk up the hill from Pedu Junction, behind the mango trees. Taxis from Kotokuraba stop at the junction; ask for “Asbury chapel”.</dd></div>
+                <div><dt>Parking</dt><dd>In the school compound next door; stewards will wave you in.</dd></div>
+              </dl>
+              <div class="place-actions"><a class="btn btn-brand" data-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=5.12121,-1.27186"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Get directions</span></a><a class="link" data-map-link href="https://www.openstreetmap.org/?mlat=5.12121&amp;mlon=-1.27186#map=17/5.12121/-1.27186"><span>View larger map</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. About the church ============ -->
+    <section class="sec sec-paper" id="about" aria-labelledby="about-title">
+      <div class="wrap duo-grid">
+        <div class="duo-media" data-reveal>
+          <span class="duo-dots" aria-hidden="true"></span>
+          <figure class="duo-photo"><img src="./assets/images/worshipper-joy.jpg" width="1500" height="1000" alt="A young woman smiling with her hands on her heart in front of the altar rail" loading="lazy"></figure>
+          <figure class="duo-photo-small"><img src="./assets/images/bible-on-lap.jpg" width="900" height="600" alt="A woman in a printed dress following the reading in the Bible on her lap" loading="lazy"></figure>
+        </div>
+
+        <div class="duo-body">
+          <p class="eyebrow">About us</p>
+          <h2 id="about-title" class="d-lg">A Methodist society on the hill since 1961</h2>
+          <p class="lede">Asbury began in 1961 as a class meeting of twelve families under a mango tree at Pedu. Today we are a society of the Methodist Church Ghana, Cape Coast circuit: about 600 members, two Sunday services, and the Methodist primary school next door.</p>
+
+          <div class="mv">
+            <div class="mv-item"><h3 class="mv-title">Our mission</h3><p>To make disciples of Jesus Christ in Pedu and beyond, through worship, teaching and service.</p></div>
+            <div class="mv-item"><h3 class="mv-title">Our vision</h3><p>A church where every member knows God, knows one another and serves the town.</p></div>
+          </div>
+
+          <h3 class="label">What we believe</h3>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.5 2.6 2.6L16 9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Salvation by grace, through faith in Christ</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.5 2.6 2.6L16 9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>The Bible as our guide for faith and life</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.5 2.6 2.6L16 9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Holiness of heart and life</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.5 2.6 2.6L16 9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Faith that serves the poor and the town</li>
+          </ul>
+
+          <figure class="pastor-note">
+            <blockquote><p>“Whether you were baptised here or have never been inside a church, you are welcome at Asbury. Sit with us on Sunday, and stay for the handshake at the door.”</p></blockquote>
+            <figcaption class="person-chip">
+              <span class="avatar"><img src="./assets/images/minister-kwesi.jpg" width="800" height="1200" alt="" loading="lazy"></span>
+              <span class="person-chip-text"><span class="person-chip-name">Rev. Kwesi Ansah-Mensah</span><span class="person-chip-role">Superintendent Minister</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. Ministries and departments ============ -->
+    <section class="sec" id="ministries" aria-labelledby="ministries-title">
+      <div class="wrap">
+        <div class="fellow-head">
+          <div class="grid content-start gap-4"><p class="eyebrow">Ministries</p><h2 id="ministries-title" class="d-lg">A place for every age</h2><p class="lede">From the children's band to the women's and men's fellowships, every ministry meets weekly or monthly. Visit any of them twice before you decide; the leader will be glad to see you.</p></div>
+          <div class="fellow-pics">
+            <figure class="dia dia-1"><img src="./assets/images/womens-fellowship.jpg" width="900" height="600" alt="A smiling woman in a headwrap and patterned dress" loading="lazy"></figure>
+            <figure class="dia dia-2"><img src="./assets/images/school-children.jpg" width="1000" height="750" alt="Schoolchildren in bright uniforms gathered on a playing field" loading="lazy"></figure>
+          </div>
+        </div>
+
+        <table class="register" data-reveal>
+          <caption class="sr-only">Ministries, when they meet and who leads them</caption>
+          <thead><tr><th scope="col">Ministry</th><th scope="col">Meets</th><th scope="col">Leader</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="reg-name"><span class="reg-tag">Children</span>Christ's Little Band<small>Children aged 4 to 12, in the school block</small></th><td class="reg-when">Sundays, during the 9:00 service</td><td class="reg-who">Sis. Adwoa Koomson</td></tr>
+            <tr><th scope="row" class="reg-name"><span class="reg-tag">Children</span>Girls' and Boys' Brigade<small>Drill, first aid and the band for the Easter procession</small></th><td class="reg-when">Saturdays, 9:00</td><td class="reg-who">Capt. Ekow Bentil</td></tr>
+            <tr><th scope="row" class="reg-name"><span class="reg-tag">Youth</span>Youth Fellowship<small>Ages 18 to 35: Bible study, sports and the annual camp</small></th><td class="reg-when">Sundays, 15:00</td><td class="reg-who">Bro. Fiifi Sam</td></tr>
+            <tr><th scope="row" class="reg-name"><span class="reg-tag">Women</span>Women's Fellowship<small>Bible study, welfare and Mothers' Day</small></th><td class="reg-when">Wednesdays, 16:30</td><td class="reg-who">Mrs Esi Turkson</td></tr>
+            <tr><th scope="row" class="reg-name"><span class="reg-tag">Men</span>Men's Fellowship<small>Prayer breakfast and the chapel maintenance team</small></th><td class="reg-when">First Saturday, 7:00</td><td class="reg-who">Mr Kofi Amissah</td></tr>
+            <tr><th scope="row" class="reg-name"><span class="reg-tag">Worship</span>Church Choir<small>Robed choir and anthems for both services</small></th><td class="reg-when">Tuesdays and Fridays, 18:30</td><td class="reg-who">Choirmaster Paa Kow Essel</td></tr>
+            <tr><th scope="row" class="reg-name"><span class="reg-tag">Worship</span>Singing Band<small>The old Methodist hymns and Ebibindwom, sung in parts</small></th><td class="reg-when">Thursdays, 18:30</td><td class="reg-who">Mr Kwamina Hayford</td></tr>
+            <tr><th scope="row" class="reg-name"><span class="reg-tag">Outreach and missions</span>Susanna Wesley Mission Auxiliary<small>SUWMA: mission, hospital visits and care for widows</small></th><td class="reg-when">Second Saturday, 15:00</td><td class="reg-who">Mrs Aba Quayson</td></tr>
+            <tr><th scope="row" class="reg-name"><span class="reg-tag">Outreach and missions</span>Evangelism team<small>Street outreach at Pedu market and visits to the teaching hospital</small></th><td class="reg-when">Saturdays, 7:30</td><td class="reg-who">Bro. Kojo Arhin</td></tr>
+          </tbody>
+        </table>
+        <a class="link reg-cta" href="https://wa.me/233244182290?text=Hello%2C%20I%20would%20like%20to%20join%20a%20ministry%3A%20"><span>Ask about joining a ministry on WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ============ 5. Upcoming events (filled from the church calendar below) ============ -->
+    <section class="sec sec-wash" id="events" aria-labelledby="events-title">
+      <div class="wrap">
+        <div class="sec-head sec-head-split">
+          <div class="grid gap-4"><p class="eyebrow">Upcoming events</p><h2 id="events-title" class="d-lg">Coming up at Asbury</h2></div>
+          <div class="sec-aside grid gap-2 justify-items-start">
+            <p class="lede">Everyone is welcome, members or not. Let us know you are coming so we can save you a seat, a programme and a plate.</p>
+            <a class="link" href="#calendar"><span>See the whole year</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <!-- main.js replaces these cards with the next three events from the church calendar. Edit events there, not here. -->
+        <ul class="events" data-upcoming data-reveal>
+          <li class="event">
+            <figure class="event-photo"><img src="./assets/images/event-carols.jpg" width="1000" height="667" alt="Rows of small lit candles in a dim church" loading="lazy"><time class="event-date" datetime="2026-12-20"><span>20</span>Dec</time></figure>
+            <div class="event-body">
+              <h3 class="event-name">Carols by candlelight</h3>
+              <p class="event-text">Nine lessons and carols with the Church Choir and the Singing Band, then cocoa and bread in the yard.</p>
+              <ul class="event-meta">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Sunday 20 December, 18:30</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>The chapel, Pedu</span></li>
+              </ul>
+              <a class="btn btn-line btn-sm" href="https://wa.me/233244182290?text=RSVP%3A%20Carols%20by%20candlelight.%20Number%20of%20people%3A%20">RSVP on WhatsApp</a>
+            </div>
+          </li>
+          <li class="event">
+            <figure class="event-photo is-plain" aria-hidden="true"><time class="event-date" datetime="2026-12-25"><span>25</span>Dec</time></figure>
+            <div class="event-body">
+              <h3 class="event-name">Christmas Day</h3>
+              <p class="event-text">One joyful service in English and Fante, with Holy Communion. Children bring their nativity play.</p>
+              <ul class="event-meta">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Friday 25 December, 8:00, one combined service</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>The chapel, Pedu</span></li>
+              </ul>
+            </div>
+          </li>
+          <li class="event">
+            <figure class="event-photo"><img src="./assets/images/event-youth-camp.jpg" width="1000" height="667" alt="Young people playing on a Ghanaian beach, one doing a backflip" loading="lazy"><time class="event-date" datetime="2026-12-28"><span>28</span>Dec</time></figure>
+            <div class="event-body">
+              <h3 class="event-name">Youth camp, Elmina</h3>
+              <p class="event-text">Three days of Bible study, games and the beach for ages 18 to 35. GH₵ 150 covers meals and transport.</p>
+              <ul class="event-meta">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>28 to 30 December, bus leaves at 7:00</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Methodist retreat centre, Elmina</span></li>
+              </ul>
+              <a class="btn btn-line btn-sm" href="https://wa.me/233244182290?text=Register%20me%20for%20the%20youth%20camp%20in%20Elmina.%20Name%3A%20">Register on WhatsApp</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 5b. Church calendar: the one place to edit events ============
+         Each event repeats every year by its data-rule, and main.js works out the next date:
+           fixed:MM-DD      the same date every year            fixed:12-31 = Watchnight
+           nth:N:W:M        Nth weekday W (0 = Sunday) of month M; N = -1 for the last one   nth:1:0:1 = first Sunday of January
+           easter:±D        D days from Easter Sunday            easter:-46 = Ash Wednesday
+           advent:±D        D days from Advent Sunday            advent:21 = the Sunday before Christmas
+         Optional: data-days (length), data-when, data-venue, data-image + data-alt (photo for the card),
+         data-rsvp (WhatsApp message) + data-cta (button text). The dates written below are only the no-JavaScript fallback. -->
+    <section class="sec sec-paper" id="calendar" aria-labelledby="calendar-title">
+      <div class="wrap">
+        <div class="sec-head sec-head-split">
+          <div class="grid gap-4"><p class="eyebrow">Church calendar</p><h2 id="calendar-title" class="d-lg">Our year at Asbury</h2></div>
+          <p class="lede sec-aside">Every service and celebration in the next twelve months, around the colours of the church year. Tap a dot to see the event; Easter, Covenant Sunday and the harvest move each year, and the wheel works out the dates.</p>
+        </div>
+        <div class="wheel-wrap" data-wheel hidden></div>
+        <div class="cal" id="cal-list" data-calendar data-wa="233244182290" data-reveal>
+            <section class="cal-month">
+              <h3 class="cal-month-name">December <span>2026</span></h3>
+              <ul class="cal-list">
+                <li class="cal-item" data-event data-rule="advent:21" data-when="18:30" data-venue="The chapel, Pedu" data-image="./assets/images/event-carols.jpg" data-alt="Rows of small lit candles in a dim church" data-rsvp="RSVP: Carols by candlelight. Number of people: " data-cta="RSVP on WhatsApp"><time class="cal-date" datetime="2026-12-20"><span>20</span>Sun</time><span class="cal-info"><span class="cal-name">Carols by candlelight</span><span class="cal-text">Nine lessons and carols with the Church Choir and the Singing Band, then cocoa and bread in the yard.</span><span class="cal-when">18:30 · The chapel, Pedu</span></span></li>
+                <li class="cal-item" data-event data-rule="fixed:12-25" data-when="8:00, one combined service" data-venue="The chapel, Pedu"><time class="cal-date" datetime="2026-12-25"><span>25</span>Fri</time><span class="cal-info"><span class="cal-name">Christmas Day</span><span class="cal-text">One joyful service in English and Fante, with Holy Communion. Children bring their nativity play.</span><span class="cal-when">8:00, one combined service · The chapel, Pedu</span></span></li>
+                <li class="cal-item" data-event data-rule="fixed:12-28" data-days="3" data-when="bus leaves at 7:00" data-venue="Methodist retreat centre, Elmina" data-image="./assets/images/event-youth-camp.jpg" data-alt="Young people playing on a Ghanaian beach, one doing a backflip" data-rsvp="Register me for the youth camp in Elmina. Name: " data-cta="Register on WhatsApp"><time class="cal-date" datetime="2026-12-28"><span>28–30</span>3 days</time><span class="cal-info"><span class="cal-name">Youth camp, Elmina</span><span class="cal-text">Three days of Bible study, games and the beach for ages 18 to 35. GH₵ 150 covers meals and transport.</span><span class="cal-when">Bus leaves at 7:00 · Methodist retreat centre, Elmina</span></span></li>
+                <li class="cal-item" data-event data-rule="fixed:12-31" data-when="22:00" data-venue="The chapel, Pedu" data-image="./assets/images/event-watchnight.jpg" data-alt="Worshippers singing in a church as sunlight streams through a high window" data-rsvp="RSVP: Watchnight service. Number of people: " data-cta="RSVP on WhatsApp"><time class="cal-date" datetime="2026-12-31"><span>31</span>Thu</time><span class="cal-info"><span class="cal-name">Watchnight service</span><span class="cal-text">We see the old year out in prayer and testimony, and cross into the new one together.</span><span class="cal-when">22:00 · The chapel, Pedu</span></span></li>
+              </ul>
+            </section>
+            <section class="cal-month">
+              <h3 class="cal-month-name">January <span>2027</span></h3>
+              <ul class="cal-list">
+                <li class="cal-item" data-event data-rule="nth:1:0:1" data-when="8:00, one combined service" data-venue="The chapel, Pedu"><time class="cal-date" datetime="2027-01-03"><span>3</span>Sun</time><span class="cal-info"><span class="cal-name">Covenant Sunday</span><span class="cal-text">We renew John Wesley&#x27;s covenant prayer together: “I am no longer my own, but thine.”</span><span class="cal-when">8:00, one combined service · The chapel, Pedu</span></span></li>
+                <li class="cal-item" data-event data-rule="nth:1:1:1" data-days="5" data-when="5:30 and 18:30 each day" data-venue="The chapel, Pedu"><time class="cal-date" datetime="2027-01-04"><span>4–8</span>5 days</time><span class="cal-info"><span class="cal-name">Week of prayer and fasting</span><span class="cal-text">Five mornings and five evenings of prayer to begin the year, led by a different fellowship each day.</span><span class="cal-when">5:30 and 18:30 each day · The chapel, Pedu</span></span></li>
+              </ul>
+            </section>
+            <section class="cal-month">
+              <h3 class="cal-month-name">February <span>2027</span></h3>
+              <ul class="cal-list">
+                <li class="cal-item" data-event data-rule="easter:-46" data-when="Ashing at 6:00 and 18:00" data-venue="The chapel, Pedu"><time class="cal-date" datetime="2027-02-10"><span>10</span>Wed</time><span class="cal-info"><span class="cal-name">Ash Wednesday</span><span class="cal-text">Lent begins. A short service with the imposition of ashes, morning and evening.</span><span class="cal-when">Ashing at 6:00 and 18:00 · The chapel, Pedu</span></span></li>
+              </ul>
+            </section>
+            <section class="cal-month">
+              <h3 class="cal-month-name">March <span>2027</span></h3>
+              <ul class="cal-list">
+                <li class="cal-item" data-event data-rule="easter:-7" data-when="procession from 6:00" data-venue="From Pedu Junction to the chapel"><time class="cal-date" datetime="2027-03-21"><span>21</span>Sun</time><span class="cal-info"><span class="cal-name">Palm Sunday</span><span class="cal-text">The Girls&#x27; and Boys&#x27; Brigade band leads the palm procession up the hill to the chapel.</span><span class="cal-when">Procession from 6:00 · From Pedu Junction to the chapel</span></span></li>
+                <li class="cal-item" data-event data-rule="easter:-2" data-when="9:00" data-venue="The chapel, Pedu"><time class="cal-date" datetime="2027-03-26"><span>26</span>Fri</time><span class="cal-info"><span class="cal-name">Good Friday</span><span class="cal-text">A quiet service of the cross, with readings of the Passion in English and Fante.</span><span class="cal-when">9:00 · The chapel, Pedu</span></span></li>
+                <li class="cal-item" data-event data-rule="easter:0" data-when="dawn service at 5:00" data-venue="Chapel grounds, Pedu"><time class="cal-date" datetime="2027-03-28"><span>28</span>Sun</time><span class="cal-info"><span class="cal-name">Easter Day</span><span class="cal-text">We greet the risen Christ at sunrise on the chapel grounds, then breakfast together.</span><span class="cal-when">Dawn service at 5:00 · Chapel grounds, Pedu</span></span></li>
+              </ul>
+            </section>
+            <section class="cal-month">
+              <h3 class="cal-month-name">May <span>2027</span></h3>
+              <ul class="cal-list">
+                <li class="cal-item" data-event data-rule="nth:2:0:5" data-when="at both services" data-venue="The chapel, Pedu"><time class="cal-date" datetime="2027-05-09"><span>9</span>Sun</time><span class="cal-info"><span class="cal-name">Mothers&#x27; Day</span><span class="cal-text">The Women&#x27;s Fellowship leads worship, and every mother goes home with a gift from the children.</span><span class="cal-when">At both services · The chapel, Pedu</span></span></li>
+                <li class="cal-item" data-event data-rule="easter:49" data-when="at both services" data-venue="The chapel, Pedu"><time class="cal-date" datetime="2027-05-16"><span>16</span>Sun</time><span class="cal-info"><span class="cal-name">Pentecost Sunday</span><span class="cal-text">The birthday of the church. Wear red, and stay for the fellowship lunch after the 9:00 service.</span><span class="cal-when">At both services · The chapel, Pedu</span></span></li>
+                <li class="cal-item" data-event data-rule="fixed:05-24" data-when="18:30" data-venue="The chapel, Pedu"><time class="cal-date" datetime="2027-05-24"><span>24</span>Mon</time><span class="cal-info"><span class="cal-name">Aldersgate Day</span><span class="cal-text">An evening service for the night John Wesley&#x27;s heart was “strangely warmed”, with the Singing Band.</span><span class="cal-when">18:30 · The chapel, Pedu</span></span></li>
+              </ul>
+            </section>
+            <section class="cal-month">
+              <h3 class="cal-month-name">June <span>2027</span></h3>
+              <ul class="cal-list">
+                <li class="cal-item" data-event data-rule="nth:3:0:6" data-when="at both services" data-venue="The chapel, Pedu"><time class="cal-date" datetime="2027-06-20"><span>20</span>Sun</time><span class="cal-info"><span class="cal-name">Fathers&#x27; Day</span><span class="cal-text">The Men&#x27;s Fellowship leads worship and hosts a breakfast for the whole society.</span><span class="cal-when">At both services · The chapel, Pedu</span></span></li>
+              </ul>
+            </section>
+            <section class="cal-month">
+              <h3 class="cal-month-name">August <span>2027</span></h3>
+              <ul class="cal-list">
+                <li class="cal-item" data-event data-rule="nth:2:0:8" data-when="8:00, one combined service" data-venue="The chapel, Pedu"><time class="cal-date" datetime="2027-08-08"><span>8</span>Sun</time><span class="cal-info"><span class="cal-name">Anniversary thanksgiving</span><span class="cal-text">We give thanks for every year since 1961, with past ministers, old members and a durbar after church.</span><span class="cal-when">8:00, one combined service · The chapel, Pedu</span></span></li>
+              </ul>
+            </section>
+            <section class="cal-month">
+              <h3 class="cal-month-name">November <span>2027</span></h3>
+              <ul class="cal-list">
+                <li class="cal-item" data-event data-rule="nth:1:0:11" data-when="8:00, then the bazaar" data-venue="The chapel and the school compound"><time class="cal-date" datetime="2027-11-07"><span>7</span>Sun</time><span class="cal-info"><span class="cal-name">Harvest thanksgiving</span><span class="cal-text">Our biggest Sunday: every fellowship brings its harvest, then the bazaar and the auction.</span><span class="cal-when">8:00, then the bazaar · The chapel and the school compound</span></span></li>
+              </ul>
+            </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. Sermons ============ -->
+    <section class="sec" id="sermons" aria-labelledby="sermons-title">
+      <div class="wrap">
+        <div class="sec-head sec-head-split">
+          <div class="grid gap-4"><p class="eyebrow">Sermons</p><h2 id="sermons-title" class="d-lg">Latest messages</h2></div>
+          <p class="lede sec-aside">Both Sunday services stream live on YouTube. Missed a Sunday? Watch or listen to the sermon here during the week.</p>
+        </div>
+
+        <article class="sermon" aria-labelledby="sermon-title" data-reveal>
+          <a class="sermon-video" href="https://www.youtube.com/@asburymethodistpedu/videos">
+            <img src="./assets/images/sermon-pulpit.jpg" width="1400" height="935" alt="" loading="lazy">
+            <span class="sermon-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg></span>
+            <span class="sermon-dur">38 min</span>
+            <span class="sr-only">Watch “Keep awake” on YouTube</span>
+          </a>
+          <div class="sermon-body">
+            <p class="sermon-kicker">Latest · Sunday 29 November 2026</p>
+            <h3 id="sermon-title" class="sermon-title">Keep awake: living ready for Christ</h3>
+            <p class="sermon-meta">Rev. Efua Quansah · Mark 13:24–37</p>
+            <p>The first Sunday of Advent. Waiting is not wasted time: how to keep faith awake through a long week, a long illness or a long year.</p>
+            <div class="sermon-actions">
+              <a class="btn btn-brand" href="https://www.youtube.com/@asburymethodistpedu/videos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg><span>Watch on YouTube</span></a>
+              <a class="btn btn-line" href="https://asburymethodistpedu.mixlr.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1Zm16 0h-3v6h2a1 1 0 0 0 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Listen</span></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="sermon-more" data-reveal>
+          <h3 class="label">Earlier messages</h3>
+          <ol class="sermon-list">
+            <li><time datetime="2026-11-22">22 Nov</time><span class="sl-title">Christ the King, and the least of these<small>Rev. Kwesi Ansah-Mensah · Matthew 25:31–46</small></span><a class="link" href="https://www.youtube.com/@asburymethodistpedu/videos" aria-label="Watch Christ the King, and the least of these"><span>Watch</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><time datetime="2026-11-15">15 Nov</time><span class="sl-title">Faithful with what you are given<small>Mr Kobina Eshun, local preacher · Matthew 25:14–30</small></span><a class="link" href="https://www.youtube.com/@asburymethodistpedu/videos" aria-label="Watch Faithful with what you are given"><span>Watch</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><time datetime="2026-11-08">8 Nov</time><span class="sl-title">Bring the whole harvest<small>Rev. Kwesi Ansah-Mensah · Malachi 3:8–12</small></span><a class="link" href="https://www.youtube.com/@asburymethodistpedu/videos" aria-label="Watch Bring the whole harvest"><span>Watch</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ol>
+          <a class="link" href="https://www.youtube.com/@asburymethodistpedu/videos"><span>All messages on YouTube</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. Prayer request ============ -->
+    <section class="sec sec-wash" id="prayer" aria-labelledby="prayer-title">
+      <div class="wrap prayer-grid">
+        <div class="prayer-intro">
+          <p class="eyebrow">Prayer request</p>
+          <h2 id="prayer-title" class="d-lg">Tell us what to pray for</h2>
+          <p class="lede">A sick child, a job interview, a hard week. Our ministers and the prayer band pray over every request at Friday morning devotion. You do not have to give your name.</p>
+          <ul class="checks checks-1">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.5 2.6 2.6L16 9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Read only by the ministers and the prayer band</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.5 2.6 2.6L16 9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Prayed over every Friday at 5:30</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.5 2.6 2.6L16 9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>For a death or an emergency, call a minister on <a class="text-link" href="tel:+233543379015">054 337 9015</a></span></li>
+          </ul>
+        </div>
+
+        <div class="form-box" id="request">
+          <form data-form novalidate action="#" aria-labelledby="form-title">
+            <h3 id="form-title" class="d-sm">Send a prayer request</h3>
+            <p class="form-msg" data-form-msg hidden role="alert">Please fill in the fields marked below.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Your name <span class="opt">(optional)</span></label>
+                <input id="f-name" name="name" class="input" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="f-email">Email <span class="opt">(optional)</span></label>
+                <input id="f-email" name="email" type="email" class="input" autocomplete="email">
+                <p class="err" id="f-email-error" hidden>Check the email address.</p>
+              </div>
+              <div class="field full">
+                <label for="f-msg">Your prayer request</label>
+                <textarea id="f-msg" name="message" class="input" rows="5" required placeholder="Tell us as much or as little as you like"></textarea>
+                <p class="err" id="f-msg-error" hidden>Write your prayer request.</p>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+            </div>
+            <div class="form-foot">
+              <p class="small">Kept private to the ministers and the prayer band. <button type="button" class="text-link" data-open-dialog="privacy">Privacy notice</button></p>
+              <button type="submit" class="btn btn-brand">Send request</button>
+            </div>
+          </form>
+          <div class="form-success" data-form-success hidden tabindex="-1">
+            <span class="success-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3 class="d-sm">Medaase<span data-success-name></span>.</h3>
+            <p>Your request is with the ministers and the prayer band, and we will pray over it on Friday morning. If you gave an email address, a minister may write to you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. Giving ============ -->
+    <section class="sec give" id="give" aria-labelledby="give-title">
+      <div class="wrap">
+        <div class="give-head">
+          <div class="grid content-start gap-4">
+            <p class="eyebrow">Give</p>
+            <h2 id="give-title" class="d-lg">Tithes, offerings and the harvest</h2>
+            <p class="lede">Every cedi is counted by two stewards and reported to the leaders' meeting each quarter. Give online with a card or MoMo, or use the details below.</p>
+            <a class="btn btn-light give-online" href="https://paystack.com/pay/asbury-methodist-pedu"><span>Give online</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+          <ul class="funds" aria-label="What you can give to">
+            <li><strong>Tithe</strong><span>One tenth, recorded on your tithe card</span></li>
+            <li><strong>Offering</strong><span>For the work and upkeep of the society</span></li>
+            <li><strong>Harvest pledge</strong><span>Paid in parts before the harvest in November</span></li>
+            <li><strong>Benevolent fund</strong><span>For members in hardship, bereavement and illness</span></li>
+          </ul>
+        </div>
+        <div class="give-grid">
+          <div class="give-card">
+            <p class="give-kicker">Mobile money</p>
+            <h3 class="give-title">MTN MoMo merchant</h3>
+            <p class="give-number" id="momo-id">413 552</p>
+            <p class="give-meta">Merchant name: Asbury Methodist Society. Dial *170#, choose MoMoPay and enter the ID. Write <em>Tithe</em>, <em>Harvest</em> or your tithe card number as the reference.</p>
+            <button type="button" class="btn btn-line btn-sm copy-btn" data-copy="413552" data-copy-label="MoMo merchant ID"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Copy merchant ID</button>
+          </div>
+          <div class="give-card">
+            <p class="give-kicker">Bank transfer</p>
+            <h3 class="give-title">Asbury Methodist Society, Pedu</h3>
+            <p class="give-number" id="bank-no">1021 3300 4471</p>
+            <p class="give-meta">Community bank, Cape Coast branch. Use your name and the fund as the reference. Giving from abroad? Ask the office for SWIFT details.</p>
+            <button type="button" class="btn btn-line btn-sm copy-btn" data-copy="102133004471" data-copy-label="Account number"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Copy account number</button>
+          </div>
+          <div class="give-card give-card-plain">
+            <p class="give-kicker">At church</p>
+            <h3 class="give-title">Envelopes and tithe cards</h3>
+            <p class="give-meta">Bring your tithe in an envelope with your card number, at either service or to the office. New members collect a tithe card from the society steward; every payment is recorded and shown to you at the year's end.</p>
+            <p class="give-meta">Questions about giving: Mr Ebo Arthur, society steward, <a class="text-link" href="tel:+233249051173">024 905 1173</a>.</p>
+          </div>
+        </div>
+        <p class="copy-status" data-copy-status aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ 9. Gallery and community ============ -->
+    <section class="sec" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="sec-head sec-head-split">
+          <div class="grid gap-4"><p class="eyebrow">Gallery</p><h2 id="gallery-title" class="d-lg">Life at Asbury</h2></div>
+          <div class="sec-aside grid gap-4">
+            <p class="lede">Sundays, the harvest, the children's band and the town we serve. More photos every week on our pages.</p>
+            <div class="flex flex-wrap gap-2">
+              <a class="btn btn-line btn-sm" href="https://www.facebook.com/asburymethodistpedu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Facebook</a>
+              <a class="btn btn-line btn-sm" href="https://www.instagram.com/asburymethodistpedu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>Instagram</a>
+              <a class="btn btn-line btn-sm" href="https://www.youtube.com/@asburymethodistpedu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg>YouTube</a>
+            </div>
+          </div>
+        </div>
+        <ul class="gallery" data-reveal>
+          <li class="g g-a"><figure><img src="./assets/images/gallery-worship.jpg" width="900" height="1350" alt="Worshippers in matching lilac clothes singing and clapping in a church" loading="lazy"><figcaption>Sunday worship</figcaption></figure></li>
+          <li class="g g-b"><figure><img src="./assets/images/gallery-children.jpg" width="1100" height="732" alt="A crowd of smiling children in school uniforms" loading="lazy"><figcaption>Christ's Little Band</figcaption></figure></li>
+          <li class="g g-c"><figure><img src="./assets/images/gallery-harvest.jpg" width="1100" height="786" alt="Women selling yams at an open market under awnings" loading="lazy"><figcaption>Harvest bazaar</figcaption></figure></li>
+          <li class="g g-d"><figure><img src="./assets/images/young-man-bible-pew.jpg" width="1000" height="1499" alt="A young man in a pew reading a small Bible before the service" loading="lazy"><figcaption>Sunday morning</figcaption></figure></li>
+          <li class="g g-e"><figure><img src="./assets/images/gallery-friends.jpg" width="1000" height="667" alt="Two boys with their arms round each other, laughing" loading="lazy"><figcaption>Brigade friends</figcaption></figure></li>
+          <li class="g g-f"><figure><img src="./assets/images/gallery-yams.jpg" width="800" height="1000" alt="A wheelbarrow piled with fresh yams" loading="lazy"><figcaption>Harvest offerings</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. Contact and footer ============ -->
+  <footer class="site-footer" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="footer-cta">
+        <h2 id="contact-title" class="footer-big">Come as you are. <span>There is a seat for you.</span></h2>
+        <a href="#visit" class="btn btn-light"><span>Plan your visit</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+      <div class="footer-grid">
+        <div class="grid content-start gap-4">
+          <a href="#top" class="logo logo-footer" aria-label="Asbury Methodist Church, back to top">
+            <svg class="logo-mark" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 46V20C4 10.6 11.2 3 20 3s16 7.6 16 17v26Z" fill="var(--color-brand)"/><path d="M20 13v24M13.5 20.5h13" stroke="var(--color-night-ink)" stroke-width="3.2" stroke-linecap="square"/></svg>
+            <span class="logo-text"><span class="logo-name">Asbury Methodist</span><span class="logo-place">Pedu · Cape Coast</span></span>
+          </a>
+          <p>A society of the Methodist Church Ghana, Cape Coast circuit. Worshipping at Pedu since 1961.</p>
+          <div class="flex gap-1">
+            <a class="social" href="https://www.youtube.com/@asburymethodistpedu" aria-label="Asbury Methodist on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg></a>
+            <a class="social" href="https://www.facebook.com/asburymethodistpedu" aria-label="Asbury Methodist on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+            <a class="social" href="https://www.instagram.com/asburymethodistpedu" aria-label="Asbury Methodist on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+        <nav aria-label="Footer">
+          <p class="footer-title">Explore</p>
+          <ul class="footer-links footer-links-2">
+            <li><a class="footer-link" href="#visit">Service times</a></li>
+            <li><a class="footer-link" href="#about">About us</a></li>
+            <li><a class="footer-link" href="#ministries">Ministries</a></li>
+            <li><a class="footer-link" href="#events">Events</a></li>
+            <li><a class="footer-link" href="#calendar">Church calendar</a></li>
+            <li><a class="footer-link" href="#sermons">Sermons</a></li>
+            <li><a class="footer-link" href="#prayer">Prayer request</a></li>
+            <li><a class="footer-link" href="#give">Give</a></li>
+            <li><a class="footer-link" href="#gallery">Gallery</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="footer-title">Contact</p>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="tel:+233332134180">033 213 4180 (office, Mon–Fri 9:00–16:00)</a></li>
+            <li><a class="footer-link" href="https://wa.me/233244182290">WhatsApp 024 418 2290</a></li>
+            <li><a class="footer-link" href="mailto:office@asburymethodistpedu.org.gh">office@asburymethodistpedu.org.gh</a></li>
+            <li>Pedu Estate Road, Pedu, Cape Coast · GPS CC-089-4417</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Asbury Methodist Church, Pedu.</p>
+        <button type="button" class="footer-link" data-open-dialog="privacy">Privacy notice</button>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="action-bar" aria-label="Quick actions" data-action-bar data-action-target="#give">
+    <a href="https://wa.me/233244182290" aria-label="WhatsApp the church office"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>WhatsApp</a>
+    <a href="#visit">Plan a visit</a>
+    <a class="is-primary" href="#give">Give</a>
+  </nav>
+
+  <dialog class="dialog" id="privacy" aria-labelledby="privacy-title">
+    <div class="dialog-head"><h2 id="privacy-title" class="d-sm">Privacy notice</h2><button class="round-btn" type="button" aria-label="Close privacy notice" data-close-dialog><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="dialog-body">
+      <p>This website is run by Asbury Methodist Church, Pedu, Cape Coast. When you send a prayer request we receive what you write, and your name and email only if you give them. Only the ministers and the prayer band read requests, and we use your email only to reply to you.</p>
+      <p>We delete prayer requests after three months. RSVPs and registrations sent on WhatsApp are seen by the church office and the event's organisers, and deleted after the event. We do not sell or share your details. Giving by card, MoMo or bank transfer is handled by your provider; we only see the amount and the reference. The map is provided by OpenStreetMap, which receives your device's IP address when the map loads.</p>
+      <p>You can ask to see, correct or delete your details at any time: office@asburymethodistpedu.org.gh or 033 213 4180. We follow Ghana's Data Protection Act, 2012 (Act 843).</p>
+    </div>
+  </dialog>
+</body>
+</html>

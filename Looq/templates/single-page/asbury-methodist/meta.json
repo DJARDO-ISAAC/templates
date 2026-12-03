@@ -1,0 +1,56 @@
+{
+  "slug": "single-page/asbury-methodist",
+  "name": "Asbury Methodist Church",
+  "industry": "church",
+  "wave": 1,
+  "type": "landing-page",
+  "archetype": [
+    "A",
+    "B"
+  ],
+  "pages": [
+    "index.html"
+  ],
+  "tags": [
+    "one-page",
+    "church",
+    "methodist",
+    "mainline",
+    "faith",
+    "cape-coast",
+    "pedu",
+    "ghana",
+    "fante-service",
+    "liturgical-year",
+    "season-colours",
+    "service-times",
+    "openstreetmap",
+    "about-mission-beliefs",
+    "ministries",
+    "events-rsvp",
+    "sermons",
+    "prayer-request-form",
+    "momo-giving",
+    "give-online",
+    "copy-to-clipboard",
+    "gallery",
+    "violet",
+    "marigold",
+    "coral",
+    "bold-sans",
+    "hero-panel",
+    "diamond-mosaic",
+    "rounded",
+    "pill-buttons",
+    "flat",
+    "church-calendar",
+    "recurring-events",
+    "year-wheel"
+  ],
+  "description": "One-page site for a Methodist society in Pedu, Cape Coast, in ten sections: welcome, service times and location, about, ministries, upcoming events, sermons, prayer request, giving, gallery, and contact with the footer. The whole site takes the colour of the current liturgical season, worked out in Ghana time (Advent and Lent violet, Christmas, Epiphany and Easter gold, Holy Week crimson, Pentecost red, Ordinary time green). Clean warm white, one heading face (Schibsted Grotesk) on a strict scale with Jost text, big rounded panels and pill buttons. A season-coloured hero panel with a pulsing season badge and a diamond photo mosaic; Sunday and midweek times with a live next-service line beside an OpenStreetMap map, address and Ghana Post GPS; an about section with a framed photo pair, history, mission and vision, beliefs and the minister's welcome; a ministry register (Christ's Little Band, Youth Fellowship, Women's and Men's Fellowships, Church Choir, Singing Band, SUWMA, evangelism); upcoming event cards with photos and WhatsApp RSVP, filled automatically from a church calendar shown as a year wheel in liturgical colours, whose events repeat every year by rule (fixed date, nth Sunday, or days from Easter or Advent); a video card for the latest sermon with Watch and Listen and earlier messages; a private prayer request form; a rounded giving panel with Give online, MoMo and bank details and copy buttons; a bento gallery; and a dark footer with a big closing line, contact details, navigation and social links.",
+  "designSystem": {
+    "version": "0.2.0",
+    "theme": "own"
+  },
+  "tailwindVersion": "4.x"
+}

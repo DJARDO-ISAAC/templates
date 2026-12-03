@@ -1,0 +1,13 @@
+{
+  "slug": "single-page/lampstand-city-church",
+  "name": "Lampstand City Church",
+  "industry": "church",
+  "wave": 1,
+  "type": "landing-page",
+  "archetype": ["A", "B"],
+  "pages": ["index.html"],
+  "tags": ["one-page", "church", "faith", "charismatic", "young-adults", "east-legon", "accra", "ghana", "highlighter", "marker", "circles", "yellow", "white", "black", "serif", "live-countdown", "first-visit-timeline", "home-cell-finder", "dot-map", "sermon-series", "leaders", "momo-giving", "copy-to-clipboard", "prayer-request", "whatsapp", "dialog"],
+  "description": "One-page site for a young charismatic church in East Legon, Accra, built around a highlighter: a white page, black ink and a saffron marker that swipes behind key words as they scroll into view, with big soft grey and yellow circles, circular portraits with offset rings and line icons on yellow dots. Gloock headings with Plus Jakarta Sans, square 3px buttons. It has a hero with a cluster of circular photos and a live pill that counts down to the next gathering in Ghana time (or links to YouTube while a service is on), a black band of gathering times, a minute-by-minute first Sunday timeline beside a plan-a-visit form with real Sunday dates, three staggered next steps, a home cell finder where area chips and a stylised Greater Accra dot map pick cells with WhatsApp join links (including online cells for Ghanaians abroad), a typographic sermon-series poster with watch and listen links, leaders with bio dialogs, a giving builder that writes a MoMo/bank reference with copy buttons, a yellow-outlined prayer and contact form with a pastors-only option, direct-contact cards and an Act 843 privacy notice.",
+  "designSystem": { "version": "0.2.0", "theme": "own" },
+  "tailwindVersion": "4.x"
+}
