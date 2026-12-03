@@ -2,6 +2,8 @@
   // "name" must match the Worker name in the Cloudflare dashboard
   "name": "templates",
   "compatibility_date": "2026-11-01",
+  // Required by `wrangler preview` (non-production branch builds); can stay empty
+  "previews": {},
   "assets": {
     // Built by `npm run build`
     "directory": "./dist",
