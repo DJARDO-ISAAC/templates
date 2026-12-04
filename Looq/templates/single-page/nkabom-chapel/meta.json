@@ -1,0 +1,13 @@
+{
+  "slug": "single-page/nkabom-chapel",
+  "name": "Nkabom Chapel International",
+  "industry": "church",
+  "wave": 1,
+  "type": "landing-page",
+  "archetype": ["A", "B"],
+  "pages": ["index.html"],
+  "tags": ["one-page", "church", "faith", "independent", "charismatic", "kumasi", "ahodwo", "ashanti", "ghana", "twi-and-english", "video-hero", "three-circles", "venn", "kente-colours", "gold", "green", "red", "cream", "wide-type", "service-times", "next-service", "openstreetmap", "woven-cord", "about-mission-beliefs", "ministry-tabs", "recurring-events", "events-rsvp", "sermons", "prayer-request-form", "momo-giving", "copy-to-clipboard", "gallery-strip", "pill-buttons", "flat"],
+  "description": "One-page site for an independent church in Ahodwo, Kumasi, built on Ecclesiastes 4:12, a cord of three strands. Worship, the Word and prayer each get a kente colour (gold, green, red) on warm calico cream with near-black ink, Unbounded headings and Figtree text. The hero is three overlapping, slowly drifting video circles (a choir singing, a pastor preaching, a man praying) with coloured rings, labels and a spinning 'Nkabom · together' medallion where they meet; each circle links to its section, videos load only when allowed, pause off screen and have a pause button. Then service times with a live next-service highlight beside an OpenStreetMap map, Ghana Post GPS with a copy button and a WhatsApp ride booking; an about section with a moving three-strand cord, the three strands explained, the story, stats, mission, vision, beliefs and the pastor's welcome in a ringed circle portrait; ministries as tabs with circle photos; a year of events that date themselves by rule (fixed date, nth weekday, days from Easter), sort themselves, count down to the next and fold the rest of the year away, with WhatsApp RSVP; a dark sermons band with the latest message, watch and listen links and earlier messages; a private prayer request form beside the prayer line times; a gold giving panel with Give online, MoMo and bank details with copy buttons and references; a sideways gallery strip of circles, pills and wide frames; and a dark footer with a big closing line, contact details and socials.",
+  "designSystem": { "version": "0.2.0", "theme": "own" },
+  "tailwindVersion": "4.x"
+}
