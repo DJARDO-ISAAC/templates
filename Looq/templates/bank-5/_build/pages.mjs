@@ -5,7 +5,7 @@ import { T, esc, val, cf, tel, wa, NAME, img, btn, link, head, page, titleBand, 
 import { cowrie } from './art.mjs'
 import { BANK, KEY_FACTS, HISTORY, MISSION, VISION, BRANCHES, REGIONS, BOARD, MANAGEMENT, PRODUCTS, RATES, FAQ } from './bank.mjs'
 import { NEWS, NEWS_CATS, REPORTS, PDF_BASE, DORMANT_PDF, ALBUMS, ALBUM_CATS } from './content.mjs'
-import { P, openDot, hoursSpec, branchOptions, productCard, newsCard, fmtDate, dateTag, NEWS_SORTED } from './parts.mjs'
+import { P, openDot, hoursSpec, branchOptions, productCard, newsCard, fmtDate, dateTag, NEWS_SORTED, waList } from './parts.mjs'
 
 const maps = (b) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${BANK.short} ${b.name}, ${b.where}`)
 const typeName = { head: 'Head office', branch: 'Branch', centre: 'Mobilisation centre' }
@@ -220,8 +220,25 @@ const CHECKLISTS = [
 ]
 page({ file: 'forms', title: `Forms and checklists | ${NAME}`, description: 'What to bring when you open an account or apply for a loan, plus our downloadable forms.', current: 'help', body: `
 ${titleBand({ title: 'Forms and checklists', eb: 'Help', trail: [['Help', 'contact'], ['Forms']], intro: 'Check what to bring before you visit, so your account or loan can be set up in one trip.' })}
-<section class="sec !pt-10"><div class="wrap">
-  <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">${CHECKLISTS.map(([t, l], i) => `<div class="form-card" data-reveal style="--d:${(i % 3) * 60}ms"><h2 class="h-sm">${t}</h2><ul class="doc-list mt-3">${l.map((d) => `<li>${ic.check}<span>${d}</span></li>`).join('')}</ul></div>`).join('')}</div>
+<section class="sec !pt-10" id="checklist"><div class="wrap grid items-start gap-10 lg:grid-cols-[1.4fr_1fr]" data-checklist>
+  <div class="form-card">
+    <h2 class="h-md">Your checklist</h2>
+    <p class="mt-2 text-muted">Choose what you are coming in for. Tick each item as you get it ready. Your ticks are saved on this phone or computer.</p>
+    <label class="field mt-6"><span>I am coming in for</span><select class="input" data-cl-pick><option value="">Choose an account, loan or policy</option>${Object.entries({ save: 'Accounts', borrow: 'Loans', insure: 'Insurance', invest: 'Shares' }).map(([g, t]) => `<optgroup label="${t}">${PRODUCTS.filter((p) => p.group === g).map((p) => `<option value="${p.slug}">${p.name}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    ${PRODUCTS.map((p) => `<div class="mt-6" data-cl-for="${p.slug}" data-wa="${esc(waList(p))}" hidden><ul class="doc-list">${p.docs.map((d, i) => `<li><label class="check w-full"><input type="checkbox" data-cl-item="${p.slug}:${i}"><span>${d}</span></label></li>`).join('')}</ul></div>`).join('')}
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4" data-cl-actions hidden>
+      <p class="font-semibold text-ink" data-cl-count aria-live="polite"></p>
+      <div class="flex flex-wrap gap-3"><a class="btn btn-brand" href="#" target="_blank" rel="noopener" data-cl-wa>${ic.wa}<span>Send to my WhatsApp</span></a><button type="button" class="btn btn-line" data-print-one>${ic.doc}<span>Print</span></button></div>
+    </div>
+  </div>
+  <aside class="grid content-start gap-5 no-print">
+    <div class="rounded-[20px] bg-sand p-6"><h2 class="h-sm">Bring the originals</h2><p class="mt-2 text-muted">Staff check your documents and copy them at the branch. Photocopies alone are not enough.</p></div>
+    <div class="rounded-[20px] bg-sand p-6"><h2 class="h-sm">Not sure which loan?</h2><p class="mt-2 text-muted">Answer three quick questions and we will suggest one.</p><p class="mt-3">${link('Loan finder', 'loan-finder')}</p></div>
+  </aside>
+</div></section>
+<section class="pb-[clamp(64px,8vw,112px)]" data-print-skip><div class="wrap">
+  <h2 class="h-md">Checklists by type of customer</h2>
+  <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">${CHECKLISTS.map(([t, l], i) => `<div class="form-card" data-reveal style="--d:${(i % 3) * 60}ms"><h2 class="h-sm">${t}</h2><ul class="doc-list mt-3">${l.map((d) => `<li>${ic.check}<span>${d}</span></li>`).join('')}</ul></div>`).join('')}</div>
   <div class="mt-8 flex flex-wrap gap-3">${btn('Start opening an account', 'open-account')}<button type="button" class="btn btn-line" data-print>${ic.doc}<span>Print these checklists</span></button></div>
   <h2 class="h-md mt-14">Downloadable forms</h2>
   <ul class="mt-5 grid gap-3" data-confirm>${['Individual account opening form', 'Corporate account opening form', 'Loan application form', 'Share application form', 'Standing order form'].map((t) => `<li class="file"><span class="file-ic">PDF</span><span class="flex-1"><strong class="block text-ink">${t}</strong><span class="text-[.9rem] text-muted">Available at any branch. Online copy coming soon.</span></span></li>`).join('')}</ul>
@@ -296,7 +313,7 @@ page({ file: 'error-404', title: `Page not found | ${NAME}`, description: 'This 
   <div class="mx-auto w-full max-w-[320px] text-brand/25">${cowrie}</div>
 </div></section>
 ` })
-const groups = [['Banking', ['accounts', 'loans', 'insurance', 'loan-calculator', 'open-account', 'digital-banking', ...PRODUCTS.map((p) => p.slug)]], ['Branches', ['branches', ...BRANCHES.map((b) => 'branch-' + b.slug)]], ['About', ['about', 'board', 'management', 'community', 'news', 'gallery', 'investors', 'reports']], ['Help', ['contact', 'md-direct', 'complaints', 'faq', 'security', 'rates', 'forms', 'dormant-accounts']], ['Legal', ['privacy', 'terms', 'cookies']]]
+const groups = [['Banking', ['accounts', 'loans', 'insurance', 'loan-finder', 'loan-calculator', 'open-account', 'digital-banking', ...PRODUCTS.map((p) => p.slug)]], ['Branches', ['branches', ...BRANCHES.map((b) => 'branch-' + b.slug)]], ['About', ['about', 'board', 'management', 'community', 'news', 'gallery', 'investors', 'reports']], ['Help', ['contact', 'md-direct', 'complaints', 'faq', 'security', 'rates', 'forms', 'dormant-accounts']], ['Legal', ['privacy', 'terms', 'cookies']]]
 const titleOf = (u) => (INDEX.find((x) => x.u === u) || {}).t || u
 page({ file: 'sitemap', title: `Sitemap | ${NAME}`, description: 'Every page on this website.', body: `
 ${titleBand({ title: 'Sitemap', trail: [['Sitemap']], intro: 'Every page on this website, grouped by section.' })}

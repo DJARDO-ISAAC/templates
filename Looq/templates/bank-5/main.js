@@ -332,6 +332,8 @@
       $('[data-calc-apply]', c).dataset.base = o.value
       calc()
     })
+    // Arriving from the loan finder: ?loan=auto-loans picks that loan
+    if (prod && params.get('loan')) { prod.value = params.get('loan'); if (prod.selectedOptions[0] && prod.value === params.get('loan')) prod.dispatchEvent(new Event('change')) }
     ;[amt, mon, rate].forEach(function (el) { el.addEventListener('input', calc) })
     calc()
   })
@@ -372,6 +374,7 @@
     if (i.required && !v) return setErr(i, 'Please fill this in.')
     if (v && i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return setErr(i, 'Enter an email address like name@example.com.')
     if (v && i.type === 'tel' && !PHONE.test(v.replace(/[\s()-]/g, ''))) return setErr(i, 'Enter a Ghana phone number, for example 024 000 0000.')
+    if (v && i.dataset.pattern && !new RegExp(i.dataset.pattern).test(v)) return setErr(i, i.dataset.patternMsg || 'Please check this.')
     if (v && i.dataset.min && +v < +i.dataset.min) return setErr(i, 'The minimum is ' + i.dataset.min + '.')
     return setErr(i, '')
   }
@@ -434,6 +437,76 @@
     }
     // First load: show step 1 without moving focus or scrolling
     go(0, true)
+  }
+
+  /* ---------- Loan finder ---------- */
+  // Each answer set gives [best loan, why it fits, another loan worth a look, why]. Edit the rules here.
+  var lf = $('[data-loan-finder]')
+  if (lf) {
+    var lfOut = lf.nextElementSibling, lfSeen = false
+    var GROUP_WHY = 'Members borrow individually and vouch for each other, so no collateral is needed.'
+    var PERSONAL_WHY = 'For rent, building, medical bills or a family event, repaid in fixed monthly instalments.'
+    var pickLoan = function (e, u, s) {
+      var sal = e === 'salary-here', small = s === 'small' || s === 'mid'
+      if (u === 'school') return ['school-fees-loans', 'Fees are paid on time, even straight to the school, and you repay over the term.', sal ? 'salary-loans' : null, ' if you would rather spread the cost over longer.']
+      if (u === 'vehicle') return ['auto-loans', e === 'trade' || e === 'group' ? 'A taxi, trotro or truck can repay the loan from what it earns.' : 'Finance for a new or used vehicle, with fixed monthly repayments.', 'motor-insurance', ', so the vehicle is covered from day one.']
+      if (u === 'festive') return ['christmas-easter-loans', 'Money before the holidays, repaid over the months after.', e === 'trade' ? 'micro-loans' : sal ? 'salary-overdrafts' : null, e === 'trade' ? ' for stock the rest of the year.' : ' for the days before payday.']
+      if (u === 'payday') {
+        if (sal) return ['salary-overdrafts', 'An agreed limit on your salary account, cleared automatically when your salary comes in.', 'salary-loans', ' if you need longer to repay.']
+        if (e === 'trade') return ['business-overdrafts', 'Draw beyond your balance when customers pay late, and pay interest only on what you use.', 'micro-loans', ' for smaller amounts.']
+        if (e === 'group') return ['micro-loans', 'Small, short loans with repayments collected at your stall.', 'group-loans', '. ' + GROUP_WHY]
+        return ['personal-loans', 'A short loan repaid in fixed monthly instalments.', 'salary-overdrafts', '. Move your salary to us and you can draw on it before payday.']
+      }
+      if (u === 'business') {
+        if (e === 'group') return ['group-loans', GROUP_WHY, 'micro-loans', ' if you would rather borrow on your own.']
+        if (small) return ['micro-loans', 'Small loans for traders, with repayments collected at your stall. Your susu record helps you qualify.', 'group-loans', ' if you trade alongside people you trust.']
+        return ['business-loans', 'Working capital and equipment finance, with repayments that match your cash flow.', e === 'trade' ? 'business-overdrafts' : 'micro-loans', e === 'trade' ? ' for day-to-day cash flow.' : ' for a smaller start.']
+      }
+      if (sal) return ['salary-loans', 'Your salary is paid here, so you can repay over up to 60 months with small monthly repayments.', 'personal-loans', ' for a shorter loan.']
+      if (e === 'salary-other') return ['personal-loans', PERSONAL_WHY, 'salary-loans', '. Move your salary to us and you can repay over up to 60 months.']
+      if (e === 'group') return ['personal-loans', PERSONAL_WHY, 'group-loans', ' for your trade, with no collateral.']
+      return ['personal-loans', PERSONAL_WHY, 'micro-loans', ' if the money is for your trade.']
+    }
+    var lfAlt = $('[data-lf-alt]', lfOut), lfNames = JSON.parse(lfAlt.dataset.names)
+    var lfUpdate = function () {
+      var v = function (n) { var c = $('input[name="' + n + '"]:checked', lf); return c ? c.value : '' }
+      var e = v('earn'), u = v('use'), s = v('size'), left = [e, u, s].filter(function (x) { return !x }).length
+      $('[data-lf-left]', lfOut).textContent = left + ' to go.'
+      var r = left ? null : pickLoan(e, u, s)
+      $('[data-lf-empty]', lfOut).hidden = !!r
+      $$('[data-lf-result]', lfOut).forEach(function (b) { var on = !!r && b.dataset.lfResult === r[0]; b.hidden = !on; if (on) $('[data-lf-why]', b).textContent = r[1] })
+      lfAlt.hidden = !(r && r[2])
+      if (r && r[2]) { var a = $('[data-lf-alt-link]', lfAlt); a.textContent = lfNames[r[2]]; a.href = r[2]; $('[data-lf-alt-why]', lfAlt).textContent = r[3] }
+      // On narrow screens the answer sits below the questions: bring it into view the first time
+      if (r && !lfSeen) { lfSeen = true; if (window.innerWidth < 1024) lfOut.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }) }
+    }
+    lf.addEventListener('change', lfUpdate)
+    lfUpdate()
+  }
+
+  /* ---------- What to bring: personal checklist ---------- */
+  var cl = $('[data-checklist]')
+  if (cl) {
+    var clPick = $('[data-cl-pick]', cl), clTicks = store.get('bank5-checklist', {})
+    var clShow = function () {
+      var box = clPick.value ? $('[data-cl-for="' + clPick.value + '"]', cl) : null
+      $$('[data-cl-for]', cl).forEach(function (b) { b.hidden = b !== box })
+      $('[data-cl-actions]', cl).hidden = !box
+      if (!box) return
+      var items = $$('[data-cl-item]', box), done = items.filter(function (i) { return i.checked }).length
+      $('[data-cl-count]', cl).textContent = done === items.length ? 'All ' + done + ' ready' : done + ' of ' + items.length + ' ready'
+      $('[data-cl-wa]', cl).href = box.dataset.wa
+    }
+    $$('[data-cl-item]', cl).forEach(function (i) {
+      i.checked = !!clTicks[i.dataset.clItem]
+      i.addEventListener('change', function () { clTicks[i.dataset.clItem] = i.checked ? 1 : 0; store.set('bank5-checklist', clTicks); clShow() })
+    })
+    clPick.addEventListener('change', function () { clShow(); if (history.replaceState) history.replaceState(null, '', clPick.value ? '?item=' + clPick.value + '#checklist' : location.pathname) })
+    var clItem = params.get('item'); if (clItem && $('[data-cl-for="' + clItem + '"]', cl)) clPick.value = clItem
+    clShow()
+    // Print just this list
+    $('[data-print-one]', cl).addEventListener('click', function () { document.documentElement.classList.add('print-one'); window.print() })
+    window.addEventListener('afterprint', function () { document.documentElement.classList.remove('print-one') })
   }
 
   /* ---------- Pointer effects: hero parallax, magnetic buttons ---------- */
