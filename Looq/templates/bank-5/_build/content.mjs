@@ -7,7 +7,7 @@ const AGM_2024_AGENDA = ['To read the notice convening the meeting.', 'To receiv
 
 // cat: notice | community | network | awards | report
 export const NEWS = [
-  { slug: 'notice-of-45th-annual-general-meeting', title: 'Notice of the 45th Annual General Meeting', date: '2026-07-28', cat: 'notice', img: 'news-agm-2026.jpg', alt: 'Notice of the Annual General Meeting poster in the bank\'s green and gold colours',
+  { slug: 'notice-of-45th-annual-general-meeting', title: 'Notice of the 45th Annual General Meeting', date: '2026-07-28', cat: 'notice', img: 'news-agm-2026.jpg', fit: 'contain', alt: 'Notice of the Annual General Meeting poster in the bank\'s green and gold colours',
     sum: 'The 45th AGM of shareholders will be held on Saturday 29 August 2026 at 10:00 at the Agormanya Roman Catholic Parish Hall.',
     body: ['Notice is hereby given that the 45th Annual General Meeting (AGM) of shareholders of Manya Krobo Community Bank PLC will be held on Saturday 29 August 2026 at 10:00 prompt.', 'The venue is the Agormanya Roman Catholic Parish Hall, Agormanya, in Odumase-Krobo, near the Agormanya Market, to transact the following business:'],
     list: AGM_2026_AGENDA, after: ['Dated 28 July 2026. By order of the Board. Ignatius Kutu Acheampong & Associates PRUC, Company Secretary.', 'Notices will be sent to all shareholders at their contact addresses. Shareholders who do not receive a copy may collect one from any of our branches at Abanse, Somanya, Kpong, Akuse, Ashiyie, Madina, Ashaiman or Ashale Botwe on presenting proof of shareholding.'], doc: ['2025 Annual Report and Financial Statement', '2025-Annual-Report-ManyaKrobo.pdf'] },

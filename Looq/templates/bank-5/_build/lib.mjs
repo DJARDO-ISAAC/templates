@@ -167,16 +167,34 @@ export function appBadges() {
   return `<a class="store" href="${val(a.ios)}"${val(a.ios) ? '' : ' aria-disabled="true"'}><img src="./assets/images/badge-app-store.svg" alt="Download on the App Store" width="135" height="40" loading="lazy"></a><a class="store" href="${val(a.android)}"><img src="./assets/images/badge-google-play.svg" alt="Get it on Google Play" width="180" height="53" loading="lazy"></a>`
 }
 
-// Title band for inner pages: breadcrumb, H1 with a word-by-word reveal, intro and an optional framed photo
-export const titleBand = ({ title, intro = '', trail = [], eb = '', aside = '', img: image, alt = '' }) => `<section class="page-hero">
-  <div class="wrap grid items-center gap-10 ${image ? 'lg:grid-cols-[1.25fr_1fr]' : ''}">
-    <div class="${image ? '' : 'max-w-[900px]'}">
+// Inner-page hero. Mirrors the home hero: night mesh, split-word reveal and a highlighted
+// word in the serif gradient. Pages with a photo get a layered photo panel; pages without
+// one run as a shorter single-column hero.
+const heroAccent = (title) => {
+  const s = String(title)
+  if (/<[a-z]/i.test(s)) return title
+  const m = s.match(/^(.*\s)(\S+)$/)
+  return m ? `${m[1]}<em class="serif grad-text">${m[2]}</em>` : title
+}
+const heroChip = () => `<div class="glass-light phx-float phx-float-b bob float-in" style="--i:4" data-depth="14" aria-hidden="true"><span class="phx-ic phx-ic-sun">${ic.check}</span><span><span class="phx-kicker">Since ${BANK.founded}</span><span class="phx-strong">Your family banking centre</span></span></div>`
+const heroVisual = ({ image, alt, fit }) => image
+  ? `<div class="phx-visual hidden lg:block" data-parallax-scene>
+      <span class="phx-photo-glow" aria-hidden="true"></span>
+      <div class="phx-photo ${fit === 'contain' ? 'phx-photo-contain' : ''} float-in" style="--i:2">${img(image, alt, 'class="w-full" fetchpriority="high" loading="eager"')}</div>
+      ${heroChip()}
+    </div>`
+  : ''
+export const titleBand = ({ title, intro = '', trail = [], aside = '', img: image, alt = '', fit = '' }) => {
+  return `<section class="page-hero on-dark${image ? '' : ' page-hero-solo'}">
+  <div class="phx-bg" aria-hidden="true"><span class="blob blob-a"></span><span class="blob blob-b"></span><span class="blob blob-c"></span><span class="grid-lines"></span><span class="grain"></span></div>
+  <div class="wrap grid items-center gap-12 ${image ? 'lg:grid-cols-[1.08fr_1fr]' : ''} lg:gap-12">
+    <div class="phx-copy">
       <div class="hero-in">${crumbs(trail)}</div>
-      ${eb ? `<p class="eyebrow mt-7 hero-in" style="--i:1">${eb}</p>` : ''}
-      <h1 class="h-xl ${eb ? 'mt-5' : 'mt-7'}" data-split>${title}</h1>
-      ${intro ? `<p class="lede mt-5 max-w-[60ch] text-muted hero-in" style="--i:3">${intro}</p>` : ''}
+      <h1 class="h-xl mt-7" data-split>${heroAccent(title)}</h1>
+      ${intro ? `<p class="lede mt-5 hero-in" style="--i:3">${intro}</p>` : ''}
       ${aside ? `<div class="mt-7 hero-in" style="--i:4">${aside}</div>` : ''}
     </div>
-    ${image ? `<div class="ph-frame hero-in hidden lg:block" style="--i:2">${img(image, alt, 'class="aspect-[4/3] w-full object-cover" fetchpriority="high" loading="eager"')}</div>` : ''}
+    ${heroVisual({ image, alt, fit })}
   </div>
 </section>`
+}

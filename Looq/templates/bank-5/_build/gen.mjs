@@ -162,8 +162,9 @@ for (const p of PRODUCTS) {
   const facts = Object.entries(p.facts)
   const benefits = val(p.benefits)
   const bConf = p.benefits && p.benefits.confirm
+  const heroImg = p.img || (p.slug === 'shares' ? 'agm-43.jpg' : '')
   page({ file: p.slug, title: `${p.name} | ${NAME}`, description: `${val(p.short)} ${BANK.short}.`, current: p.group === 'borrow' ? 'borrow' : 'save', kind: g.title.replace(/s$/, ''), body: `
-${titleBand({ title: p.name, eb: g.title, trail: [[g.title, groupPage[p.group]], [p.name]], intro: cf(p.summary), aside: `<div class="flex flex-wrap gap-3">${btn(p.group === 'borrow' ? 'Apply now' : p.group === 'insure' ? 'Get a quote' : p.slug === 'susu-savings-account' ? 'Request a visit' : 'Start online', '#apply')}${btn(`Call ${BANK.phone}`, tel(BANK.phone), 'btn-line', ic.phone)}</div>${p.seasonal ? `<p class="callout mt-5 max-w-[60ch]">${ic.cal}<span>${cf(p.seasonal)}</span></p>` : ''}` })}
+${titleBand({ title: p.name, eb: g.title, trail: [[g.title, groupPage[p.group]], [p.name]], intro: cf(p.summary), img: heroImg, alt: heroImg ? `${p.name} at ${BANK.short}` : '', aside: `<div class="flex flex-wrap gap-3">${btn(p.group === 'borrow' ? 'Apply now' : p.group === 'insure' ? 'Get a quote' : p.slug === 'susu-savings-account' ? 'Request a visit' : 'Start online', '#apply')}${btn(`Call ${BANK.phone}`, tel(BANK.phone), 'btn-line', ic.phone)}</div>${p.seasonal ? `<p class="callout mt-5 max-w-[60ch]">${ic.cal}<span>${cf(p.seasonal)}</span></p>` : ''}` })}
 <section class="pt-10"><div class="wrap"><dl class="facts" style="--n:${facts.length}">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${factVal(v)}</dd></div>`).join('')}</dl></div></section>
 <section class="sec !pt-12"><div class="wrap grid gap-12 lg:grid-cols-[1.4fr_1fr]">
   <div class="grid gap-12">
@@ -195,7 +196,7 @@ function susuPlanner() { return `<div data-reveal><h2 class="h-md">Plan your sus
 
 /* ================= LISTINGS ================= */
 const listing = (file, g, title, intro, extra = '') => page({ file, title: `${title} | ${NAME}`, description: intro, current: g === 'borrow' ? 'borrow' : 'save', body: `
-${titleBand({ title, eb: GROUPS[g].name, trail: [[title]], intro })}
+${titleBand({ title, eb: GROUPS[g].name, trail: [[title]], intro, img: file === 'loans' ? 'salary-loan.jpg' : '', alt: file === 'loans' ? 'Staff from the bank alongside a doctor and a worker' : '' })}
 <section class="sec !pt-12"><div class="wrap"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${PRODUCTS.filter((p) => p.group === g || (g === 'save' && p.also === 'invest' && false)).map(productCard).join('')}</div></div></section>
 ${extra}` })
 
