@@ -266,6 +266,6 @@ ${titleBand({ title: 'We want to put it right', eb: 'Complaints', trail: [['Cont
     ['Can I stay anonymous?', 'You can, and we will still look into it, but we cannot reply to you or put things right for you without your contact details.'],
     ['What if I am unhappy with the final answer?', 'Ask for an internal review by the Head of Risk and Compliance. If you are still not satisfied, you can take your complaint to the Bank of Ghana, or to the Data Protection Commission if it concerns your personal information.<span data-confirm></span>'],
     ['Can I compliment a member of staff?', 'Please do. Use the form above or write to the Managing Director through <a class="prose-link" href="md-direct">MD Direct</a>.'],
-  ].map(([q, a]) => `<details class="acc"><summary>${q}<span class="acc-ic">${ic.plus}</span></summary><div class="acc-body text-body">${a}</div></details>`).join('')}</div>
+  ].map(([q, a]) => `<details class="acc"><summary><span class="flex-1">${q}</span><span class="acc-ic">${ic.plus}</span></summary><div class="acc-body text-body">${a}</div></details>`).join('')}</div>
 </div></section>
 ` })

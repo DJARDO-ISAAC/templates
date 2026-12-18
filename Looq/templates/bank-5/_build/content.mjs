@@ -79,7 +79,7 @@ export const NEWS = [
     body: ['Work on upgrading the Abanse banking hall is nearing completion. Customers can look forward to a modern banking hall for all their transactions.'] },
 ]
 
-export const NEWS_CATS = { notice: 'Notices', community: 'Community', network: 'New branches', awards: 'Awards', report: 'Reports' }
+export const NEWS_CATS = { notice: 'Notices', community: 'Community', network: 'Branches and services', awards: 'Awards', report: 'Reports' }
 
 export const PDF_BASE = 'https://manyakroboruralbank.com/downloads/'
 // [title, file, size MB, type, year]
@@ -99,21 +99,21 @@ export const REPORTS = [
 ]
 export const DORMANT_PDF = ['List of dormant accounts', 'Manya-Krobo-Rural-Bank%20-Dormant-Accounts.pdf', 1.4]
 
-// Gallery albums. n = photos included in this template. The old site has more; add them to assets/images/gallery.
+// Gallery albums. n = photos included in this template. about = the one-line caption under the album title (add the event date when known). The old site has more; add them to assets/images/gallery.
 export const ALBUMS = [
-  { slug: 'madina', title: 'Madina branch inauguration', n: 8, cat: 'network', cover: 1 },
-  { slug: 'uconnect', title: 'Launch of U-Connect', n: 8, cat: 'bank' },
-  { slug: 'agm-39', title: '39th Annual General Meeting', n: 8, cat: 'bank' },
-  { slug: 'banking-week', title: '6th National Rural Banking Week', n: 8, cat: 'bank' },
-  { slug: 'krogis', title: 'Donation to KROGIS', n: 8, cat: 'community' },
-  { slug: 'akuse-police', title: confirm('Donations to Akuse Police Station, Nuaso Police Station and Akro Senior High School'), n: 8, cat: 'community' },
-  { slug: 'makrosec', title: 'Desks for Manya Krobo Senior High School', n: 6, cat: 'community' },
-  { slug: 'fatima', title: 'Presentation to Our Lady of Fatima', n: 6, cat: 'community' },
-  { slug: 'somanya-hospital', title: 'Polytank for Somanya Municipal Hospital', n: 4, cat: 'community' },
-  { slug: 'odumase-police', title: 'Donation to Odumase Police Station', n: 2, cat: 'community' },
-  { slug: 'mayday', title: 'May Day games with Anigyei FM', n: 8, cat: 'staff' },
-  { slug: 'year-end', title: 'End of year service', n: 8, cat: 'staff' },
-  { slug: 'strategic-2021', title: '2021 strategic meeting at Star Villa', n: 8, cat: 'staff' },
-  { slug: 'managers', title: '16th National Managers\' Conference', n: 8, cat: 'staff' },
+  { slug: 'madina', title: 'Madina branch inauguration', n: 8, cat: 'network', cover: 1, about: confirm('The opening of our Madina branch, on Hannah Street off Melcom Road.') },
+  { slug: 'uconnect', title: 'Launch of U-Connect', n: 8, cat: 'bank', about: confirm('The launch of U-Connect, our mobile banking app.') },
+  { slug: 'agm-39', title: '39th Annual General Meeting', n: 8, cat: 'bank', about: confirm('Shareholders, directors and staff at the 39th Annual General Meeting.') },
+  { slug: 'banking-week', title: '6th National Rural Banking Week', n: 8, cat: 'bank', about: confirm('The bank at the 6th National Rural Banking Week.') },
+  { slug: 'krogis', title: 'Donation to KROGIS', n: 8, cat: 'community', about: confirm('A donation from the bank to KROGIS.') },
+  { slug: 'akuse-police', title: confirm('Donations to Akuse Police Station, Nuaso Police Station and Akro Senior High School'), n: 8, cat: 'community', about: confirm('Gifts from the bank to two police stations and a senior high school.') },
+  { slug: 'makrosec', title: 'Desks for Manya Krobo Senior High School', n: 6, cat: 'community', about: confirm('Desks presented by the bank to Manya Krobo Senior High School.') },
+  { slug: 'fatima', title: 'Presentation to Our Lady of Fatima', n: 6, cat: 'community', about: confirm('A presentation from the bank to Our Lady of Fatima.') },
+  { slug: 'somanya-hospital', title: 'Polytank for Somanya Municipal Hospital', n: 4, cat: 'community', about: confirm('A polytank donated by the bank to Somanya Municipal Hospital.') },
+  { slug: 'odumase-police', title: 'Donation to Odumase Police Station', n: 2, cat: 'community', about: confirm('A donation from the bank to the Odumase Police Station.') },
+  { slug: 'mayday', title: 'May Day games with Anigyei FM', n: 8, cat: 'staff', about: confirm('Staff at the May Day games with Anigyei FM.') },
+  { slug: 'year-end', title: 'End of year service', n: 8, cat: 'staff', about: confirm('Staff together at the bank\'s end of year service.') },
+  { slug: 'strategic-2021', title: '2021 strategic meeting at Star Villa', n: 8, cat: 'staff', about: confirm('Management and staff at the 2021 strategic meeting at Star Villa.') },
+  { slug: 'managers', title: '16th National Managers\' Conference', n: 8, cat: 'staff', about: confirm('The bank at the 16th National Managers\' Conference.') },
 ]
 export const ALBUM_CATS = { bank: 'The bank', community: 'Community', network: 'Branches', staff: 'Staff' }

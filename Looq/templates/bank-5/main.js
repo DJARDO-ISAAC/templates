@@ -287,6 +287,23 @@
     })
   })
 
+  // About page: step through the mission and vision. Without script both stay visible.
+  $$('[data-mv]').forEach(function (card) {
+    var slides = $$('[data-mv-slide]', card), nav = $('[data-mv-nav]', card), at = 0
+    if (slides.length < 2 || !nav) return
+    var name = function (i) { return slides[(i + slides.length) % slides.length].querySelector('h2').textContent.toLowerCase() }
+    var show = function (i) {
+      at = (i + slides.length) % slides.length
+      slides.forEach(function (s, k) { s.classList.toggle('is-on', k === at); s.setAttribute('aria-hidden', String(k !== at)) })
+      $('[data-mv-prev]', card).setAttribute('aria-label', 'Show ' + name(at - 1))
+      $('[data-mv-next]', card).setAttribute('aria-label', 'Show ' + name(at + 1))
+    }
+    card.classList.add('is-js'); nav.hidden = false
+    $('[data-mv-prev]', card).addEventListener('click', function () { show(at - 1) })
+    $('[data-mv-next]', card).addEventListener('click', function () { show(at + 1) })
+    show(0)
+  })
+
   /* ---------- Simple filters (news, reports, FAQs) ---------- */
   $$('[data-filter-group]').forEach(function (g) {
     var list = $('[data-filter-list="' + g.dataset.filterGroup + '"]')
@@ -570,6 +587,105 @@
 
   // Print buttons
   $$('[data-print]').forEach(function (b) { b.addEventListener('click', function () { window.print() }) })
+
+  /* ---------- Spinning dot globe (homepage branches) ---------- */
+  // Land mask from Natural Earth 1:110m land (public domain): one row per 2.4 degrees of latitude,
+  // [latitude, dots in the row, land bits as hex]. data-pin="lat,lon" is where the branches are.
+  // The globe spins in, settles with the pin facing the viewer, then rocks gently (paused on hover or
+  // keyboard focus). The branch links fan out around the pin: column 0 to the east, column 1 to the west.
+  var LAND = {"step":2.4,"rows":[[-88.8,3,"0"],[-86.4,9,"000"],[-84.0,16,"7fff"],[-81.6,22,"3efff8"],[-79.2,28,"7f3fffe"],[-76.8,34,"1fc3ffff0"],[-74.4,40,"00783ffffc"],[-72.0,46,"000603fffff8"],[-69.6,52,"00008001f7ff8"],[-67.2,58,"000020000417f80"],[-64.8,64,"0000000000000000"],[-62.4,69,"000000000000000000"],[-60.0,75,"0000000000000000000"],[-57.6,80,"00000000000000000000"],[-55.2,86,"0000002000000000000000"],[-52.8,91,"00000010000000000000000"],[-50.4,96,"0000000c0000000000000000"],[-48.0,100,"0000000700000000000000000"],[-45.6,105,"000000018000000000000000040"],[-43.2,109,"00000000e0000000000000000020"],[-40.8,114,"00000000380000000000000000008"],[-38.4,118,"000000001f00000000000000002008"],[-36.0,121,"000000000f80000000000000001e000"],[-33.6,125,"0000000003f000000700000003c7e000"],[-31.2,128,"0000000001fc000003e00000007ffc00"],[-28.8,131,"0000000001ff000001f80000001fff800"],[-26.4,134,"00000000007f8000007e00000007fff000"],[-24.0,137,"00000000003fe000003fc6000000fffc000"],[-21.6,139,"00000000003ffc00001fe30000003ffe040"],[-19.2,142,"00000000001ffe00000ff8c0000001ff8000"],[-16.8,144,"00000000001fff000007ff300000007ec000"],[-14.4,145,"00000000003fff800007ff880000001600000"],[-12.0,147,"00000000003fffc00001ffc00000000090000"],[-9.6,148,"00000000003fffe00001ffc00000000001000"],[-7.2,149,"00000000007ffff00000ffe0000001800e1000"],[-4.8,149,"00000000007fffe00001ffe0000004001e4000"],[-2.4,150,"00000000007fff000001fff000000674080000"],[0.0,150,"00000000003ffc000001fff800000cf0000000"],[2.4,150,"00000000003ffc000001fffc00000c70000000"],[4.8,149,"00000000003ff8000107fffc00002830000000"],[7.2,149,"00000000003fc00007fffffe00000002000000"],[9.6,148,"00000000011780000ffffffe0040240800000"],[12.0,147,"00000000020000001fffffe000c01c0800000"],[14.4,145,"000000001e0000003fffffb00180f04000000"],[16.8,144,"00000000f80000007fffff7c0783e0800000"],[19.2,142,"00400003903000007ffffdfc0f0fa0000000"],[21.6,139,"0080000701000001fffff7f0fe7e8000000"],[24.0,137,"0000002e00000001ffffdfc3ffffa000000"],[26.4,134,"0000003e08000003ffff7cffffff000000"],[28.8,131,"0000007e10000003ffffeffffffc00000"],[31.2,128,"000000ffe0000007fddfffffffe20000"],[33.6,125,"000003ffe000000fc01fffffff000000"],[36.0,121,"00000fffe0000007007ffffff930000"],[38.4,118,"00001fffc00000e02fe7ffffc80000"],[40.8,114,"00003fffc0000387ffbffffec4000"],[43.2,109,"00007fff80000fae1bfffffe4000"],[45.6,105,"0000ffffe0000f7bcffffff8000"],[48.0,100,"0001ffff20007fffffffffc00"],[50.4,96,"0001ffff0000fffffffff800"],[52.8,91,"0007ffbe001dffffffffc40"],[55.2,86,"000ffef80020ffffffe0c0"],[57.6,80,"003fe1c00117fffffe10"],[60.0,75,"1effc60001affffffd0"],[62.4,69,"1fffa4400dfffffff0"],[64.8,64,"3fff31883fffffff"],[67.2,58,"7ffffffe0800000"],[69.6,52,"3de91e0407ffd"],[72.0,46,"01f8f0007e40"],[74.4,40,"0203c02300"],[76.8,34,"007e20000"],[79.2,28,"0179040"],[81.6,22,"07c000"],[84.0,16,"0000"],[86.4,9,"000"],[88.8,3,"0"]]}
+  $$('[data-globe]').forEach(function (el) {
+    var cv = $('canvas', el), ctx = cv.getContext('2d')
+    var D = Math.PI / 180, TILT = 10 * D, ST = Math.sin(TILT), CT = Math.cos(TILT), SPIN = 3400
+    var pin = (el.dataset.pin || '0,0').split(',').map(function (v) { return +v * D })
+    var cols = [0, 1].map(function (c) { return { cap: $('[data-globe-cap][data-col="' + c + '"]', el), links: $$('[data-globe-br][data-col="' + c + '"]', el) } })
+    // Per dot: cos(lat), sin(lat), longitude, land flag
+    var pts = []
+    LAND.rows.forEach(function (r) {
+      var lat = r[0] * D, n = r[1], hex = r[2]
+      for (var k = 0; k < n; k++) pts.push(Math.cos(lat), Math.sin(lat), (-180 + (k + 0.5) * 360 / n) * D, (parseInt(hex[k >> 2], 16) >> (3 - (k & 3))) & 1)
+    })
+    pts = new Float32Array(pts)
+    var css = getComputedStyle(el), ink = css.color, brand = css.getPropertyValue('--color-brand').trim() || '#119a52'
+    var W = 0, H = 0, dpr = 1
+    var size = function () { var r = el.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr) }
+    var rest = -pin[1], from = rest - 2.3 * Math.PI
+    var ease = function (x) { return 1 - Math.pow(1 - x, 3) }
+    var place = function (node, x, y, op) { node.style.opacity = op; node.style.visibility = op > 0.05 ? 'visible' : 'hidden'; node.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)' }
+    // t = ms since the spin started; rock = ms of rocking time (frozen while paused)
+    var draw = function (t, rock) {
+      var k = calm ? 1 : Math.min(1, t / SPIN)
+      var rot = k < 1 ? from + (rest - from) * ease(k) : rest + 0.11 * Math.sin(rock / 2600)
+      var R = Math.min(W, H) * 0.43, cx = W / 2, cy = H / 2
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.fillStyle = ink
+      for (var i = 0; i < pts.length; i += 4) {
+        var l = pts[i + 2] + rot, x = pts[i] * Math.sin(l), z0 = pts[i] * Math.cos(l), y = pts[i + 1] * CT - z0 * ST, z = pts[i + 1] * ST + z0 * CT
+        if (z < 0.02) continue
+        var px = cx + x * R, py = cy - y * R
+        // Fade towards the rim and the lower half, like a lit sphere
+        var a = Math.min(1, z * 1.7) * (0.45 + 0.55 * Math.min(1, Math.max(0, (1 - y) / 1.1)))
+        if (pts[i + 3]) { ctx.globalAlpha = 0.8 * a; ctx.beginPath(); ctx.arc(px, py, 1.9, 0, 6.3); ctx.fill() }
+        else { ctx.globalAlpha = 0.14 * a; ctx.fillRect(px - 0.8, py - 0.8, 1.6, 1.6) }
+      }
+      var cl = Math.cos(pin[0]), lp = pin[1] + rot, x2 = cl * Math.sin(lp), z1 = cl * Math.cos(lp), y2 = Math.sin(pin[0]) * CT - z1 * ST, z2 = Math.sin(pin[0]) * ST + z1 * CT
+      var ppx = cx + x2 * R, ppy = cy - y2 * R, pv = Math.max(0, Math.min(1, (z2 - 0.2) * 3))
+      // Branch labels come in once the spin has almost settled, one after another
+      var show = calm ? 1 : Math.max(0, Math.min(1, (t - SPIN * 0.8) / 700))
+      ctx.strokeStyle = brand; ctx.lineWidth = 1
+      var gap = Math.max(18, Math.min(56, W * 0.07))
+      cols.forEach(function (c, ci) {
+        if (!c.links.length) return
+        var ch = c.links[0].offsetHeight, capH = c.cap ? c.cap.offsetHeight + 6 : 0, step = ch + 6
+        var colH = capH + c.links.length * step - 6
+        var cw = Math.max.apply(null, c.links.map(function (a) { return a.offsetWidth }))
+        var x0 = ci ? ppx - gap - cw : ppx + gap
+        x0 = Math.min(Math.max(4, x0), W - cw - 4)
+        var y0 = Math.min(Math.max(4, ppy - colH / 2), H - colH - 4)
+        if (c.cap) place(c.cap, ci ? x0 + cw - c.cap.offsetWidth : x0, y0, show)
+        c.links.forEach(function (a, n) {
+          var o = Math.max(0, Math.min(1, show * (c.links.length + 2) - n)) * pv, ly = y0 + capH + n * step
+          var aw = a.offsetWidth, lx = ci ? x0 + cw - aw : x0
+          place(a, lx, ly, o)
+          if (o > 0) { ctx.globalAlpha = 0.28 * o; ctx.beginPath(); ctx.moveTo(ppx, ppy); ctx.lineTo(ci ? lx + aw : lx, ly + ch / 2); ctx.stroke() }
+        })
+      })
+      // The pin and its pulse, on top of the lines
+      if (pv > 0) {
+        var p = calm ? 0.35 : (t / 1600) % 1
+        ctx.fillStyle = brand
+        ctx.globalAlpha = pv * (1 - p); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(ppx, ppy, 6 + p * 18, 0, 6.3); ctx.stroke()
+        ctx.globalAlpha = pv; ctx.beginPath(); ctx.arc(ppx, ppy, 6, 0, 6.3); ctx.fill()
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ppx, ppy, 2.2, 0, 6.3); ctx.fill()
+      }
+      ctx.globalAlpha = 1
+    }
+    var on = false, raf = 0, t0 = 0, last = 0, rock = 0, hold = false, started = false, seen = false
+    var loop = function (now) {
+      if (!t0) { t0 = seen ? now - SPIN * 2 : now; last = now }
+      var t = now - t0
+      if (t > SPIN && !hold) rock += now - last
+      last = now
+      draw(t, rock)
+      if (on) raf = requestAnimationFrame(loop)
+    }
+    // Keep still while someone is pointing at or tabbing through the branches
+    el.addEventListener('pointerenter', function () { hold = true })
+    el.addEventListener('pointerleave', function () { hold = false })
+    el.addEventListener('focusin', function () { hold = true })
+    el.addEventListener('focusout', function () { hold = false })
+    size()
+    if ('ResizeObserver' in window) new ResizeObserver(function () { size(); if (!on) draw(started ? SPIN * 2 : 0, rock) }).observe(el)
+    if (calm || !('IntersectionObserver' in window)) { draw(SPIN * 2, 0); return }
+    draw(0, 0)
+    new IntersectionObserver(function (es) {
+      var vis = es[0].isIntersecting
+      if (vis && !on) {
+        // The spin plays once; coming back later picks up the rocking
+        on = true; seen = started; started = true; t0 = 0
+        raf = requestAnimationFrame(loop)
+      } else if (!vis && on) { on = false; cancelAnimationFrame(raf) }
+    }, { threshold: 0.25 }).observe(el)
+  })
 
   onScroll()
 })()

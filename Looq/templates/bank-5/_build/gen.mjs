@@ -1,17 +1,40 @@
 // node templates/bank-5/_build/gen.mjs: writes every page of the bank template, the favicon and the search index
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { T, esc, val, cf, tel, wa, NAME, mark, img, btn, link, crumbs, head, page, titleBand, appBadges, INDEX, ic } from './lib.mjs'
+import { T, esc, val, cf, tel, wa, NAME, mark, img, btn, link, crumbs, head, page, titleBand, F, appBadges, INDEX, ic } from './lib.mjs'
 import { cowrie } from './art.mjs'
 import { BANK, KEY_FACTS, GROUPS, PRODUCTS, BRANCHES, REGIONS } from './bank.mjs'
 import { ALBUMS } from './content.mjs'
 import { P, factVal, groupPage, hoursSpec, openDot, branchOptions, productCard, newsCard, fmtDate, dateTag, NEWS_SORTED, applyForm, loanCalc, optCard, waList, susuVisitForm } from './parts.mjs'
 
-// favicon.png is cropped from the official logo in assets/images; nothing to generate
+// favicon.png is rendered from the official logo (assets/images/logo.svg); nothing to generate
 
 /* ================= HOME ================= */
 const latest = NEWS_SORTED.filter((n) => val(n.date))[0]
 const tabs = ['save', 'borrow', 'insure', 'invest']
+// Homepage "What we offer" cards: a tinted icon, then a panel with the name, one line, who it is for and a link.
+// The three tags come from each product's own "who it is for" text.
+const OFFER_TAGS = {
+  'savings-account': ['Workers', 'Traders', 'Farmers'], 'current-account': ['Workers', 'Businesses', 'Churches'],
+  'susu-savings-account': ['Traders', 'Artisans', 'Drivers'], 'school-child-account': ['Parents', 'Guardians', 'Children'],
+  'sikatso-account': ['Building', 'Business', 'Retirement'], shares: ['Customers', 'Families', 'Organisations'],
+  'motor-insurance': ['Cars', 'Taxis', 'Trotros'], 'fire-insurance': ['Homes', 'Shops', 'Warehouses'],
+  'personal-accident-insurance': ['Workers', 'Drivers', 'Artisans'], 'funeral-insurance': ['Yourself', 'Relatives', 'Lump sum'],
+  'salary-loans': ['GES', 'GHS', 'VRA'], 'personal-loans': ['Rent', 'Building', 'Emergencies'],
+  'business-loans': ['Businesses', 'Traders', 'Farmers'], 'micro-loans': ['Traders', 'Artisans', 'Susu savers'],
+  'group-loans': ['Traders', 'Farmers', 'Artisans'], 'auto-loans': ['Cars', 'Taxis', 'Trucks'],
+  'school-fees-loans': ['Parents', 'Guardians', 'Students'], 'christmas-easter-loans': ['Workers', 'Traders', 'Festive season'],
+  'business-overdrafts': ['Businesses', 'Current account'], 'salary-overdrafts': ['Salary account', 'Before payday'],
+}
+// Card hover photos, from the gallery albums
+const OFFER_IMG = { 'savings-account': 'madina-5', 'current-account': 'krogis-1', 'susu-savings-account': 'mayday-3', 'school-child-account': 'fatima-6', 'sikatso-account': 'uconnect-8', shares: 'agm-39-1', 'motor-insurance': 'stock', 'fire-insurance': 'stock', 'personal-accident-insurance': 'mayday-6', 'funeral-insurance': 'stock', 'salary-loans': 'madina-6', 'personal-loans': 'madina-7', 'business-loans': 'krogis-3', 'micro-loans': 'mayday-4', 'group-loans': 'fatima-2', 'auto-loans': 'stock' }
+// No gallery photo shows these products, so they use free stock photos (Pexels / Unsplash licence) until the bank uploads its own.
+// fire: Obibini Kobby, Pexels 38102381 (Aburi) · motor: melvin Ankrah, Unsplash ORCbSOf_wtA · auto: Zeal Creative Studios, Pexels 36279967 (Accra) · funeral: Victor Wellrich, Pexels 12217215
+const OFFER_STOCK = { 'fire-insurance': 'A shop front in Aburi with shoes for sale along the wall', 'motor-insurance': 'A green bus driving down a street in Ghana', 'funeral-insurance': 'A smiling family of four posing together', 'auto-loans': 'A smiling man leaning on his car on a street in Accra' }
+// [file, alt] for a product's photo; the product page hero uses the same photo as its homepage card.
+const offerPhoto = (slug) => { const f = OFFER_IMG[slug]; if (!f) return null; if (f === 'stock') return [`offer/${slug}.jpg`, OFFER_STOCK[slug]]; const a = ALBUMS.find((x) => f.startsWith(x.slug + '-')); return [`gallery/${f}.jpg`, `${val(a.title)}, photo ${f.slice(a.slug.length + 1)}`] }
+const offerMedia = (p) => offerPhoto(p.slug) ? `<span class="offer-media" aria-hidden="true">${img(offerPhoto(p.slug)[0], '')}</span>` : ''
+const offerCard = (p, k) => `<a class="offer" href="${p.slug}" data-reveal style="--d:${(k % 3) * 80}ms">${offerMedia(p)}<span class="ms-ic ms-ic-${k % 6}">${ic[p.icon] || ic.coins}</span><i class="offer-go" aria-hidden="true">${ic.ne}${ic.ne}</i><div class="offer-panel"><h3 class="offer-t">${p.name}</h3><p class="offer-d">${val(p.short)}</p>${OFFER_TAGS[p.slug] ? `<p class="offer-tags">${OFFER_TAGS[p.slug].map((t) => `<span>${t}</span>`).join('')}</p>` : ''}</div></a>`
 const star = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>'
 const spark = `<svg class="spark h-12 w-full" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3fe08e" stop-opacity=".35"/><stop offset="1" stop-color="#3fe08e" stop-opacity="0"/></linearGradient></defs><path d="M0 40 L20 36 L40 38 L60 30 L80 32 L100 22 L120 25 L140 16 L160 18 L180 8 L200 6 L200 48 L0 48Z" fill="url(#sg)"/><path class="line" d="M0 40 L20 36 L40 38 L60 30 L80 32 L100 22 L120 25 L140 16 L160 18 L180 8 L200 6" fill="none" stroke="#119a52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`
 const PARTNERS = [['GES', 'Ghana Education Service'], ['GHS', 'Ghana Health Service'], ['VRA', 'Volta River Authority'], ['VREL', 'VRA Resettlement Trust'], ['GE', 'Golden Exotics'], ['ARB', 'ARB Apex Bank'], ['MTN', 'MTN Mobile Money'], ['GC', 'Ghana Club 100']]
@@ -34,7 +57,7 @@ page({ file: 'index', title: `${NAME} | Your family banking centre since ${BANK.
       <div class="mt-9 flex flex-wrap gap-3 hero-in" style="--i:5">${btn('Open an account', 'open-account', 'btn-sun')}${btn('Explore loans', 'loans', 'btn-line', '')}</div>
     </div>
     <div class="hx-visual" data-parallax-scene aria-hidden="true">
-      <div class="hx-photo float-in" style="--i:0">${img('hero-staff.jpg', '', 'fetchpriority="high" loading="eager"')}</div>
+      <div class="hx-photo float-in" style="--i:0">${img('about-staff.jpg', '', 'fetchpriority="high" loading="eager"')}</div>
       <div class="float left-0 top-[8%] w-[250px] float-in sm:w-[270px]" style="--i:2" data-depth="18"><div class="glass-light bob p-4">
         <div class="flex items-center justify-between"><p class="text-[.72rem] font-semibold uppercase tracking-[.12em] text-muted">Savings balance</p><span class="pill !py-0.5 !text-[.68rem]">U-Connect</span></div>
         <p class="mt-2 font-display text-[1.6rem] font-bold tracking-[-.03em] text-ink">GH₵ <span data-count="12480" data-dp="2">12,480.00</span></p>
@@ -44,7 +67,7 @@ page({ file: 'index', title: `${NAME} | Your family banking centre since ${BANK.
       <div class="float bottom-[6%] left-[2%] float-in" style="--i:3" data-depth="32"><a class="bank-card bob-2 block -rotate-[4deg] !w-[250px] sm:!w-[290px]" href="salary-loans" tabindex="-1">
         <div class="relative flex h-full flex-col"><div class="flex items-center justify-between"><span class="chip-ic"></span><span class="text-[.7rem] font-semibold uppercase tracking-[.16em] text-white/70">Salary loan</span></div><p class="mt-auto font-display text-[1.7rem] font-bold leading-none tracking-[-.03em]">60 <span class="text-[.9rem] font-semibold text-white/70">months to repay</span></p></div>
       </a></div>
-      <div class="float right-[4%] top-[4%] hidden float-in sm:block" style="--i:4" data-depth="12"><div class="glass bob-3 flex items-center gap-2.5 !rounded-full px-4 py-2.5">${openDot(BRANCHES[0]).replace('<p class="open-dot"', '<p class="open-dot !text-white"')}</div></div>
+      <div class="float right-[4%] top-[4%] hidden float-in sm:block" style="--i:4" data-depth="12"><div class="glass bob-3 !rounded-2xl px-4 py-2.5"><span class="block text-[.68rem] font-semibold uppercase tracking-[.12em] text-white/60">Head office hours</span>${openDot(BRANCHES[0]).replace('<p class="open-dot"', '<p class="open-dot !text-white"')}</div></div>
       <div class="float bottom-[16%] right-0 hidden float-in md:block" style="--i:5" data-depth="24"><div class="glass toast bob">
         <i class="bg-sun text-ink">${ic.mobile}</i><span><span class="block text-[.72rem] text-white/60">MTN MoMo to account</span><span class="block font-semibold text-white">GH₵ 250.00 received</span></span><span class="tick">${ic.check}</span>
       </div></div>
@@ -56,33 +79,33 @@ page({ file: 'index', title: `${NAME} | Your family banking centre since ${BANK.
 </section>
 
 <section class="py-12 md:py-14" aria-label="Who we serve and work with">
-  <p class="wrap text-center text-[.8rem] font-semibold uppercase tracking-[.16em] text-muted">Trusted by the staff of and partnered with</p>
+  <p class="wrap text-center text-[.8rem] font-semibold uppercase tracking-[.16em] text-muted">Serving staff of, and partnered with</p>
   <div class="marquee mt-7"><div class="marquee-track">${mq(false)}${mq(true)}</div></div>
 </section>
 
-<section class="sec !pt-10"><div class="wrap">
+<section class="sec !pt-10 bg-white"><div class="wrap">
   <div class="sec-head">${head('What we offer', 'Everything you need to <em class="serif text-brand">save, borrow</em> and grow')}
   <div class="tabs" role="tablist" aria-label="Products" data-reveal>${tabs.map((g, i) => `<button type="button" role="tab" id="t-${g}" aria-controls="p-${g}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${GROUPS[g].name}</button>`).join('')}</div></div>
-  ${tabs.map((g, i) => `<div role="tabpanel" id="p-${g}" aria-labelledby="t-${g}" class="mt-10"${i ? ' hidden' : ''}><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${PRODUCTS.filter((p) => p.group === g || p.also === g).slice(0, 6).map((p, k) => productCard(p, k)).join('')}</div><p class="mt-8 flex flex-wrap gap-x-8 gap-y-3">${link(`All ${GROUPS[g].title.toLowerCase()}`, groupPage[g])}${g === 'borrow' ? link('Which loan suits me?', 'loan-finder') : ''}</p></div>`).join('')}
+  ${tabs.map((g, i) => `<div role="tabpanel" id="p-${g}" aria-labelledby="t-${g}" class="mt-10"${i ? ' hidden' : ''}><div class="offer-grid">${PRODUCTS.filter((p) => p.group === g || p.also === g).slice(0, 6).map((p, k) => offerCard(p, k)).join('')}</div><p class="mt-8 flex flex-wrap gap-x-8 gap-y-3">${link(`All ${GROUPS[g].title.toLowerCase()}`, groupPage[g])}${g === 'borrow' ? link('Which loan suits me?', 'loan-finder') : ''}</p></div>`).join('')}
 </div></section>
 
-<section class="pb-[clamp(72px,9vw,128px)]"><div class="wrap">
-  <div class="cta !p-[clamp(28px,5vw,64px)] grid items-center gap-12 on-dark lg:grid-cols-[1fr_1fr]" data-reveal="clip">
+<section class="bg-white pb-[clamp(72px,9vw,128px)]"><div class="wrap">
+  <div class="cta cta-light !p-[clamp(28px,5vw,64px)] grid items-center gap-12 lg:grid-cols-[1fr_1fr]" data-reveal="clip">
     <svg class="rings" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" stroke-dasharray="2 6"/><circle cx="100" cy="100" r="70" fill="none" stroke="currentColor"/><circle cx="100" cy="100" r="42" fill="none" stroke="currentColor" stroke-dasharray="1 4"/></svg>
     <div>
       <p class="eyebrow">Salary loans</p>
-      <h2 class="h-lg mt-5" data-split-scroll>Borrow more. Repay over <em class="serif text-sun">up to 60 months.</em></h2>
+      <h2 class="h-lg mt-5" data-split-scroll>Borrow more. Repay over <em class="serif text-brand">up to 60 months.</em></h2>
       <p class="lede mt-5">For staff of GES, GHS, VRA, VREL and Golden Exotics who take their salary with us.</p>
       <ul class="ticks mt-7"><li>${ic.check}<span>Top up once you have repaid half</span></li></ul>
-      <p class="mt-8">${link('See salary loans', 'salary-loans').replace('class="link"', 'class="link !text-sun"')}</p>
+      <p class="mt-8">${link('See salary loans', 'salary-loans')}</p>
     </div>
-    <div class="glass relative p-6 md:p-8" data-loan-calc>
-      <p class="flex items-center justify-between text-[.78rem] font-semibold uppercase tracking-[.14em] text-white/55"><span>Quick estimate</span><span class="block size-5 text-glow">${ic.calc}</span></p>
-      <div class="mt-6"><div class="flex items-baseline justify-between gap-3"><label class="font-medium text-white/85" for="h-amt">Loan amount</label><output class="font-display text-[1.3rem] font-bold text-white" data-amount-out></output></div><input id="h-amt" class="range mt-4" type="range" min="1000" max="100000" step="500" value="20000" data-amount></div>
-      <div class="mt-7"><div class="flex items-baseline justify-between gap-3"><label class="font-medium text-white/85" for="h-mon">Repay over</label><output class="font-display text-[1.3rem] font-bold text-white" data-months-out></output></div><input id="h-mon" class="range mt-4" type="range" min="1" max="60" step="1" value="24" data-months></div>
+    <div class="calc-panel relative p-6 md:p-8" data-loan-calc>
+      <p class="flex items-center justify-between text-[.78rem] font-semibold uppercase tracking-[.14em] text-muted"><span>Quick estimate</span><span class="block size-5 text-brand">${ic.calc}</span></p>
+      <div class="mt-6"><div class="flex items-baseline justify-between gap-3"><label class="font-medium text-ink" for="h-amt">Loan amount</label><output class="font-display text-[1.3rem] font-bold text-ink" data-amount-out></output></div><input id="h-amt" class="range mt-4" type="range" min="1000" max="100000" step="500" value="20000" data-amount></div>
+      <div class="mt-7"><div class="flex items-baseline justify-between gap-3"><label class="font-medium text-ink" for="h-mon">Repay over</label><output class="font-display text-[1.3rem] font-bold text-ink" data-months-out></output></div><input id="h-mon" class="range mt-4" type="range" min="1" max="60" step="1" value="24" data-months></div>
       <input type="hidden" value="30" data-rate>
-      <div class="mt-8 rounded-2xl bg-night/40 p-5 ring-1 ring-white/10"><p class="text-[.85rem] text-white/60">Estimated monthly repayment</p><p class="calc-big mt-2" data-pay-out></p><dl class="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 text-[.86rem]"><div><dt class="text-white/55">Total repaid</dt><dd class="mt-0.5 font-semibold text-white" data-total-out></dd></div><div><dt class="text-white/55">Total interest</dt><dd class="mt-0.5 font-semibold text-white" data-interest-out></dd></div></dl></div>
-      <p class="mt-4 text-[.78rem] text-white/50">Uses an example rate of 30% a year on a reducing balance. Not a loan offer.</p>
+      <div class="mt-8 rounded-2xl bg-white p-5 ring-1 ring-line"><p class="text-[.85rem] text-muted">Estimated monthly repayment</p><p class="calc-big mt-2" data-pay-out></p><dl class="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-[.86rem]"><div><dt class="text-muted">Total repaid</dt><dd class="mt-0.5 font-semibold text-ink" data-total-out></dd></div><div><dt class="text-muted">Total interest</dt><dd class="mt-0.5 font-semibold text-ink" data-interest-out></dd></div></dl></div>
+      <p class="mt-4 text-[.78rem] text-muted">Uses an example rate of 30% a year on a reducing balance. Not a loan offer.</p>
       <a class="btn btn-sun mt-5 w-full" href="salary-loans" data-calc-apply data-base="salary-loans"><span>Apply for a salary loan</span>${ic.arrow}</a>
     </div>
   </div>
@@ -117,7 +140,7 @@ page({ file: 'index', title: `${NAME} | Your family banking centre since ${BANK.
     <article class="tile tile-dark spot b-c on-dark" data-reveal style="--d:160ms"><p class="tile-num"><span data-count="12">12</span></p><h3 class="h-sm mt-2">Places to bank, all networked</h3><div class="dotmap mt-6 min-h-[200px] flex-1 rounded-2xl bg-white/[.04] ring-1 ring-white/10" aria-hidden="true"><span class="absolute left-[60%] top-[8%] text-[.66rem] font-semibold uppercase tracking-[.14em] text-white/40">Krobo</span><span class="absolute bottom-[6%] left-[8%] text-[.66rem] font-semibold uppercase tracking-[.14em] text-white/40">Accra</span>${pins}</div></article>
     <article class="tile spot b-d !bg-sun-soft !shadow-none" data-reveal style="--d:120ms"><span class="card-ic !bg-sun !text-ink">${star}</span><p class="mt-auto pt-8 font-display text-[1.6rem] font-bold leading-tight tracking-[-.03em] text-ink">Ghana Club 100</p><p class="mt-2 text-[.94rem] text-body">Ranked 31st in 2016 and listed again in 2018.</p></article>
     <article class="tile spot b-e !min-h-[300px] justify-end on-dark" data-reveal style="--d:60ms"><div class="tile-img">${img('scholarship.jpg', 'Scholarship recipients with bank staff')}</div><p class="tile-num">GH₵ <span data-count="90000">90,000</span></p><h3 class="h-sm mt-2">in scholarships for 36 tertiary students in 2025</h3><p class="mt-4">${link('See our community work', 'community').replace('class="link"', 'class="link !text-sun"')}</p></article>
-    <article class="tile spot b-f !bg-mint !shadow-none" data-reveal style="--d:120ms"><div class="flex flex-1 flex-col justify-between gap-8 md:flex-row md:items-end"><div><span class="card-ic !bg-white">${ic.users}</span><h3 class="h-md mt-6 max-w-[16ch]">Lending that lifts women and families</h3></div><div class="flex-none rounded-2xl bg-white p-5 shadow-[0_0_0_1px_var(--color-line)]"><p class="text-[.72rem] font-semibold uppercase tracking-[.12em] text-muted">Since 1998</p><p class="mt-1 font-display text-[1.05rem] font-bold leading-snug text-ink">Named best managed<br>rural bank in Ghana</p></div></div></article>
+    <article class="tile spot b-f !bg-mint !shadow-none" data-reveal style="--d:120ms"><div class="flex flex-1 flex-col justify-between gap-8 md:flex-row md:items-end"><div><span class="card-ic !bg-white">${ic.users}</span><h3 class="h-md mt-6 max-w-[16ch]">Lending that lifts women and families</h3><p class="mt-3 max-w-[38ch] text-body">Much of our microfinance lending goes to women, to help families work their way out of poverty.</p></div><div class="flex-none rounded-2xl bg-white p-5 shadow-[0_0_0_1px_var(--color-line)]"><p class="text-[.72rem] font-semibold uppercase tracking-[.12em] text-muted">Award, 1998</p><p class="mt-1 font-display text-[1.05rem] font-bold leading-snug text-ink">Best managed<br>rural bank in Ghana</p></div></div></article>
   </div>
 </div></section>
 
@@ -135,13 +158,12 @@ page({ file: 'index', title: `${NAME} | Your family banking centre since ${BANK.
 </div></section>
 
 <section class="pb-[clamp(72px,9vw,128px)]"><div class="wrap">
-  <div class="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-start">
-    <div class="lg:sticky lg:top-[120px]">
-      ${head('Branches', 'Find your <em class="serif text-brand">nearest branch</em>')}
-      <form action="branches" class="mt-8 flex w-full max-w-[460px] gap-2 rounded-full bg-white p-1.5 shadow-[0_0_0_1px_var(--color-line)]" data-reveal role="search"><label class="sr-only" for="town">Find a branch by town</label><input id="town" name="town" class="input !min-h-[46px] !rounded-full !bg-transparent !shadow-none" placeholder="Your town, e.g. Somanya"><button class="btn btn-deep btn-sm" type="submit">Find</button></form>
-      <div class="mt-6" data-reveal>${openDot(BRANCHES[0])}</div>
+  <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+    <div>
+      ${head('', 'Find your <em class="serif text-brand">nearest branch</em>')}
+      <p class="mt-8" data-reveal>${link('All branches, hours and directions', 'branches')}</p>
     </div>
-    <div class="grid gap-4">${Object.entries(REGIONS).map(([k, r], j) => { const list = BRANCHES.filter((b) => b.region === k); return `<div class="rounded-[28px] bg-white p-6 shadow-[0_0_0_1px_var(--color-line)] md:p-8" data-reveal style="--d:${j * 100}ms"><div class="flex items-center justify-between gap-4"><h3 class="h-sm">${r}</h3><span class="pill">${list.length} locations</span></div><ul class="mt-5 grid gap-1 sm:grid-cols-2">${list.map((b) => `<li><a class="group flex items-center gap-3 rounded-2xl px-3 py-2.5 font-medium text-ink transition hover:bg-paper" href="branch-${b.slug}"><span class="grid size-8 flex-none place-items-center rounded-full bg-mint text-brand-2 transition group-hover:bg-brand group-hover:text-white"><span class="block size-4">${ic.pin}</span></span><span class="min-w-0 flex-1 truncate">${b.name.replace(' Mobilisation Centre', ' Centre')}</span><span class="block size-4 -translate-x-1 text-muted opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100">${ic.arrow}</span></a></li>`).join('')}</ul></div>` }).join('')}</div>
+    <nav class="globe" data-globe data-pin="6.13,-0.01" aria-label="Our branches"><canvas aria-hidden="true"></canvas>${Object.entries(REGIONS).map(([k, r], col) => `<p class="globe-cap" data-globe-cap data-col="${col}">${r.split(',')[0]}</p><ul class="contents">${BRANCHES.filter((b) => b.region === k).map((b) => `<li class="contents"><a class="globe-br" href="branch-${b.slug}" data-globe-br data-col="${col}"><i></i>${b.name.replace(/ (Branch|Mobilisation Centre)$/, '')}</a></li>`).join('')}</ul>`).join('')}</nav>
   </div>
 </div></section>
 
@@ -162,9 +184,23 @@ for (const p of PRODUCTS) {
   const facts = Object.entries(p.facts)
   const benefits = val(p.benefits)
   const bConf = p.benefits && p.benefits.confirm
-  const heroImg = p.img || (p.slug === 'shares' ? 'agm-43.jpg' : '')
+  const photo = offerPhoto(p.slug)
+  const heroImg = photo?.[0] || p.img || ''
+  const keyFact = facts.find(([, v]) => typeof val(v) === 'string')
+  // A document name for the card; proper nouns keep their capital.
+  const docLine = (d, i) => { const t = d.replace(/^Your /, '').replace(/ *\([^)]*\)/g, ''); return i && !/^(Ghana|SSNIT|TIN|MTN|U-Connect)\b/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t.charAt(0).toUpperCase() + t.slice(1) }
+  // One short card on the photo: what to bring. Everything else in the hero already says the rest.
+  const docs = val(p.docs)
+  const heroFloats = heroImg ? [F.toast('doc', p.group === 'borrow' ? 'Bring to apply' : p.group === 'insure' ? 'Bring for a quote' : 'Bring to open', docLine(docs[0], 0) + (docs.length > 1 ? ` + ${docs.length - 1} more` : ''), true)] : []
+  const checklist = [`doc`, 'What to bring', 'Make a checklist', `forms?item=${p.slug}#checklist`]
+  const heroQuick = {
+    borrow: [['calc', 'Loan calculator', 'Estimate your repayment', `loan-calculator?loan=${p.slug}`], ['search', 'Loan finder', 'Three quick questions', 'loan-finder'], checklist],
+    save: [checklist, ['card', 'Compare accounts', 'All our accounts', 'accounts'], ['pin', 'Find a branch', 'Krobo and Accra', 'branches']],
+    insure: [checklist, ['shield', 'All insurance', 'Compare cover', 'insurance'], ['pin', 'Find a branch', 'Krobo and Accra', 'branches']],
+    invest: [checklist, ['news', 'AGM notices', 'News for shareholders', 'news'], ['chart', 'Investor relations', 'Reports and results', 'investors']],
+  }[p.group]
   page({ file: p.slug, title: `${p.name} | ${NAME}`, description: `${val(p.short)} ${BANK.short}.`, current: p.group === 'borrow' ? 'borrow' : 'save', kind: g.title.replace(/s$/, ''), body: `
-${titleBand({ title: p.name, eb: g.title, trail: [[g.title, groupPage[p.group]], [p.name]], intro: cf(p.summary), img: heroImg, alt: heroImg ? `${p.name} at ${BANK.short}` : '', aside: `<div class="flex flex-wrap gap-3">${btn(p.group === 'borrow' ? 'Apply now' : p.group === 'insure' ? 'Get a quote' : p.slug === 'susu-savings-account' ? 'Request a visit' : 'Start online', '#apply')}${btn(`Call ${BANK.phone}`, tel(BANK.phone), 'btn-line', ic.phone)}</div>${p.seasonal ? `<p class="callout mt-5 max-w-[60ch]">${ic.cal}<span>${cf(p.seasonal)}</span></p>` : ''}` })}
+${titleBand({ title: p.name, img: heroImg, alt: photo?.[1] || (heroImg ? `${p.name} at ${BANK.short}` : ''), floats: heroFloats, quick: heroQuick, eb: g.title, no: [PRODUCTS.filter((x) => x.group === p.group).indexOf(p) + 1, PRODUCTS.filter((x) => x.group === p.group).length], trail: [[g.title, groupPage[p.group]], [p.name]], intro: cf(p.summary), aside: `<div class="flex flex-wrap gap-3">${btn(p.group === 'borrow' ? 'Apply now' : p.group === 'insure' ? 'Get a quote' : p.slug === 'susu-savings-account' ? 'Request a visit' : 'Start online', '#apply')}${btn(`Call ${BANK.phone}`, tel(BANK.phone), 'btn-line', ic.phone)}</div>${p.seasonal ? `<p class="callout mt-5 max-w-[60ch]">${ic.cal}<span>${cf(p.seasonal)}</span></p>` : ''}` })}
 <section class="pt-10"><div class="wrap"><dl class="facts" style="--n:${facts.length}">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${factVal(v)}</dd></div>`).join('')}</dl></div></section>
 <section class="sec !pt-12"><div class="wrap grid gap-12 lg:grid-cols-[1.4fr_1fr]">
   <div class="grid gap-12">
@@ -174,7 +210,7 @@ ${titleBand({ title: p.name, eb: g.title, trail: [[g.title, groupPage[p.group]],
     ${p.calc ? `<div data-reveal><h2 class="h-md">Estimate your repayments</h2><div class="mt-5">${loanCalc(p)}</div></div>` : ''}
     <div data-reveal><h2 class="h-md">What you need</h2><ul class="doc-list mt-4">${p.docs.map((d) => `<li>${ic.doc}<span>${d}</span></li>`).join('')}</ul><p class="mt-4 text-[.95rem] text-muted">Bring the originals to the branch. ${link('Make this your checklist', `forms?item=${p.slug}#checklist`)}</p></div>
     <div data-reveal><h2 class="h-md">How to ${p.group === 'borrow' ? 'apply' : 'start'}</h2><ol class="steps-list mt-5">${[[`Send your details`, `Use the form on this page, call ${BANK.phone} or walk into any branch.`], ['We call you', 'A member of staff calls within one working day to answer your questions and tell you exactly what to bring.'], ['Visit your branch', 'Bring your Ghana Card and the documents listed above.'], [p.group === 'borrow' ? 'Get a decision' : 'You are set up', p.group === 'borrow' ? 'We assess your application and tell you the decision, the rate and the fees before you sign anything.' : 'We open your account or policy and explain how to use it, including U-Connect and mobile money.']].map(([t, d]) => `<li><strong class="block text-ink">${t}</strong><span class="text-muted">${d}</span></li>`).join('')}</ol></div>
-    ${val(p.faq) && val(p.faq).length ? `<div data-reveal><h2 class="h-md">Questions</h2><div class="mt-5 grid gap-3">${p.faq.map(([q, a]) => `<details class="acc"><summary>${q}<span class="acc-ic">${ic.plus}</span></summary><div class="acc-body text-body">${cf(a)}</div></details>`).join('')}</div></div>` : ''}
+    ${val(p.faq) && val(p.faq).length ? `<div data-reveal><h2 class="h-md">Questions</h2><div class="mt-5 grid gap-3">${p.faq.map(([q, a]) => `<details class="acc"><summary><span class="flex-1">${q}</span><span class="acc-ic">${ic.plus}</span></summary><div class="acc-body text-body">${cf(a)}</div></details>`).join('')}</div></div>` : ''}
   </div>
   <div>${p.slug === 'susu-savings-account' ? susuVisitForm() : applyForm(p)}</div>
 </div></section>
@@ -196,7 +232,7 @@ function susuPlanner() { return `<div data-reveal><h2 class="h-md">Plan your sus
 
 /* ================= LISTINGS ================= */
 const listing = (file, g, title, intro, extra = '') => page({ file, title: `${title} | ${NAME}`, description: intro, current: g === 'borrow' ? 'borrow' : 'save', body: `
-${titleBand({ title, eb: GROUPS[g].name, trail: [[title]], intro, img: file === 'loans' ? 'salary-loan.jpg' : '', alt: file === 'loans' ? 'Staff from the bank alongside a doctor and a worker' : '' })}
+${titleBand({ title, eb: GROUPS[g].name, img: file === 'loans' ? 'salary-loan.jpg' : '', alt: file === 'loans' ? 'Staff from the bank alongside a doctor and a worker' : '', trail: [[title]], intro })}
 <section class="sec !pt-12"><div class="wrap"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${PRODUCTS.filter((p) => p.group === g || (g === 'save' && p.also === 'invest' && false)).map(productCard).join('')}</div></div></section>
 ${extra}` })
 
@@ -254,7 +290,7 @@ ${titleBand({ title: 'Find the right loan', eb: 'Loans', trail: [['Loans', 'loan
 /* ================= OPEN AN ACCOUNT ================= */
 const OPENABLE = ['savings-account', 'current-account', 'susu-savings-account', 'school-child-account', 'sikatso-account'].map((s) => P[s])
 page({ file: 'open-account', title: `Open an account | ${NAME}`, description: 'Start opening an account online in four short steps. We call you, then you visit a branch with your Ghana Card to finish.', current: 'save', kind: 'Tool', body: `
-${titleBand({ title: 'Open an account', eb: 'Get started', trail: [['Accounts', 'accounts'], ['Open an account']], intro: 'Start here in about three minutes. We call you to confirm, then you finish at your chosen branch with your Ghana Card.' })}
+${titleBand({ title: 'Open an account', map: true, floats: [F.toast('doc', 'Bring to your branch', 'Ghana Card + 2 photos', true)], eb: 'Get started', trail: [['Accounts', 'accounts'], ['Open an account']], intro: 'Start here in about three minutes. We call you to confirm, then you finish at your chosen branch with your Ghana Card.' })}
 <section class="sec !pt-12"><div class="wrap grid gap-10 lg:grid-cols-[1.4fr_1fr]">
   <form class="form-card" data-wizard data-form="open-account" id="open-form" novalidate>
     <div class="flex items-center justify-between gap-4"><p class="font-bold text-ink" data-step-label aria-live="polite">Step 1 of 4</p><div class="grid w-40 grid-cols-4 gap-1.5" aria-hidden="true">${[0, 1, 2, 3].map(() => '<span class="h-2 rounded bg-mint-2" data-step-bar></span>').join('')}</div></div>
@@ -287,7 +323,7 @@ ${titleBand({ title: 'Open an account', eb: 'Get started', trail: [['Accounts', 
 
 /* ================= DIGITAL BANKING ================= */
 page({ file: 'digital-banking', title: `Digital banking and U-Connect | ${NAME}`, description: 'Bank from your phone with the U-Connect app, and move money between your account and MTN Mobile Money.', current: 'digital', body: `
-${titleBand({ title: 'Banking on your phone', eb: 'Digital banking', trail: [['Digital banking']], intro: 'Use the U-Connect app to check your balance, send money and pay bills at any time. Link your account to MTN Mobile Money to move money in seconds.', img: 'gallery/uconnect-4.jpg', alt: 'Bank staff and guests at the launch of the U-Connect app', aside: `<div class="flex flex-wrap gap-3">${appBadges()}</div>` })}
+${titleBand({ title: 'Banking on your phone', img: 'gallery/uconnect-4.jpg', alt: 'Bank staff and guests at the launch of the U-Connect app', eb: 'Digital banking', trail: [['Digital banking']], intro: 'Use the U-Connect app to check your balance, send money and pay bills at any time. Link your account to MTN Mobile Money to move money in seconds.', aside: `<div class="flex flex-wrap gap-3">${appBadges()}</div>` })}
 <section class="sec"><div class="wrap grid gap-12 lg:grid-cols-2">
   <div data-reveal><h2 class="h-lg">What you can do with U-Connect</h2><ul class="ticks mt-6" data-confirm>${['Check your balance and recent transactions', 'Transfer money to other accounts', 'Move money between your account and MTN Mobile Money', 'Buy airtime and pay bills', 'Block your access straight away if your phone is lost'].map((t) => `<li>${ic.check}<span>${t}</span></li>`).join('')}</ul></div>
   <div data-reveal style="--d:80ms"><h2 class="h-lg">How to register</h2><ol class="steps-list mt-6">${[['Have an account with us', 'Any of our accounts works.'], ['Download U-Connect', 'From the App Store or Google Play. Only use these official stores.'], ['Register at your branch', 'Bring your Ghana Card and the phone number you use. Staff activate your access.'], ['Set your PIN', 'Choose a PIN only you know. We will never ask you for it.']].map(([t, d]) => `<li><strong class="block text-ink">${t}</strong><span class="text-muted">${d}</span></li>`).join('')}</ol></div>

@@ -15,7 +15,7 @@ export const productCard = (p, i = 0) => `<div data-reveal style="--d:${(i % 3) 
   <p class="mt-2 flex-1 text-[.95rem] text-muted">${p.short}</p>
   ${p.seasonal ? `<p class="mt-4"><span class="pill pill-sun">${ic.cal}Seasonal</span></p>` : ''}
 </article></div>`
-const CAT = { notice: 'Notice', community: 'Community', network: 'New branch', awards: 'Award', report: 'Report' }
+const CAT = { notice: 'Notice', community: 'Community', network: 'Branches and services', awards: 'Award', report: 'Report' }
 export const newsCard = (n, i = 0) => `<div data-cat="${n.cat}" data-reveal style="--d:${(i % 3) * 80}ms"><article class="card">
   <div class="card-img">${n.img ? img(n.img, n.alt || '') : `<div class="grid h-full place-items-center bg-[radial-gradient(circle_at_30%_20%,var(--color-mint-2),var(--color-mint))] text-brand/30"><span class="block size-24">${cowrie}</span></div>`}<span class="pill absolute left-3 top-3 !bg-white/90 backdrop-blur">${CAT[n.cat]}</span></div>
   <div class="flex flex-1 flex-col p-6"><p class="text-[.85rem]">${dateTag(n)}</p><h3 class="h-sm mt-2"><a class="stretched" href="news-${n.slug}">${n.title}</a></h3><p class="mt-2 flex-1 text-[.94rem] text-muted">${n.sum}</p><p class="mt-5 flex items-center justify-between text-[.9rem] font-semibold text-ink">Read more<span class="card-go">${ic.arrow}</span></p></div>
@@ -26,7 +26,11 @@ export const dateTag = (n) => { const d = val(n.date); const conf = n.date && ty
 const sortKey = (n) => val(n.date) || (val(n.year) + '-00-00')
 export const NEWS_SORTED = [...NEWS].sort((a, b) => sortKey(b).localeCompare(sortKey(a)))
 
-export const factVal = (v) => v == null ? `<span data-confirm>Ask any branch</span>` : cf(v)
+// An unknown value (null, or confirm(null)) shows the same placeholder everywhere, never a blank
+export const factVal = (v) => val(v) == null ? `<span data-confirm>Ask any branch</span>` : cf(v)
+// Heading of the apply form, keeping the product name as written: "Open a Savings Account", "Apply for a Salary Loan", "Get a quote for Motor Insurance", "Buy shares"
+const aAn = (w) => (/^[AEIOU]/i.test(w) ? 'an ' : 'a ') + w
+const formTitle = (p) => p.slug === 'shares' ? 'Buy shares' : p.group === 'insure' ? `Get a quote for ${p.name}` : p.group === 'borrow' ? `Apply for ${aAn(p.name.replace(/(Loan|Overdraft)s$/, '$1'))}` : `Open ${aAn(p.name)}`
 export const formFields = (p) => {
   const loan = p.group === 'borrow', ins = p.group === 'insure'
   return `${loan ? `<div class="grid items-end gap-4 sm:grid-cols-2"><label class="field"><span>Amount <span class="opt">(optional)</span></span><span class="relative block"><span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[.95rem] font-semibold text-muted" aria-hidden="true">GH₵</span><input class="input !pl-[3.4rem]" name="amount" inputmode="numeric" placeholder="5,000" aria-label="Amount in Ghana cedis (optional)"></span></label><label class="field"><span>Months <span class="opt">(optional)</span></span><input class="input" name="months" inputmode="numeric" placeholder="e.g. 24" aria-label="Repayment period in months (optional)"></label></div>` : ''}
@@ -34,7 +38,7 @@ export const formFields = (p) => {
   ${ins ? `<label class="field"><span>What would you like to cover? <span class="opt">(optional)</span></span><input class="input" name="cover" placeholder="${p.slug === 'motor-insurance' ? 'e.g. Toyota Corolla, taxi' : 'Tell us briefly'}"></label>` : ''}`
 }
 export const applyForm = (p, id = 'apply-form') => `<div class="side-card" id="apply">
-  <h2 class="h-md">${p.group === 'borrow' ? 'Apply for' : p.group === 'insure' ? 'Get a quote for' : p.slug === 'shares' ? 'Buy' : 'Open'} ${p.name.replace(/^(.)/, (m) => m.toLowerCase()).replace(/^shares$/, 'shares')}</h2>
+  <h2 class="h-md">${formTitle(p)}</h2>
   <p class="mt-2 text-muted">Leave your details and a member of staff will call you within one working day<span data-confirm></span>. Nothing is decided until we talk.</p>
   <form class="mt-5 grid gap-4" id="${id}" data-form="${p.slug}" novalidate>
     <label class="field"><span>Full name <span class="req">Required</span></span><input class="input" name="name" required autocomplete="name"></label>
