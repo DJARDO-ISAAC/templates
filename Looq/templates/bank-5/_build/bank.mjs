@@ -11,8 +11,10 @@ export const BANK = {
   ringTop: 'MANYA KROBO RURAL', // text around the logo ring
   tagline: '…your family banking centre',
   founded: 1978,
-  // The 45th AGM (29 August 2026) was asked to ratify a change of name. Set show: true once it is final.
-  rename: { show: false, to: 'Manya Krobo Community Bank PLC', ringTop: 'MANYA KROBO COMMUNITY', note: 'Same bank, same people, same accounts. Our name changed to meet a Bank of Ghana requirement for rural and community banks. You do not need to do anything.' },
+  // The date staff last checked the facts on the site. Shown on the stamp in every inner-page hero.
+  checked: confirm('5 November 2026'),
+  // The 45th AGM (29 August 2026) ratified the change of name. show: true uses the new name and logo everywhere.
+  rename: { show: true, to: 'Manya Krobo Community Bank PLC', ringTop: 'MANYA KROBO COMMUNITY', note: 'Same bank, same people, same accounts. Our name changed to meet a Bank of Ghana requirement for rural and community banks. You do not need to do anything.' },
   domain: 'manyakroboruralbank.com',
   email: 'info@manyakroboruralbank.com',
   phone: '+233 50 822 2743', // hotline, as printed on the site
@@ -22,12 +24,14 @@ export const BANK = {
   gps: 'EL-0028-1828',
   address: 'Head Office, Abanse, Odumase-Krobo, Eastern Region',
   licence: confirm('Licensed by the Bank of Ghana as a rural and community bank. A member of the ARB Apex Bank network.'),
-  social: { facebook: 'https://web.facebook.com/manyakroboruralbankplc', linkedin: confirm('https://www.linkedin.com/company/104266931/'), x: null },
+  social: { facebook: 'https://www.facebook.com/manyakroboruralbankplc/', linkedin: confirm('https://www.linkedin.com/company/manya-krobo-lommunity-bank-plc/'), x: null },
   app: { name: 'U-Connect', ios: confirm('https://apps.apple.com/'), android: confirm('https://play.google.com/store/'), ussd: confirm(null) },
   secretary: 'Ignatius Kutu Acheampong & Associates PRUC',
   // Opening hours for every branch unless a branch overrides them. From the Ashale Botwe and Zenu opening notices.
   hours: confirm({ weekdays: ['08:30', '16:00'], saturday: null }),
 }
+// Once the new name is in use, every page says it, except old news stories, which keep the name of their time
+if (BANK.rename.show) BANK.short = BANK.rename.to.replace(/ PLC$/, '')
 
 export const KEY_FACTS = [
   ['Since 1978', 'Founded by the Krobo Women Association at Abanse'],
@@ -163,11 +167,11 @@ export const PRODUCTS = [
     faq: [] },
   // Borrow
   { slug: 'salary-loans', group: 'borrow', name: 'Salary Loans', icon: 'wallet', short: 'Loans of up to 60 months for staff of GES, GHS, VRA, VREL and Golden Exotics.', img: 'salary-loan.jpg', calc: { min: 1000, max: 100000, months: 60 },
-    summary: 'If your salary is paid into Manya Krobo Rural Bank, you can borrow and repay over up to 60 months, so repayments take only a small part of your take-home pay.',
+    summary: 'If your salary is paid into an account with us, you can borrow and repay over up to 60 months, so repayments take only a small part of your take-home pay.',
     who: 'Staff of the Ghana Education Service (GES), Ghana Health Service (GHS), Golden Exotics, VRA and VREL who take their salary at the bank.',
     benefits: ['Repay over up to 60 months', 'Borrow more than you could before', 'Top up: settle your current loan with a new one once you have repaid at least half of its term', 'You can still use a salary overdraft', 'Small monthly repayments that leave more of your take-home pay'],
     docs: ['Your Ghana Card', 'Your last three payslips', 'Your staff ID', 'Your salary must be paid into an account with us'], facts: { 'Repayment period': 'Up to 60 months', 'Amount': null, 'Interest': null, 'Processing fee': null },
-    faq: [['My salary is paid elsewhere. Can I apply?', 'Move your salary to Manya Krobo Rural Bank first. Staff at any branch can help you with the transfer letter.'], ['Can I take a new loan before this one ends?', 'Yes, once you have repaid at least half of the loan term, you can settle it with a new, larger loan.']] },
+    faq: [['My salary is paid elsewhere. Can I apply?', 'Move your salary to us first. Staff at any branch can help you with the transfer letter.'], ['Can I take a new loan before this one ends?', 'Yes, once you have repaid at least half of the loan term, you can settle it with a new, larger loan.']] },
   { slug: 'personal-loans', group: 'borrow', name: 'Personal Loans', icon: 'user', short: 'For rent, building, emergencies, and the plans that cannot wait.', calc: { min: 500, max: 50000, months: 24 },
     summary: 'A loan for personal needs: rent advance, building materials, medical bills, a wedding or a family emergency.',
     who: 'Salaried workers and self-employed customers with a regular income.',
@@ -218,7 +222,7 @@ export const PRODUCTS = [
     faq: [] },
   { slug: 'salary-overdrafts', group: 'borrow', name: 'Salary Overdrafts', icon: 'wallet', short: 'A short-term limit on your salary account before payday.',
     summary: 'An agreed limit on the account your salary is paid into, for the days before payday. It is cleared when your salary comes in.',
-    who: 'Customers whose salary is paid into Manya Krobo Rural Bank.',
+    who: 'Customers whose salary is paid into an account with us.',
     benefits: ['Cash before payday', 'Cleared automatically by your salary', 'Can be used alongside a Salary Loan', 'Interest only on what you use'],
     docs: ['Your Ghana Card', 'Your last three payslips'], facts: { 'Limit': null, 'Interest': null, 'Cleared': 'From your next salary', 'Fees': null },
     faq: [] },

@@ -4,7 +4,7 @@
 
 This is a practical reference of genuine, commonly used website sections, components, content blocks and behaviours found on real business websites. It merges the Wave 1 component reference (`Looq_Website_Components_Reference.docx`, first issued 12 Nov 2026) with Looq's research on industry patterns, Ghana-specific requirements and live Ghanaian websites.
 
-Updated 13 November 2026. Scope is Wave 1 only, archetypes A and B; other archetypes are left out on purpose.
+Updated 18 December 2026. Wave 1 now covers archetypes A, B, D (Catalogue) and E (Online shop); see the archetype map in §1. This file covers A and B only. D is specified in `Looq_Website_Components_Reference.docx` §12, and E has not been written up yet.
 
 ---
 
@@ -32,6 +32,35 @@ This document turns the Looq archetype map into a component inventory. It covers
 |---|---|---|---|
 | **A · Brochure** | Explain the business, build credibility and make contact details easy to find | Understand the business, view services or work, then call, email, visit or message | Small multi-page site or a short one-page site |
 | **B · Lead generation** | Turn relevant visitors into enquiries the business can respond to | Request a quote, ask a question, book a consultation or submit a project brief | Multi-page service site, or a focused landing page with enquiry capture |
+
+### Archetype map: industries by wave
+
+Phases set on 18 December 2026. Industries marked * were not on that phase list and keep the wave they already had. The same map is in `Looq_Website_Components_Reference.docx`, under the coverage table.
+
+| Wave 1 · Build first | Main archetype(s) and what to measure |
+|---|---|
+| Retail & e-commerce: general retail / specialised store | D + E: product catalogue with GH₵ prices, stock status and a WhatsApp order; cart and checkout (MoMo, card, pay on delivery) where the shop sells online. Measure orders and order clicks by product. |
+| Fashion & clothing: boutique / designer | D + E for ready-to-wear (sizes, colours, stock); B for custom and bespoke orders (measurements, date needed). |
+| Beauty & personal care: salon, spa / cosmetics store | D + E for cosmetics and the service price list; B booking requests for salon and spa services until full booking (C) arrives in Wave 2. |
+| Legal & professional services: law firm / consultancy | A + B: enquiries by practice area or service. |
+| Corporate & business services: corporate / service provider | A + B: enquiries by service. |
+| Real estate: property agency / developer | B + D: listings and developments with filters and status; enquiries and viewing requests per property; valuation enquiries. |
+| Religious & NGO | A + B: giving (MoMo and bank link-outs), event RSVPs, volunteer sign-ups. |
+| Restaurant & food | A + D: the menu as a catalogue with a WhatsApp order builder; E where the restaurant takes paid orders online. Table booking (C) is Wave 2. |
+| Home & local services * | A + B: quote requests by area. |
+| Construction & design * | A + B: portfolio to quote requests. |
+| Creative & portfolio * | A + B: enquiries by project type. |
+
+| Wave 2 · Next wave | Main archetype(s) |
+|---|---|
+| Hospitality & tourism: hotel, resort / travel agency | C, with D for room types and tour packages |
+| Banking & finance | B + D: product pages with rates, fees and calculators; regulated |
+| Events & entertainment: organiser / entertainment business | B + C; ticketed events are F (later) |
+| Healthcare & clinics: clinic / dental specialist | C; never collect clinical data |
+| Education & e-learning: institution / online academy | B + C; paid online courses use E, learner logins are G (later) |
+| Fitness studios *, pet services *, automotive *, childcare * | C (automotive D + C) |
+
+Later waves: F Events & content, G Membership, and regulated sectors not on the map (for example pharmacies).
 
 ### Priority labels
 
@@ -109,7 +138,7 @@ A brochure website is the business's information profile online. It should quick
 | Professional services | Practice areas or services, practitioner profiles, qualifications, professional memberships, office details, appointment route, confidentiality note |
 | Construction & design | Project portfolio with type filters, process, capabilities and materials, site photos, locations served, quote route, contractor classification or licence where held |
 | Real estate agents | Agent and team profiles, areas covered, services (sales, letting, valuation, property management), office details, licence details, links to current listings if they are kept up to date |
-| Education & training | Programmes or courses, who they are for, entry requirements, delivery format, term dates and intakes, staff or trainers, admissions contact, fees where the school publishes them |
+| Education & training (Wave 2) | Programmes or courses, who they are for, entry requirements, delivery format, term dates and intakes, staff or trainers, admissions contact, fees where the school publishes them |
 | Nonprofits & faith | Mission, programmes, leadership, service or meeting times and location, evidence of impact, events, donation route (MoMo and bank details), registration number |
 | Creative & portfolio | Selected work, disciplines, client and sector examples, process, creator bio, project enquiry link |
 | Restaurants (menu-led) | An HTML menu (not PDF) with prices in GH₵, dietary and allergen notes, location, hours, phone and WhatsApp, optional delivery-app and reservation links |
@@ -205,7 +234,7 @@ A lead-generation site includes everything A has, plus a designed path from visi
 | Professional services | Enquiries by practice area | One page or section per practice area with its own CTA; consultation form with a matter-type field; confidentiality note |
 | Construction & design | Portfolio → quote requests | CTA on every project ("Planning something similar?"); project questionnaire with budget, timeline and file upload |
 | Real estate agents | Valuation and area enquiries | "What's my property worth?" form; area guides with CTAs; sold showcase |
-| Education & training | Admission enquiries by term | Admissions enquiry and visit/open-day booking; prospectus download; fees and term dates |
+| Education & training (Wave 2) | Admission enquiries by term | Admissions enquiry and visit/open-day booking; prospectus download; fees and term dates |
 | Nonprofits & faith | Donations, event RSVPs | Persistent Give/Donate button (MoMo, bank, card link-outs); event RSVP; volunteer form |
 | Creative & portfolio | Enquiries by project type | Enquiry form with required project type and date; "check my date"; CTA at the end of every gallery |
 | Restaurants (menu) | Menu views, order clicks | Order button (delivery apps, WhatsApp); reservation link; private-event/catering form; tracked outbound clicks |

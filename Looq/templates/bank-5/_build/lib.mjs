@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { logoMark, ic } from './art.mjs'
-import { BANK, PRODUCTS } from './bank.mjs'
+import { BANK, PRODUCTS, BRANCHES, REGIONS } from './bank.mjs'
 
 export const T = join(dirname(fileURLToPath(import.meta.url)), '..')
 export { ic }
@@ -17,13 +17,14 @@ export const wa = (p) => 'https://wa.me/' + String(p).replace(/[^\d]/g, '')
 export const NAME = BANK.rename.show ? BANK.rename.to : BANK.name
 export const RING = BANK.rename.show ? BANK.rename.ringTop : BANK.ringTop
 export const mark = (cls) => logoMark(RING, 'BANK', cls)
-// Short name split for the logo lockup: "Manya Krobo" / "Rural Bank"
+// Short name split for the logo lockup: "Manya Krobo" / "Community Bank"
 const SHORT = NAME.replace(/ PLC$/, '')
 const words = SHORT.split(' ')
 export const LOGO_TOP = words.slice(0, 2).join(' ')
 export const LOGO_BOTTOM = words.slice(2).join(' ')
-// The bank's official logo lockup (mark, name and tagline). favicon.png is the ring mark cropped from it
-export const LOGO = 'manya-krobo-rural-bank-logo.png'
+// The bank's official mark (assets/images/logo.svg) with the name and tagline beside it, as on the bank's own lockup.
+// favicon.png is rendered from logo.svg
+export const logoLockup = (lazy = false) => `<img class="logo-mark" src="./assets/images/logo.svg" alt="" width="80" height="81"${lazy ? ' loading="lazy"' : ''}><span class="logo-text"><span class="logo-name">${esc(LOGO_TOP)}<br>${esc(LOGO_BOTTOM)}</span><span class="logo-tag">${esc(BANK.tagline)}</span></span>`
 
 const sizes = {}
 export function dims(f) {
@@ -51,13 +52,21 @@ const pick = (slugs) => slugs.map((s) => PRODUCTS.find((p) => p.slug === s))
 const megaCol = (title, items) => `<div class="mega-col"><h2>${title}</h2><ul class="mt-3 grid gap-0.5">${items.map(([t, s, h]) => `<li><a class="mega-link" href="${h}"><span class="min-w-0"><strong>${t}</strong>${s ? `<span>${s}</span>` : ''}</span></a></li>`).join('')}</ul></div>`
 const NAV = [
   { k: 'save', t: 'Save & invest', cols: [['Accounts', byGroup('save').map((p) => [p.name, p.short, p.slug])], ['Invest and insure', [['Shares', 'Own part of your community bank', 'shares'], ...byGroup('insure').map((p) => [p.name, '', p.slug])]]], feat: { eb: 'Get started', t: 'Open an account in about three minutes', d: 'Start online, then finish at your branch with your Ghana Card.', links: [['Open an account', 'open-account'], ['Compare accounts', 'accounts']] } },
-  { k: 'borrow', t: 'Loans', cols: [['Personal', pick(['salary-loans', 'personal-loans', 'school-fees-loans', 'auto-loans', 'christmas-easter-loans', 'salary-overdrafts']).map((p) => [p.name, p.short, p.slug])], ['Business and groups', pick(['business-loans', 'micro-loans', 'group-loans', 'business-overdrafts']).map((p) => [p.name, p.short, p.slug])]], feat: { eb: 'Plan ahead', t: 'See your monthly repayment before you apply', d: 'Pick a loan, an amount and a period.', links: [['Loan calculator', 'loan-calculator'], ['All loans', 'loans']] } },
+  { k: 'borrow', t: 'Loans', cols: [['Personal', pick(['salary-loans', 'personal-loans', 'school-fees-loans', 'auto-loans', 'christmas-easter-loans', 'salary-overdrafts']).map((p) => [p.name, p.short, p.slug])], ['Business and groups', pick(['business-loans', 'micro-loans', 'group-loans', 'business-overdrafts']).map((p) => [p.name, p.short, p.slug])]], feat: { eb: 'Not sure?', t: 'Find the right loan in three questions', d: 'See which loan fits you and what to bring, then estimate your repayments.', links: [['Loan finder', 'loan-finder'], ['Loan calculator', 'loan-calculator']] } },
   { k: 'digital', t: 'Digital banking', h: 'digital-banking' },
   { k: 'branches', t: 'Branches', h: 'branches' },
   { k: 'about', t: 'About', cols: [['The bank', [['Our story', 'Founded by the Krobo Women Association in 1978', 'about'], ['Board of directors', '', 'board'], ['Management team', '', 'management'], ['In the community', 'Scholarships, health and festivals', 'community']]], ['News and investors', [['News and notices', '', 'news'], ['Gallery', '', 'gallery'], ['Investor relations', 'AGMs, dividends and governance', 'investors'], ['Reports and statements', '', 'reports']]]], feat: { eb: 'Shareholders', t: 'Notice of the 45th Annual General Meeting', d: 'Saturday 29 August 2026, Agormanya.', links: [['Read the notice', 'news-notice-of-45th-annual-general-meeting'], ['Investor relations', 'investors']] } },
   { k: 'help', t: 'Help', cols: [['Get in touch', [['Contact us', 'Call, WhatsApp, email or visit', 'contact'], ['MD Direct', 'Write to the Managing Director', 'md-direct'], ['Make a complaint', '', 'complaints']]], ['Information', [['Rates and fees', '', 'rates'], ['Questions and answers', '', 'faq'], ['Forms and checklists', '', 'forms'], ['Dormant accounts', '', 'dormant-accounts'], ['Security and fraud', 'We will never ask for your PIN', 'security']]]], feat: { eb: 'Hotline', t: BANK.phone, d: 'Monday to Friday during banking hours. For lost cards or fraud, call straight away.', links: [['Call now', tel(BANK.phone)], ['WhatsApp us', wa(val(BANK.whatsapp))]] } },
 ]
 const feature = (f) => `<div class="mega-feature"><p class="text-[.72rem] font-semibold uppercase tracking-[.14em] text-glow">${f.eb}</p><p class="mt-3 font-display text-[1.22rem] font-bold leading-snug tracking-[-.02em] text-white">${f.t}</p><p class="mt-2 flex-1 text-[.9rem]">${f.d}</p><ul class="mt-5 grid gap-2">${f.links.map(([t, h]) => `<li><a class="inline-flex items-center gap-2 hover:underline" href="${h}">${t}<span class="block size-4">${ic.arrow}</span></a></li>`).join('')}</ul></div>`
+
+// Links that leave the site (socials, WhatsApp, app stores, documents on other domains) open in a new tab.
+const newTab = (html) => html.replace(/<a\b([^>]*?)\shref="(https?:\/\/[^"]*)"([^>]*)>/g, (m, a, href, b) => {
+  const rest = a + b
+  if (/\starget=/.test(rest)) return m
+  const rel = /\srel="/.test(rest) ? '' : ' rel="noopener"'
+  return `<a${a} href="${href}"${b} target="_blank"${rel}>`
+})
 
 export const INDEX = []
 export function page({ file, title, description, current = '', body, kind = 'Page', index = true, short }) {
@@ -69,7 +78,7 @@ export function page({ file, title, description, current = '', body, kind = 'Pag
     : `<a class="m-link" href="${n.h}">${n.t}</a>`).join('')
   if (index) INDEX.push({ u: file === 'index' ? './' : file, t: short || title.split(' | ')[0], d: description, k: kind })
   const fb = val(BANK.social.facebook), li = val(BANK.social.linkedin), x = val(BANK.social.x)
-  writeFileSync(join(T, file + '.html'), `<!doctype html>
+  writeFileSync(join(T, file + '.html'), newTab(`<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -96,7 +105,7 @@ export function page({ file, title, description, current = '', body, kind = 'Pag
   <header class="site-header" data-header>
     <div class="hdr">
       <div class="bar">
-        <a href="./" class="logo"><img class="logo-img" src="./assets/images/${LOGO}" alt="${esc(NAME)}, home" width="291" height="90"></a>
+        <a href="./" class="logo" aria-label="${esc(NAME.replace(/ PLC$/, ''))}, home">${logoLockup()}</a>
         <nav class="hidden xl:block" aria-label="Main"><ul class="nav" data-nav><li class="nav-pill" data-nav-pill aria-hidden="true"></li>${desk}</ul></nav>
         <div class="flex items-center gap-2">
           <button type="button" class="round-btn" data-open-search aria-label="Search the site">${ic.search}</button>
@@ -127,7 +136,7 @@ ${body}
       </div>
       <div class="grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div class="col-span-2 sm:col-span-3 lg:col-span-1">
-          <a href="./" class="inline-block rounded-2xl bg-white px-4 py-3 transition hover:-translate-y-0.5"><img class="h-[54px] w-auto" src="./assets/images/${LOGO}" alt="${esc(NAME)}, home" width="291" height="90" loading="lazy"></a>
+          <a href="./" class="logo rounded-2xl bg-white px-4 py-3 transition hover:-translate-y-0.5" aria-label="${esc(NAME.replace(/ PLC$/, ''))}, home">${logoLockup(true)}</a>
           <address class="mt-6 not-italic leading-relaxed">${BANK.address}<br>${BANK.postal}<br>GhanaPost GPS: ${BANK.gps}</address>
           <ul class="mt-6 flex gap-2">${fb ? `<li><a class="social" href="${fb}" aria-label="Facebook">${ic.fb}</a></li>` : ''}${li ? `<li><a class="social" href="${li}" aria-label="LinkedIn">${ic.li}</a></li>` : ''}${x ? `<li><a class="social" href="${x}" aria-label="X">${ic.x}</a></li>` : ''}<li><a class="social" href="${wa(val(BANK.whatsapp))}" aria-label="WhatsApp">${ic.wa}</a></li></ul>
         </div>
@@ -158,7 +167,7 @@ ${body}
   </dialog>
 </body>
 </html>
-`)
+`))
 }
 
 export function appBadges() {
@@ -167,16 +176,88 @@ export function appBadges() {
   return `<a class="store" href="${val(a.ios)}"${val(a.ios) ? '' : ' aria-disabled="true"'}><img src="./assets/images/badge-app-store.svg" alt="Download on the App Store" width="135" height="40" loading="lazy"></a><a class="store" href="${val(a.android)}"><img src="./assets/images/badge-google-play.svg" alt="Get it on Google Play" width="180" height="53" loading="lazy"></a>`
 }
 
-// Title band for inner pages: breadcrumb, H1 with a word-by-word reveal, intro and an optional framed photo
-export const titleBand = ({ title, intro = '', trail = [], eb = '', aside = '', img: image, alt = '' }) => `<section class="page-hero">
-  <div class="wrap grid items-center gap-10 ${image ? 'lg:grid-cols-[1.25fr_1fr]' : ''}">
-    <div class="${image ? '' : 'max-w-[900px]'}">
-      <div class="hero-in">${crumbs(trail)}</div>
-      ${eb ? `<p class="eyebrow mt-7 hero-in" style="--i:1">${eb}</p>` : ''}
-      <h1 class="h-xl ${eb ? 'mt-5' : 'mt-7'}" data-split>${title}</h1>
-      ${intro ? `<p class="lede mt-5 max-w-[60ch] text-muted hero-in" style="--i:3">${intro}</p>` : ''}
-      ${aside ? `<div class="mt-7 hero-in" style="--i:4">${aside}</div>` : ''}
+// Inner-page hero, in the homepage hero's language on a cream band: a pill, the title with one word in italic
+// serif, the intro and actions on the left; on the right a rounded visual with floating cards that carry the
+// page's real facts; and a row of quick links under both. The visual is one of:
+//  - photo (img, alt), with extra photos (imgs: [[file, alt], ...]) as small prints over it;
+//  - the branch map (map: true, or pin: a branch slug), for pages about where to bank. Pin positions are
+//    schematic (the two areas are drawn closer together than they are). The head office pin is gold; with
+//    pin, that branch's pin is gold instead;
+//  - a soft panel (panel: true, or an icon name), for pages whose floating cards are the visual;
+//  - nothing: with no visual and no cards the copy runs full width (forms, tools, legal pages and the like).
+// Floating cards are built with the F helpers below and placed in four fixed slots, in order.
+// The map's contour lines are one shared file, assets/images/hero-map.svg, written by pages.mjs.
+const MAP = { w: 760, h: 640 }
+const PIN_AT = { 'head-office': [330, 250], abanse: [380, 300], somanya: [420, 190], kpong: [540, 230], akuse: [570, 330], agormanya: [260, 180], madina: [160, 472], 'ashale-botwe': [250, 522], ashiyie: [310, 472], ashaiman: [400, 547], kakasunaka: [480, 502], zenu: [560, 563] }
+const PIN_LABEL = { kakasunaka: 'Kakasunaka', agormanya: 'Agormanya', zenu: 'Zenu' }
+const contour = (cx, cy, r, k, seed) => {
+  const pts = []
+  for (let i = 0; i < 120; i++) {
+    const t = i / 120 * Math.PI * 2
+    const rr = r * (1 + .16 * Math.sin(3 * t + seed) + .09 * Math.sin(5 * t - seed * 1.7) + .05 * Math.sin(8 * t + k))
+    pts.push(`${Math.round(cx + rr * Math.cos(t) * 1.25)} ${Math.round(cy + rr * Math.sin(t))}`)
+  }
+  return `<path d="M${pts.join('L')}Z" stroke-width="${k % 5 === 4 ? 1.3 : .7}" opacity="${k % 5 === 4 ? .38 : .2}"/>`
+}
+const hill = (cx, cy, n, step, seed) => Array.from({ length: n }, (_, k) => contour(cx, cy, 30 + k * step, k, seed + k * .18)).join('')
+export const heroMapSvg = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MAP.w} ${MAP.h}"><g fill="none" stroke="#0f9447">${hill(410, 250, 16, 17, 1)}${hill(330, 520, 12, 15, 4)}</g></svg>`
+const pinName = (b) => PIN_LABEL[b.slug] || b.name.replace(/ Branch$/, '')
+const heroPins = (on) => `<svg class="tp-pins" viewBox="0 0 ${MAP.w} ${MAP.h}" preserveAspectRatio="xMidYMid slice" focusable="false">
+  <text x="500" y="118" class="tp-region">${REGIONS.krobo.split(',')[0].toUpperCase()}</text><text x="590" y="622" class="tp-region" text-anchor="end">${REGIONS.accra.toUpperCase()}</text>
+  ${BRANCHES.filter((b) => PIN_AT[b.slug]).map((b) => { const [x, y] = PIN_AT[b.slug], hi = on ? b.slug === on : b.type === 'head'; return `<a class="tp-pin${hi ? ' is-on' : ''}" href="branch-${b.slug}" tabindex="-1" transform="translate(${x} ${y})"><circle class="tp-ring" r="${hi ? 18 : 13}"/><circle class="tp-dot" r="${hi ? 9 : 6}"/><text x="${hi ? 16 : 12}" y="4">${esc(pinName(b))}</text></a>` }).join('')}
+</svg>`
+const pad2 = (n) => String(n).padStart(2, '0')
+// Floating cards for the hero visual
+export const F = {
+  // white card with a small heading and any body
+  card: (head, body, cls = '') => `<div class="lx-card ${cls}"><p class="lx-k">${head}</p>${body}</div>`,
+  // a list of short points with ticks
+  ticks: (head, items) => F.card(head, `<ul class="lx-ticks">${items.map((t) => `<li>${ic.check}<span>${t}</span></li>`).join('')}</ul>`, 'lx-pad'),
+  // small labelled tags, e.g. who can apply
+  tags: (head, items, note = '') => F.card(head, `<div class="lx-tags">${items.map((t) => `<span>${t}</span>`).join('')}</div>${note ? `<p class="lx-sub lx-note">${note}</p>` : ''}`, 'lx-pad'),
+  // one line with an icon, like the homepage's MoMo toast
+  toast: (icon, sub, main, tick = false) => `<div class="lx-card toast"><i>${ic[icon] || ''}</i><span><span class="lx-sub">${sub}</span><span class="lx-main">${main}</span></span>${tick ? `<span class="tick">${ic.check}</span>` : ''}</div>`,
+  // the green card, with a label and a big value
+  bank: (label, big, small = '') => `<div class="bank-card -rotate-[4deg]"><div class="relative flex h-full flex-col"><div class="flex items-center justify-between"><span class="chip-ic"></span><span class="lx-bank-l">${label}</span></div><p class="lx-bank-v">${big}${small ? ` <span>${small}</span>` : ''}</p></div></div>`,
+  // a round chip, e.g. the open/closed dot
+  chip: (html) => `<div class="lx-chip">${html}</div>`,
+  // a question and an answer, as chat bubbles
+  q: (text) => `<p class="lx-q">${text}</p>`,
+  a: (text) => `<div class="lx-card lx-a"><b>Answer</b>${text}</div>`,
+  // a small photo print
+  shot: (file) => `<div class="lx-shot">${img(file, '', 'loading="eager"')}</div>`,
+  // hours table
+  hours: (rows) => F.card('Opening hours', `<table class="lx-hours">${rows.map(([d, h]) => `<tr><td>${d}</td><td>${h}</td></tr>`).join('')}</table>`, 'lx-pad lx-w'),
+}
+const BOBS = ['bob', 'bob-2', 'bob-3', 'bob']
+// Wraps the last word of a plain-text title (or the given word) in the italic serif accent
+const accentize = (title, word) => {
+  if (word === false || /</.test(title)) return title
+  const w = word || title.trim().split(/\s+/).pop()
+  const i = title.lastIndexOf(w)
+  return i < 0 ? title : `${title.slice(0, i)}<em class="serif">${w}</em>${title.slice(i + w.length)}`
+}
+export const titleBand = ({ title, intro = '', trail = [], aside = '', eb = '', no = null, pill = null, accent, img: image = '', alt = '', imgs = null, map = false, pin = '', panel = false, floats = [], quick = [], wide = false }) => {
+  const kind = map || pin ? 'map' : image ? 'photo' : panel ? 'panel' : floats.length ? 'panel' : ''
+  const visual = kind === 'photo' ? `<div class="hx-photo float-in" style="--i:0">${img(image, alt, 'fetchpriority="high" loading="eager"')}</div>`
+    : kind === 'map' ? `<div class="lx-panel lx-map float-in" style="--i:0" aria-hidden="true"><img src="./assets/images/hero-map.svg" alt="" width="${MAP.w}" height="${MAP.h}">${heroPins(pin)}</div>`
+    : kind === 'panel' ? `<div class="lx-panel float-in" style="--i:0" aria-hidden="true"></div>` : ''
+  const cards = [...(imgs || []).slice(0, 2).map(([f]) => F.shot(f)), ...floats].slice(0, 4)
+  const tag = pill?.[0] || (no ? `${pad2(no[0])} of ${no[1]}` : eb)
+  // Only a linked pill is shown: a bare eyebrow tag repeats what the breadcrumb already says.
+  const pillHtml = pill?.[2] ? `<a class="announce hero-in" href="${pill[2]}"><b>${tag}</b><span>${pill[1]}</span>${ic.arrow}</a>` : ''
+  return `<section class="page-hero${visual ? ' has-visual' : ''}">
+  <span class="lx-grid" aria-hidden="true"></span>
+  <div class="wrap lx-wrap">
+    <div class="lx-copy">
+      ${pillHtml}
+      <div class="hero-in${pillHtml ? ' mt-6' : ''}">${crumbs(trail)}</div>
+      <h1 class="h-xl mt-3" data-split>${accentize(title, accent)}</h1>
+      ${intro ? `<p class="lede mt-6 hero-in" style="--i:3">${intro}</p>` : ''}
+      ${aside ? `<div class="mt-8 hero-in" style="--i:4">${aside}</div>` : ''}
     </div>
-    ${image ? `<div class="ph-frame hero-in hidden lg:block" style="--i:2">${img(image, alt, 'class="aspect-[4/3] w-full object-cover" fetchpriority="high" loading="eager"')}</div>` : ''}
+    ${visual ? `<div class="hx-visual lx-visual lx-v-${kind}${wide ? ' lx-wide' : ''}${cards.some((c) => c.includes('lx-q')) ? ' lx-chat' : ''}">${visual}${cards.map((c, i) => `<div class="float lx-f${i + 1} float-in" style="--i:${i + 2}" aria-hidden="true"><div class="${BOBS[i]}">${c}</div></div>`).join('')}</div>` : ''}
   </div>
+  ${quick.length ? `<div class="wrap lx-quick-wrap"><nav class="quick lx-quick" aria-label="Quick links" style="--n:${quick.length}">${quick.map(([i, t, sub, h], k) => `<a href="${h}" class="hero-in" style="--i:${6 + k}"><span class="quick-ic">${ic[i] || ic.arrow}</span><span>${t}<small>${sub}</small></span></a>`).join('')}</nav></div>` : ''}
 </section>`
+}

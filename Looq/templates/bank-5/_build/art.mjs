@@ -15,7 +15,8 @@ export const ic = {
   back: st('m15 18-6-6 6-6', 2.400),
   next: st('m9 18 6-6-6-6', 2.400),
   close: st('M6 6l12 12M18 6 6 18', 2.200),
-  plus: st('M12 5v14M5 12h14', 2.200),
+  // Two strokes so an open accordion can collapse the vertical one into a minus
+  plus: S('<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="v" d="M12 5v14"/><path d="M5 12h14"/></g>'),
   check: st('m5 12.500 4.500 4.500L19 7', 2.600),
   search: st('m20 20-4.200-4.200M17 10.500a6.500 6.500 0 1 1-13 0 6.500 6.500 0 0 1 13 0Z'),
   phone: st('M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z'),

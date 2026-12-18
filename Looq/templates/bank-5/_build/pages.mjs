@@ -1,11 +1,10 @@
 // Branches, about, news, gallery, investors, help and legal pages
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { T, esc, val, cf, tel, wa, NAME, img, btn, link, head, page, titleBand, INDEX, ic } from './lib.mjs'
-import { cowrie } from './art.mjs'
+import { T, esc, val, cf, tel, wa, NAME, img, btn, link, head, page, titleBand, F, heroMapSvg, INDEX, ic } from './lib.mjs'
 import { BANK, KEY_FACTS, HISTORY, MISSION, VISION, BRANCHES, REGIONS, BOARD, MANAGEMENT, PRODUCTS, RATES, FAQ } from './bank.mjs'
 import { NEWS, NEWS_CATS, REPORTS, PDF_BASE, DORMANT_PDF, ALBUMS, ALBUM_CATS } from './content.mjs'
-import { P, openDot, hoursSpec, branchOptions, productCard, newsCard, fmtDate, dateTag, NEWS_SORTED } from './parts.mjs'
+import { P, openDot, hoursSpec, branchOptions, productCard, newsCard, fmtDate, dateTag, NEWS_SORTED, waList } from './parts.mjs'
 
 const maps = (b) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${BANK.short} ${b.name}, ${b.where}`)
 const typeName = { head: 'Head office', branch: 'Branch', centre: 'Mobilisation centre' }
@@ -34,18 +33,18 @@ const branchCard = (b) => `<article class="branch" data-branch data-region="${b.
   <div class="contact-row mt-1">${b.phone ? `<a class="chip" href="${tel(b.phone)}">${ic.phone}<span>${b.phone}</span></a>` : `<a class="chip" href="${tel(BANK.phone)}">${ic.phone}<span>Hotline</span></a>`}<a class="chip" href="${maps(b)}" target="_blank" rel="noopener">${ic.dir}<span>Directions</span><span class="sr-only">(opens Google Maps)</span></a></div>
 </article>`
 page({ file: 'branches', title: `Branches and opening hours | ${NAME}`, description: 'Find your nearest branch or mobilisation centre in the Krobo area and Greater Accra, with opening hours, phone numbers and directions.', current: 'branches', body: `
-${titleBand({ title: 'Find a branch', eb: '12 places to bank', trail: [['Branches']], intro: `Our head office, 8 branches and 3 mobilisation centres are all networked, so you can bank at whichever is closest. Most are open Monday to Friday, ${val(BANK.hours).weekdays.join(' to ')}.` })}
+${titleBand({ title: 'Find a branch', map: true, eb: '12 places to bank', trail: [['Branches']], intro: `Our head office, 8 branches and 3 mobilisation centres are all networked, so you can bank at whichever is closest. Most are open Monday to Friday, ${val(BANK.hours).weekdays.join(' to ')}.` })}
 <section class="sec !pt-10"><div class="wrap" data-finder>
   <div class="grid gap-4 rounded-[20px] bg-white p-5 shadow-[0_0_0_1px_var(--color-line)] lg:grid-cols-[1fr_auto_auto] lg:items-end">
     <label class="field"><span>Search by town or landmark</span><input class="input" type="search" placeholder="e.g. Somanya, Madina, lorry station" data-finder-q></label>
     <div><p class="mb-2 text-[.95rem] font-bold text-ink" id="reg-l">Area</p><div class="flex flex-wrap gap-2" role="group" aria-labelledby="reg-l"><button type="button" class="chip" data-region="all" aria-pressed="true">All</button>${Object.entries(REGIONS).map(([k, r]) => `<button type="button" class="chip" data-region="${k}" aria-pressed="false">${r.split(',')[0]}</button>`).join('')}</div></div>
     <div><p class="mb-2 text-[.95rem] font-bold text-ink" id="typ-l">Show</p><div class="flex flex-wrap gap-2" role="group" aria-labelledby="typ-l"><button type="button" class="chip" data-type="all" aria-pressed="true">Everything</button><button type="button" class="chip" data-type="branch" aria-pressed="false">Branches</button><button type="button" class="chip" data-type="centre" aria-pressed="false">Centres</button><button type="button" class="chip" data-type="open" aria-pressed="false">Open now</button></div></div>
   </div>
+  <p class="callout mt-5">${ic.info}<span>Mobilisation centres offer deposits, withdrawals and susu collection close to markets and lorry parks. For loans and account opening, they can arrange everything with their parent branch.<span data-confirm></span></span></p>
   <p class="mt-5 font-semibold text-muted" data-finder-count aria-live="polite"></p>
   ${Object.entries(REGIONS).map(([k, r]) => `<h2 class="sr-only">${r}</h2>`).join('')}
   <div class="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">${BRANCHES.map(branchCard).join('')}</div>
   <div class="mt-6 rounded-2xl bg-sand p-8 text-center" data-finder-empty hidden><p class="h-sm">No location matches that search</p><p class="mt-2 text-muted">Try another town, or call ${BANK.phone} and we will tell you the nearest one.</p></div>
-  <p class="callout mt-10">${ic.info}<span>Mobilisation centres offer deposits, withdrawals and susu collection close to markets and lorry parks. For loans and account opening, they can arrange everything with their parent branch.<span data-confirm></span></span></p>
 </div></section>
 ` })
 
@@ -53,7 +52,7 @@ for (const b of BRANCHES) {
   const near = BRANCHES.filter((x) => x.region === b.region && x.slug !== b.slug).slice(0, 3)
   const gps = val(b.gps)
   page({ file: `branch-${b.slug}`, title: `${b.name}, ${b.town} | ${NAME}`, description: `${b.name}: ${b.where}. Opening hours, phone number and directions.`, current: 'branches', kind: 'Branch', body: `
-${titleBand({ title: b.name, eb: typeName[b.type] + ' · ' + REGIONS[b.region].split(',')[0], trail: [['Branches', 'branches'], [b.name]], intro: b.note || `${b.where}.`, img: b.img, alt: b.img ? `The ${b.name.toLowerCase()} building with the bank\'s green signboard` : '', aside: `${openDot(b)}<div class="contact-row mt-4">${b.phone ? `<a class="btn btn-brand btn-sm" href="${tel(b.phone)}">${ic.phone}<span>Call ${b.phone}</span></a>` : `<a class="btn btn-brand btn-sm" href="${tel(BANK.phone)}">${ic.phone}<span>Call the hotline</span></a>`}<a class="btn btn-line btn-sm" href="${maps(b)}" target="_blank" rel="noopener">${ic.dir}<span>Get directions</span><span class="sr-only">(opens Google Maps)</span></a></div>` })}
+${titleBand({ title: b.name, pin: b.slug, accent: b.name.split(' ')[0], quick: [['pin', 'All branches', 'Krobo and Accra', 'branches'], ['piggy', 'Open an account', 'Start online', 'open-account'], ['coins', 'Get a loan', 'Salary, business, group', 'loans'], ['wa', 'WhatsApp us', val(BANK.whatsapp), wa(val(BANK.whatsapp))]], eb: typeName[b.type] + ' · ' + REGIONS[b.region].split(',')[0], trail: [['Branches', 'branches'], [b.name]], intro: b.note || `${b.where}.`, aside: `${openDot(b)}<div class="contact-row mt-4">${b.phone ? `<a class="btn btn-brand btn-sm" href="${tel(b.phone)}">${ic.phone}<span>Call ${b.phone}</span></a>` : `<a class="btn btn-brand btn-sm" href="${tel(BANK.phone)}">${ic.phone}<span>Call the hotline</span></a>`}<a class="btn btn-line btn-sm" href="${maps(b)}" target="_blank" rel="noopener">${ic.dir}<span>Get directions</span><span class="sr-only">(opens Google Maps)</span></a></div>` })}
 <section class="sec !pt-12"><div class="wrap grid gap-8 lg:grid-cols-3">
   <div class="form-card"><h2 class="h-sm">Address</h2><p class="mt-3">${b.where}<br>${b.town}</p><p class="mt-3 text-[.95rem]">GhanaPost GPS: ${gps ? `<strong>${gps}</strong> <button type="button" class="link ml-1" data-copy="${gps}">Copy</button>` : '<span data-confirm class="text-muted">To be added</span>'}</p>${val(b.serves) ? `<p class="mt-4 text-[.95rem] text-muted">Serves ${b.serves}.</p>` : ''}${b.parent ? `<p class="mt-3 text-[.95rem] text-muted">Operates under the <a class="prose-link" href="branch-${b.parent}">${BRANCHES.find((x) => x.slug === b.parent).name}</a>.</p>` : ''}</div>
   <div class="form-card"><h2 class="h-sm">Opening hours</h2><table class="mt-3 w-full text-[.97rem]" data-confirm><tbody>${[['Monday to Friday', val(BANK.hours).weekdays.join(' to ')], ['Saturday', val(BANK.hours).saturday ? val(BANK.hours).saturday.join(' to ') : 'Closed'], ['Sunday and public holidays', 'Closed']].map(([d, h]) => `<tr class="border-b border-line"><th scope="row" class="py-2 text-left font-semibold">${d}</th><td class="py-2 text-right">${h}</td></tr>`).join('')}</tbody></table></div>
@@ -65,22 +64,30 @@ ${titleBand({ title: b.name, eb: typeName[b.type] + ' · ' + REGIONS[b.region].s
 
 /* ================= ABOUT ================= */
 page({ file: 'about', title: `Our story | ${NAME}`, description: `Founded by the Krobo Women Association in ${BANK.founded}, ${BANK.short} was the fifth rural bank licensed in Ghana.`, current: 'about', body: `
-${titleBand({ title: 'Started by women, owned by the community', eb: 'Our story', trail: [['About us']], intro: `In ${BANK.founded} the Krobo Women Association founded a community bank at Abanse, in the Manya Krobo district of the Eastern Region. It was the fifth rural bank to be licensed in Ghana.`, img: 'head-office.jpg', alt: 'The two-storey head office building in Abanse, painted green, with the bank\'s signboard' })}
+${titleBand({ title: 'Started by women, owned by the community', img: 'head-office.jpg', alt: 'The two-storey head office building in Abanse, painted green, with the bank\'s signboard', eb: 'Our story', trail: [['About us']], intro: `In ${BANK.founded} the Krobo Women Association founded a community bank at Abanse, in the Manya Krobo district of the Eastern Region. It was the fifth rural bank to be licensed in Ghana.` })}
 ${BANK.rename.show ? `<section class="pt-10"><div class="wrap"><p class="callout">${ic.info}<span><strong>We are now ${BANK.rename.to}.</strong> ${BANK.rename.note}</span></p></div></section>` : ''}
-<section class="sec"><div class="wrap grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-  <div class="prose max-w-[66ch] text-[1.06rem]" data-reveal>
-    <p>We were created to bring banking to people the big banks did not reach: farmers, fishermen, traders and small businesses in the Krobo area. We collect savings from the community and lend them back into productive work.</p>
-    <p>Microfinance became a major part of our work, as a way to reduce poverty and to support families facing problems such as illness, drug abuse and illiteracy. Much of our lending goes to women, and it has given many women in our catchment area a level of economic independence.</p>
-    <p>From a single branch we have grown to a head office, eight branches and three mobilisation centres in the Krobo area and Greater Accra, all networked so customers can bank at any of them. In 1998 we were named the best managed rural bank in Ghana, and in 2001 we joined the Ghana Club 100.</p>
+<section class="sec"><div class="wrap ab-story">
+  <div class="ab-copy">
+    ${head('Who we are', 'Why we <em class="serif text-brand">exist</em>')}
+    <div class="ab-acc mt-9" data-reveal style="--d:60ms">${[
+      ['Banking for people the big banks did not reach', 'We were created to bring banking to farmers, fishermen, traders and small businesses in the Krobo area. We collect savings from the community and lend them back into productive work.'],
+      ['Microfinance that puts women first', 'Microfinance became a major part of our work, as a way to reduce poverty and to support families facing problems such as illness, drug abuse and illiteracy. Much of our lending goes to women, and it has given many women in our catchment area a level of economic independence.'],
+      ['From one branch to twelve places to bank', 'We have grown to a head office, eight branches and three mobilisation centres in the Krobo area and Greater Accra, all networked so customers can bank at any of them.'],
+      ['Recognised across Ghana', 'In 1998 we were named the best managed rural bank in Ghana, and in 2001 we joined the Ghana Club 100.'],
+    ].map(([t, d], i) => `<details class="acc" name="story"${i ? '' : ' open'}><summary><span class="flex-1">${t}</span><span class="acc-ic">${ic.plus}</span></summary><div class="acc-body text-body">${d}</div></details>`).join('')}</div>
   </div>
-  <div class="grid content-start gap-4" data-reveal style="--d:80ms">
-    <div class="rounded-[20px] bg-deep p-7 text-white"><h2 class="font-sans text-[.82rem] font-bold uppercase tracking-[.12em] text-sun">Our mission</h2><p class="mt-3 text-[1.1rem] leading-relaxed text-white/90">${MISSION}</p></div>
-    <div class="rounded-[20px] bg-mint p-7"><h2 class="font-sans text-[.82rem] font-bold uppercase tracking-[.12em] text-brand-2">Our vision</h2><p class="mt-3 text-[1.1rem] leading-relaxed">${VISION}</p></div>
+  <div class="ab-art" data-reveal style="--d:120ms">
+    <figure class="ab-a">${img('about-awards.jpg', 'Ghana Club 100 trophies awarded to the bank in 2014, 2016 and 2018')}</figure>
+    <figure class="ab-b">${img('gallery/agm-39-5.jpg', 'A member of staff in the bank\'s fabric speaking at the 39th Annual General Meeting')}</figure>
+    <div class="ab-card" data-mv>
+      <div class="ab-card-top"><span class="ab-card-ic">${ic.heart}</span><div class="ab-nav" data-mv-nav hidden><button type="button" data-mv-prev aria-label="Show our mission"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-mv-next aria-label="Show our vision"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="ab-slides" aria-live="polite">${[['Our mission', MISSION], ['Our vision', VISION]].map(([k, t], i) => `<div class="ab-slide${i ? '' : ' is-on'}" data-mv-slide><h2 class="ab-k">${k}</h2><p>${t}</p></div>`).join('')}</div>
+    </div>
   </div>
 </div></section>
-<section class="sec bg-sand"><div class="wrap">
+<section class="sec bg-white"><div class="wrap">
   ${head('Since 1978', 'Milestones')}
-  <ol class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">${HISTORY.map(([y, t, d], i) => `<li class="rounded-[20px] bg-white p-6 shadow-[0_0_0_1px_var(--color-line)]" data-reveal style="--d:${(i % 3) * 70}ms"><p class="font-display text-[2rem] font-extrabold text-brand">${y}</p><h3 class="h-sm mt-1">${t}</h3><p class="mt-2 text-muted">${d}</p></li>`).join('')}</ol>
+  <ol class="ms-row mt-10">${HISTORY.map(([y, t, d], i) => `<li class="ms" tabindex="0" data-reveal style="--d:${i * 60}ms"><span class="ms-ic ms-ic-${i % 6}">${ic[['users', 'shield', 'briefcase', 'chart', 'heart', 'pin'][i % 6]]}</span><p class="ms-y">${y}</p><div class="ms-more"><div><h3 class="ms-t">${t}</h3><p class="ms-d">${d}</p></div></div></li>`).join('')}</ol>
 </div></section>
 <section class="sec"><div class="wrap">
   ${head('Why bank with us', 'A bank that knows your town')}
@@ -91,7 +98,7 @@ ${BANK.rename.show ? `<section class="pt-10"><div class="wrap"><p class="callout
 ` })
 
 const peoplePage = (file, title, list, intro) => page({ file, title: `${title} | ${NAME}`, description: intro, current: 'about', body: `
-${titleBand({ title, eb: 'Leadership', trail: [['About us', 'about'], [title]], intro })}
+${titleBand({ title, eb: 'Leadership', wide: true, img: 'about-staff.jpg', alt: `Directors and staff of ${BANK.short} in matching green fabric`, trail: [['About us', 'about'], [title]], intro })}
 <section class="sec !pt-12"><div class="wrap">
   <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">${list.map(([n, r, f], i) => `<li class="person" data-reveal style="--d:${(i % 4) * 60}ms"><button type="button" data-person aria-haspopup="dialog">${img(f, `Portrait of ${n}`)}<h3 class="h-sm mt-4">${n}</h3><p class="font-semibold text-brand-2">${r}</p><span class="mt-2 inline-block text-[.92rem] font-bold text-deep underline">Read profile</span></button>
   <template><div class="grid gap-6 p-6 sm:grid-cols-[200px_1fr]">${img(f, `Portrait of ${n}`, 'class="w-full rounded-2xl"')}<div><h2 class="h-md">${n}</h2><p class="mt-1 font-semibold text-brand-2">${r}</p><p class="mt-4 text-body" data-confirm>A short biography of ${n.split(' ').slice(-1)[0] === n ? n : n}, their experience and their role at the bank will appear here.</p><dl class="mt-5 grid gap-2 text-[.95rem]"><div class="flex gap-2"><dt class="text-muted">Appointed:</dt><dd data-confirm>To be added</dd></div>${file === 'board' ? '<div class="flex gap-2"><dt class="text-muted">Committees:</dt><dd data-confirm>To be added</dd></div>' : ''}</dl></div></div></template></li>`).join('')}</ul>
@@ -104,8 +111,8 @@ peoplePage('management', 'Management team', MANAGEMENT, 'The people who run the 
 
 const csr = NEWS_SORTED.filter((n) => n.cat === 'community')
 page({ file: 'community', title: `In the community | ${NAME}`, description: 'Scholarships, health centres, schools, police stations and festivals: how the bank reinvests its profits in the Krobo area.', current: 'about', body: `
-${titleBand({ title: 'Our profits stay in the community', eb: 'In the community', trail: [['About us', 'about'], ['In the community']], intro: '“Our growth as a financial institution is directly linked to the well-being and progress of the communities we serve.” Godfred Asante Hanson, Chief Executive Officer', img: 'scholarship.jpg', alt: 'Scholarship recipients holding a presentation cheque with bank staff' })}
-<section class="sec"><div class="wrap grid gap-5 md:grid-cols-2 lg:grid-cols-4">${[['school', 'Education', 'GH₵ 90,000 in scholarships for 36 tertiary students in 2025, over 130 students in 2016, and desks and books for schools across the Krobo area.'], ['heart', 'Health', 'Equipment for five CHPS compounds, a free screening for 400 people and a polytank for Somanya Municipal Hospital.'], ['shield', 'Safety', 'Computers for the Odumase-Krobo Police, over 600 bags of cement for Akuse Police, and support for the Nuaso Police Station.'], ['gift', 'Culture', 'Title sponsor of the Ngmayem Festival, including the Yokama celebrations, and support for Farmers\' Day.']].map(([i, t, d], k) => `<div class="card p-6" data-reveal style="--d:${k * 70}ms"><span class="card-ic">${ic[i]}</span><h2 class="h-sm mt-5">${t}</h2><p class="mt-2 text-muted">${d}</p></div>`).join('')}</div></section>
+${titleBand({ title: 'Our profits stay in the community', img: 'scholarship.jpg', alt: 'Scholarship recipients holding a presentation cheque with bank staff', eb: 'In the community', trail: [['About us', 'about'], ['In the community']], intro: '“Our growth as a financial institution is directly linked to the well-being and progress of the communities we serve.” Godfred Asante Hanson, Chief Executive Officer' })}
+<section class="sec"><div class="wrap">${head('Where we give', 'Four ways we give <em class="serif text-brand">back</em>', 'Most of our community support goes to education, health, safety and culture, close to where our customers live.')}<div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">${[['school', 'Education', 'GH₵ 90,000 in scholarships for 36 tertiary students in 2025, over 130 students in 2016, and desks and books for schools across the Krobo area.'], ['heart', 'Health', 'Equipment for five CHPS compounds, a free screening for 400 people and a polytank for Somanya Municipal Hospital.'], ['shield', 'Safety', 'Computers for the Odumase-Krobo Police, over 600 bags of cement for Akuse Police, and support for the Nuaso Police Station.'], ['gift', 'Culture', 'Title sponsor of the Ngmayem Festival, including the Yokama celebrations, and support for Farmers\' Day.']].map(([i, t, d], k) => `<div class="card p-6" data-reveal style="--d:${k * 70}ms"><span class="card-ic">${ic[i]}</span><h3 class="h-sm mt-5">${t}</h3><p class="mt-2 text-muted">${d}</p></div>`).join('')}</div></div></section>
 <section class="pb-[clamp(64px,8vw,112px)]"><div class="wrap">${head('Stories', 'Recent community work')}<div class="mt-8 grid gap-6 md:grid-cols-3">${csr.map(newsCard).join('')}</div><p class="mt-8">${link('See the photo gallery', 'gallery')}</p></div></section>
 ` })
 
@@ -122,12 +129,7 @@ for (const n of NEWS) {
   const old = (val(n.date) || val(n.year) + '-12-31') < '2023-01-01'
   page({ file: `news-${n.slug}`, title: `${n.title} | ${NAME}`, description: n.sum, current: 'about', kind: 'News', body: `
 <article>
-<section class="page-hero"><div class="wrap max-w-[860px]">
-  ${['<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="news">News</a></li><li><span aria-current="page">' + n.title + '</span></li></ol></nav>'][0]}
-  <p class="mt-6 flex flex-wrap items-center gap-3"><span class="pill">${NEWS_CATS[n.cat]}</span>${dateTag(n)}</p>
-  <h1 class="h-xl mt-4 hero-in">${n.title}</h1>
-  <p class="lede mt-4 text-muted hero-in" style="--i:1">${n.sum}</p>
-</div></section>
+${titleBand({ title: n.title, accent: false, pin: n.cat === 'network' ? BRANCHES.find((b) => n.slug.startsWith(b.slug + '-'))?.slug || '' : '', eb: NEWS_CATS[n.cat], trail: [['News', 'news'], [n.title]], intro: n.sum, aside: `<div class="flex flex-wrap items-center gap-2">${dateTag(n)}${old ? '<span class="chip !cursor-default">Archived article</span>' : ''}</div>` })}
 <div class="wrap max-w-[860px] py-10 md:py-14">
   ${old ? `<p class="callout mb-8">${ic.info}<span>This is an archived article. Details such as branch counts, opening hours and products may have changed. For current information, see ${n.cat === 'network' ? '<a class="prose-link" href="branches">our branches</a>' : '<a class="prose-link" href="./">the homepage</a>'}.</span></p>` : ''}
   ${n.img ? `<figure>${img(n.img, n.alt, 'class="w-full rounded-[20px]"')}</figure>` : ''}
@@ -150,7 +152,7 @@ function sizeOf(file) { const r = REPORTS.find((x) => x[1] === file) || (DORMANT
 
 /* ================= GALLERY ================= */
 page({ file: 'gallery', title: `Gallery | ${NAME}`, description: 'Photos from branch openings, AGMs, community donations and staff events.', current: 'about', body: `
-${titleBand({ title: 'Gallery', eb: 'Media', trail: [['Gallery']], intro: 'Photos from branch openings, AGMs, community donations and staff events.' })}
+${titleBand({ title: 'Gallery', img: `gallery/${ALBUMS[0].slug}-${ALBUMS[0].cover || 1}.jpg`, alt: val(ALBUMS[0].title), imgs: ALBUMS.slice(1, 3).map((a) => [`gallery/${a.slug}-${a.cover || 1}.jpg`, val(a.title)]), eb: 'Media', trail: [['Gallery']], intro: 'Photos from branch openings, AGMs, community donations and staff events.' })}
 <section class="sec !pt-10"><div class="wrap">
   <div class="flex flex-wrap gap-2" role="group" aria-label="Filter albums" data-filter-group="albums"><button type="button" class="chip" data-filter="all" aria-pressed="true">All albums</button>${Object.entries(ALBUM_CATS).map(([k, t]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="false">${t}</button>`).join('')}</div>
   <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-filter-list="albums">${ALBUMS.map((a, i) => `<li class="album card" data-cat="${a.cat}" data-reveal style="--d:${(i % 3) * 60}ms"><div class="card-img !aspect-[4/3]">${img(`gallery/thumb-${a.slug}-${a.cover || 1}.jpg`, '')}</div><div class="p-5"><h2 class="h-sm"><a class="stretched" href="gallery-${a.slug}">${cf(a.title)}</a></h2><p class="mt-1 text-muted">${a.n} photos</p></div></li>`).join('')}</ul>
@@ -159,7 +161,7 @@ ${titleBand({ title: 'Gallery', eb: 'Media', trail: [['Gallery']], intro: 'Photo
 for (const a of ALBUMS) {
   const t = val(a.title)
   page({ file: `gallery-${a.slug}`, title: `${t} | Gallery | ${NAME}`, description: `Photos: ${t}.`, current: 'about', kind: 'Album', body: `
-${titleBand({ title: cf(a.title), eb: `${a.n} photos`, trail: [['Gallery', 'gallery'], [t]] })}
+${titleBand({ title: cf(a.title), img: `gallery/${a.slug}-${a.cover || 1}.jpg`, alt: t, imgs: Array.from({ length: a.n }, (_, k) => k + 1).filter((k) => k !== (a.cover || 1)).slice(0, 2).map((k) => [`gallery/${a.slug}-${k}.jpg`, `${t}, photo ${k}`]), eb: `${a.n} photos`, intro: cf(a.about), trail: [['Gallery', 'gallery'], [t]] })}
 <section class="sec !pt-10"><div class="wrap">
   <ul class="shots">${Array.from({ length: a.n }, (_, k) => `<li><button type="button" data-shot data-full="./assets/images/gallery/${a.slug}-${k + 1}.jpg" aria-label="Open photo ${k + 1} of ${a.n}">${img(`gallery/thumb-${a.slug}-${k + 1}.jpg`, `${t}, photo ${k + 1}`)}</button></li>`).join('')}</ul>
   <p class="mt-10">${link('All albums', 'gallery')}</p>
@@ -187,9 +189,9 @@ ${titleBand({ title: 'Reports and financial statements', eb: 'Investors', trail:
 ` })
 const agm = NEWS.find((n) => n.slug === 'notice-of-45th-annual-general-meeting')
 page({ file: 'investors', title: `Investor relations | ${NAME}`, description: 'AGM notices, dividends, governance and how to buy shares in the bank.', current: 'about', body: `
-${titleBand({ title: 'Investor relations', eb: 'Shareholders', trail: [['Investors']], intro: `We are owned by our shareholders, most of whom are people from the communities we serve. This is where we publish AGM notices, results and governance information.` })}
+${titleBand({ title: 'Investor relations', img: 'agm-43.jpg', alt: 'The Board Chairman speaking at the 43rd Annual General Meeting', eb: 'Shareholders', trail: [['Investors']], intro: `We are owned by our shareholders, most of whom are people from the communities we serve. This is where we publish AGM notices, results and governance information.` })}
 <section class="sec !pt-10"><div class="wrap grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-  <div class="form-card" data-reveal><p class="flex flex-wrap items-center gap-2"><span class="pill">Latest AGM</span>${dateTag(agm)}</p><h2 class="h-md mt-3">${agm.title}</h2><p class="mt-3 text-body">Saturday 29 August 2026 at 10:00, Agormanya Roman Catholic Parish Hall, Odumase-Krobo.</p><details class="acc mt-5"><summary>Agenda<span class="acc-ic">${ic.plus}</span></summary><div class="acc-body"><ol class="list-decimal pl-5">${agm.list.map((l) => `<li class="mt-1">${l}</li>`).join('')}</ol></div></details><p class="mt-5">${link('Read the full notice', 'news-' + agm.slug)}</p></div>
+  <div class="form-card" data-reveal><p class="flex flex-wrap items-center gap-2"><span class="pill">Latest AGM</span>${dateTag(agm)}</p><h2 class="h-md mt-3">${agm.title}</h2><p class="mt-3 text-body">Saturday 29 August 2026 at 10:00, Agormanya Roman Catholic Parish Hall, Odumase-Krobo.</p><details class="acc mt-5"><summary><span class="flex-1">Agenda</span><span class="acc-ic">${ic.plus}</span></summary><div class="acc-body"><ol class="list-decimal pl-5">${agm.list.map((l) => `<li class="mt-1">${l}</li>`).join('')}</ol></div></details><p class="mt-5">${link('Read the full notice', 'news-' + agm.slug)}</p></div>
   <div class="grid content-start gap-4" data-reveal style="--d:80ms">
     <div class="rounded-[20px] bg-mint p-6"><h2 class="h-sm">Dividends</h2><p class="mt-2 text-body" data-confirm>The dividend for 2025 is subject to approval at the AGM and by the Bank of Ghana. Details will be published here once approved.</p></div>
     <div class="rounded-[20px] bg-sand p-6"><h2 class="h-sm">Company secretary</h2><p class="mt-2 text-body">${BANK.secretary}</p></div>
@@ -220,8 +222,25 @@ const CHECKLISTS = [
 ]
 page({ file: 'forms', title: `Forms and checklists | ${NAME}`, description: 'What to bring when you open an account or apply for a loan, plus our downloadable forms.', current: 'help', body: `
 ${titleBand({ title: 'Forms and checklists', eb: 'Help', trail: [['Help', 'contact'], ['Forms']], intro: 'Check what to bring before you visit, so your account or loan can be set up in one trip.' })}
-<section class="sec !pt-10"><div class="wrap">
-  <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">${CHECKLISTS.map(([t, l], i) => `<div class="form-card" data-reveal style="--d:${(i % 3) * 60}ms"><h2 class="h-sm">${t}</h2><ul class="doc-list mt-3">${l.map((d) => `<li>${ic.check}<span>${d}</span></li>`).join('')}</ul></div>`).join('')}</div>
+<section class="sec !pt-10" id="checklist"><div class="wrap grid items-start gap-10 lg:grid-cols-[1.4fr_1fr]" data-checklist>
+  <div class="form-card">
+    <h2 class="h-md">Your checklist</h2>
+    <p class="mt-2 text-muted">Choose what you are coming in for. Tick each item as you get it ready. Your ticks are saved on this phone or computer.</p>
+    <label class="field mt-6"><span>I am coming in for</span><select class="input" data-cl-pick><option value="">Choose an account, loan or policy</option>${Object.entries({ save: 'Accounts', borrow: 'Loans', insure: 'Insurance', invest: 'Shares' }).map(([g, t]) => `<optgroup label="${t}">${PRODUCTS.filter((p) => p.group === g).map((p) => `<option value="${p.slug}">${p.name}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    ${PRODUCTS.map((p) => `<div class="mt-6" data-cl-for="${p.slug}" data-wa="${esc(waList(p))}" hidden><ul class="doc-list">${p.docs.map((d, i) => `<li><label class="check w-full"><input type="checkbox" data-cl-item="${p.slug}:${i}"><span>${d}</span></label></li>`).join('')}</ul></div>`).join('')}
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4" data-cl-actions hidden>
+      <p class="font-semibold text-ink" data-cl-count aria-live="polite"></p>
+      <div class="flex flex-wrap gap-3"><a class="btn btn-brand" href="#" target="_blank" rel="noopener" data-cl-wa>${ic.wa}<span>Send to my WhatsApp</span></a><button type="button" class="btn btn-line" data-print-one>${ic.doc}<span>Print</span></button></div>
+    </div>
+  </div>
+  <aside class="grid content-start gap-5 no-print">
+    <div class="rounded-[20px] bg-sand p-6"><h2 class="h-sm">Bring the originals</h2><p class="mt-2 text-muted">Staff check your documents and copy them at the branch. Photocopies alone are not enough.</p></div>
+    <div class="rounded-[20px] bg-sand p-6"><h2 class="h-sm">Not sure which loan?</h2><p class="mt-2 text-muted">Answer three quick questions and we will suggest one.</p><p class="mt-3">${link('Loan finder', 'loan-finder')}</p></div>
+  </aside>
+</div></section>
+<section class="pb-[clamp(64px,8vw,112px)]" data-print-skip><div class="wrap">
+  <h2 class="h-md">Checklists by type of customer</h2>
+  <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">${CHECKLISTS.map(([t, l], i) => `<div class="form-card" data-reveal style="--d:${(i % 3) * 60}ms"><h2 class="h-sm">${t}</h2><ul class="doc-list mt-3">${l.map((d) => `<li>${ic.check}<span>${d}</span></li>`).join('')}</ul></div>`).join('')}</div>
   <div class="mt-8 flex flex-wrap gap-3">${btn('Start opening an account', 'open-account')}<button type="button" class="btn btn-line" data-print>${ic.doc}<span>Print these checklists</span></button></div>
   <h2 class="h-md mt-14">Downloadable forms</h2>
   <ul class="mt-5 grid gap-3" data-confirm>${['Individual account opening form', 'Corporate account opening form', 'Loan application form', 'Share application form', 'Standing order form'].map((t) => `<li class="file"><span class="file-ic">PDF</span><span class="flex-1"><strong class="block text-ink">${t}</strong><span class="text-[.9rem] text-muted">Available at any branch. Online copy coming soon.</span></span></li>`).join('')}</ul>
@@ -231,7 +250,7 @@ ${titleBand({ title: 'Forms and checklists', eb: 'Help', trail: [['Help', 'conta
 /* ================= RATES ================= */
 const eff = val(RATES.effective)
 page({ file: 'rates', title: `Rates and fees | ${NAME}`, description: 'Our current lending base rate, savings interest and standard fees, with the date they took effect.', current: 'help', body: `
-${titleBand({ title: 'Rates and fees', eb: 'Help', trail: [['Help', 'contact'], ['Rates and fees']], intro: 'Our current rates and standard charges. Rates are reviewed every month by our Finance and Administration team.', aside: `<p class="inline-flex flex-wrap items-center gap-2 rounded-xl bg-white px-4 py-3 font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)]">${ic.cal.replace('<svg', '<svg class="size-5 text-brand"')}Effective from <span data-confirm>${eff || 'date to be set'}</span></p>` })}
+${titleBand({ title: 'Rates and fees', eb: 'Help', trail: [['Help', 'contact'], ['Rates and fees']], intro: 'Our current rates and standard charges. Rates are reviewed every month by our Finance and Administration team.', aside: `<p class="ph-note flex-wrap">${ic.cal}Effective from <span data-confirm>${eff || 'date to be set'}</span></p>` })}
 <section class="sec !pt-10"><div class="wrap max-w-[960px]">
   <h2 class="h-md">Interest rates</h2>
   <div class="table-wrap mt-5"><table class="tbl"><thead><tr><th scope="col">Product</th><th scope="col">Rate</th><th scope="col">Notes</th></tr></thead><tbody>${RATES.rows.map(([n, v, d]) => `<tr><th scope="row">${n}</th><td class="num">${v == null ? `<a data-confirm class="prose-link font-sans" href="${tel(BANK.phone)}">Call for today\'s rate</a>` : v}</td><td class="text-muted">${d}</td></tr>`).join('')}</tbody></table></div>
@@ -245,7 +264,7 @@ ${titleBand({ title: 'Rates and fees', eb: 'Help', trail: [['Help', 'contact'], 
 /* ================= CONTACT AND HELP ================= */
 const ho = BRANCHES[0]
 page({ file: 'contact', title: `Contact us | ${NAME}`, description: 'Call, WhatsApp, email or visit us. Find our head office and send us a message.', current: 'help', body: `
-${titleBand({ title: 'Contact us', eb: 'Help', trail: [['Contact us']], intro: 'Call or WhatsApp for the quickest answer. For anything about a specific account, visit your branch with your Ghana Card.' })}
+${titleBand({ title: 'Contact us', map: true, floats: [F.hours([['Mon to Fri', val(BANK.hours).weekdays.join('–')], ['Saturday', val(BANK.hours).saturday ? val(BANK.hours).saturday.join('–') : 'Closed'], ['Sunday', 'Closed']])], quick: [['mail', 'MD Direct', 'Write to the MD', 'md-direct'], ['alert', 'Make a complaint', 'Answer in 10 working days', 'complaints'], ['info', 'Questions', 'Quick answers', 'faq'], ['pin', 'Find a branch', 'Krobo and Accra', 'branches']], eb: 'Help', trail: [['Contact us']], intro: 'Call or WhatsApp for the quickest answer. For anything about a specific account, visit your branch with your Ghana Card.' })}
 <section class="sec !pt-10"><div class="wrap">
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${[['phone', 'Call the hotline', BANK.phone, tel(BANK.phone)], ['wa', 'WhatsApp', cf(BANK.whatsapp), wa(val(BANK.whatsapp))], ['mail', 'Email', BANK.email, 'mailto:' + BANK.email], ['pin', 'Head office', `${BANK.postal}<br>GPS ${BANK.gps}`, 'branch-head-office']].map(([i, t, v, h], k) => `<a class="card p-6" href="${h}" data-reveal style="--d:${k * 60}ms"><span class="card-ic">${ic[i]}</span><span class="h-sm mt-5 block">${t}</span><span class="mt-1 block text-body">${v}</span></a>`).join('')}</div>
 </div></section>
@@ -267,10 +286,10 @@ ${titleBand({ title: 'MD Direct', eb: 'Help', trail: [['Contact us', 'contact'],
 ` })
 const faqCats = { accounts: 'Accounts', loans: 'Loans', digital: 'Digital banking', help: 'Help and safety' }
 page({ file: 'faq', title: `Questions and answers | ${NAME}`, description: 'Answers to common questions about accounts, loans, U-Connect, dormant accounts and complaints.', current: 'help', body: `
-${titleBand({ title: 'Questions and answers', eb: 'Help', trail: [['Help', 'contact'], ['Questions']], intro: 'Quick answers to what customers ask us most.' })}
+${titleBand({ title: 'Questions and answers', panel: true, floats: [F.q(FAQ.find((f) => /PIN/.test(f[1]))[1]), F.a('Never. Hang up and call us.')], quick: [['phone', 'Call us', BANK.phone, tel(BANK.phone)], ['shield', 'Banking safely', 'Spot a fraud', 'security'], ['doc', 'Forms', 'What to bring', 'forms'], ['mail', 'Contact us', 'Call, WhatsApp or visit', 'contact']], eb: 'Help', trail: [['Help', 'contact'], ['Questions']], intro: 'Quick answers to what customers ask us most.' })}
 <section class="sec !pt-10"><div class="wrap max-w-[900px]">
   <div class="flex flex-wrap gap-2" role="group" aria-label="Filter questions" data-filter-group="faq"><button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>${Object.entries(faqCats).map(([k, t]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="false">${t}</button>`).join('')}</div>
-  <div class="mt-8 grid gap-3" data-filter-list="faq">${FAQ.map(([c, q, a]) => `<details class="acc" data-cat="${c}"><summary>${q}<span class="acc-ic">${ic.plus}</span></summary><div class="acc-body text-body">${a == null ? '<span data-confirm>Ask at any branch or call ' + BANK.phone + '.</span>' : a}</div></details>`).join('')}</div>
+  <div class="mt-8 grid gap-3" data-filter-list="faq">${FAQ.map(([c, q, a]) => `<details class="acc" data-cat="${c}"><summary><span class="flex-1">${q}</span><span class="acc-ic">${ic.plus}</span></summary><div class="acc-body text-body">${a == null ? '<span data-confirm>Ask at any branch or call ' + BANK.phone + '.</span>' : a}</div></details>`).join('')}</div>
   <p class="mt-10">Still have a question? ${link('Contact us', 'contact')}</p>
 </div></section>
 ` })
@@ -289,14 +308,13 @@ await import('./legal.mjs')
 
 /* ================= 404 AND SITEMAP ================= */
 page({ file: 'error-404', title: `Page not found | ${NAME}`, description: 'This page could not be found.', index: false, body: `
-<section class="sec !pt-[calc(var(--hdr)+48px)]"><div class="wrap grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
-  <div><p class="eyebrow">Error 404</p><h1 class="h-xl mt-4">We could not find that page</h1><p class="lede mt-4 max-w-[52ch] text-muted">It may have moved when we updated our website. Try searching, or use one of these links.</p>
-  <div class="mt-8 flex flex-wrap gap-3"><button type="button" class="btn btn-brand" data-open-search>${ic.search}<span>Search the site</span></button>${btn('Go to the homepage', './', 'btn-line', '')}</div>
-  <ul class="mt-10 grid gap-2 sm:grid-cols-2">${[['Accounts', 'accounts'], ['Loans', 'loans'], ['Branches and hours', 'branches'], ['Reports', 'reports'], ['Rates and fees', 'rates'], ['Contact us', 'contact']].map(([t, h]) => `<li>${link(t, h)}</li>`).join('')}</ul></div>
-  <div class="mx-auto w-full max-w-[320px] text-brand/25">${cowrie}</div>
+${titleBand({ title: 'We could not find that page', eb: 'Error 404', trail: [['Page not found']], intro: 'It may have moved when we updated our website. Try searching, or use one of these links.', aside: `<div class="flex flex-wrap gap-3"><button type="button" class="btn btn-brand" data-open-search>${ic.search}<span>Search the site</span></button>${btn('Go to the homepage', './', 'btn-line', '')}</div>` })}
+<section class="sec !pt-10"><div class="wrap">
+  <p class="eyebrow">Popular pages</p>
+  <ul class="mt-6 grid max-w-[760px] gap-3 sm:grid-cols-2">${[['Accounts', 'accounts'], ['Loans', 'loans'], ['Branches and hours', 'branches'], ['Reports', 'reports'], ['Rates and fees', 'rates'], ['Contact us', 'contact']].map(([t, h]) => `<li><a class="file" href="${h}"><span class="flex-1"><strong class="block text-ink">${t}</strong></span><span class="block size-5 text-brand">${ic.next}</span></a></li>`).join('')}</ul>
 </div></section>
 ` })
-const groups = [['Banking', ['accounts', 'loans', 'insurance', 'loan-calculator', 'open-account', 'digital-banking', ...PRODUCTS.map((p) => p.slug)]], ['Branches', ['branches', ...BRANCHES.map((b) => 'branch-' + b.slug)]], ['About', ['about', 'board', 'management', 'community', 'news', 'gallery', 'investors', 'reports']], ['Help', ['contact', 'md-direct', 'complaints', 'faq', 'security', 'rates', 'forms', 'dormant-accounts']], ['Legal', ['privacy', 'terms', 'cookies']]]
+const groups = [['Banking', ['accounts', 'loans', 'insurance', 'loan-finder', 'loan-calculator', 'open-account', 'digital-banking', ...PRODUCTS.map((p) => p.slug)]], ['Branches', ['branches', ...BRANCHES.map((b) => 'branch-' + b.slug)]], ['About', ['about', 'board', 'management', 'community', 'news', 'gallery', 'investors', 'reports']], ['Help', ['contact', 'md-direct', 'complaints', 'faq', 'security', 'rates', 'forms', 'dormant-accounts']], ['Legal', ['privacy', 'terms', 'cookies']]]
 const titleOf = (u) => (INDEX.find((x) => x.u === u) || {}).t || u
 page({ file: 'sitemap', title: `Sitemap | ${NAME}`, description: 'Every page on this website.', body: `
 ${titleBand({ title: 'Sitemap', trail: [['Sitemap']], intro: 'Every page on this website, grouped by section.' })}
@@ -306,4 +324,5 @@ ${titleBand({ title: 'Sitemap', trail: [['Sitemap']], intro: 'Every page on this
 /* ================= SEARCH INDEX ================= */
 for (const f of FAQ) INDEX.push({ u: 'faq', t: f[1], d: val(f[2]) || '', k: 'Question' })
 writeFileSync(join(T, 'assets/search-index.json'), JSON.stringify(INDEX))
+writeFileSync(join(T, 'assets/images/hero-map.svg'), heroMapSvg())
 console.log('pages', INDEX.length)
