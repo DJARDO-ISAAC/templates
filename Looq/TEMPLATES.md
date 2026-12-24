@@ -4,6 +4,7 @@
 
 | Template | Sector | Type | Pages | What the website is about |
 |---|---|---|---|---|
+| Folde | Fashion | Multi-page | 47 | An online clothing shop selling everyday linen, cotton and wool clothes made in Portugal to customers worldwide, with collections, product pages, a bag, checkout, wishlist, size guide and care journal. |
 | Bank 5 | Banking | Multi-page | 95 | A fintech-style redesign of the Manya Krobo Rural Bank site, the community bank founded by the Krobo Women Association in 1978, with accounts, loans, insurance, branch finder, calculators, account opening and investor relations. |
 | Asanka | Restaurant | Multi-page | 46 | A Ghanaian chop bar and kitchen in Accra serving dishes from every region, where guests order for pickup or delivery, book a table, cook the recipes at home, buy pantry goods and join cooking classes. |
 | Coachify | Coaching | One-page | 1 | A 90-day personal branding coaching programme that helps digital experts win premium clients and earn a predictable income. |
