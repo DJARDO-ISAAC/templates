@@ -1,0 +1,578 @@
+[
+ {
+  "file": "index",
+  "title": "Manya Krobo Community Bank",
+  "img": "about-staff.jpg",
+  "index": true
+ },
+ {
+  "file": "savings-account",
+  "title": "Savings Account",
+  "img": "gallery/madina-5.jpg",
+  "index": true
+ },
+ {
+  "file": "current-account",
+  "title": "Current Account",
+  "img": "gallery/krogis-1.jpg",
+  "index": true
+ },
+ {
+  "file": "susu-savings-account",
+  "title": "Susu Savings Account",
+  "img": "gallery/mayday-3.jpg",
+  "index": true
+ },
+ {
+  "file": "school-child-account",
+  "title": "School Child Account",
+  "img": "gallery/fatima-6.jpg",
+  "index": true
+ },
+ {
+  "file": "sikatso-account",
+  "title": "Sikatso Account",
+  "img": "gallery/uconnect-8.jpg",
+  "index": true
+ },
+ {
+  "file": "shares",
+  "title": "Shares",
+  "img": "gallery/agm-39-1.jpg",
+  "index": true
+ },
+ {
+  "file": "motor-insurance",
+  "title": "Motor Insurance",
+  "img": "offer/motor-insurance.jpg",
+  "index": true
+ },
+ {
+  "file": "fire-insurance",
+  "title": "Fire Insurance",
+  "img": "offer/fire-insurance.jpg",
+  "index": true
+ },
+ {
+  "file": "personal-accident-insurance",
+  "title": "Personal Accident Insurance",
+  "img": "gallery/mayday-6.jpg",
+  "index": true
+ },
+ {
+  "file": "funeral-insurance",
+  "title": "Farewell and Funeral Insurance",
+  "img": "offer/funeral-insurance.jpg",
+  "index": true
+ },
+ {
+  "file": "salary-loans",
+  "title": "Salary Loans",
+  "img": "gallery/madina-6.jpg",
+  "index": true
+ },
+ {
+  "file": "personal-loans",
+  "title": "Personal Loans",
+  "img": "gallery/madina-7.jpg",
+  "index": true
+ },
+ {
+  "file": "business-loans",
+  "title": "Business Loans",
+  "img": "gallery/krogis-3.jpg",
+  "index": true
+ },
+ {
+  "file": "micro-loans",
+  "title": "Micro Loans",
+  "img": "gallery/mayday-4.jpg",
+  "index": true
+ },
+ {
+  "file": "group-loans",
+  "title": "Group Loans",
+  "img": "gallery/fatima-2.jpg",
+  "index": true
+ },
+ {
+  "file": "auto-loans",
+  "title": "Auto and Vehicle Loans",
+  "img": "offer/auto-loans.jpg",
+  "index": true
+ },
+ {
+  "file": "school-fees-loans",
+  "title": "School Fees Loans",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "christmas-easter-loans",
+  "title": "Christmas and Easter Loans",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "business-overdrafts",
+  "title": "Business Overdrafts",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "salary-overdrafts",
+  "title": "Salary Overdrafts",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "accounts",
+  "title": "Accounts",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "loans",
+  "title": "Loans",
+  "img": "salary-loan.jpg",
+  "index": true
+ },
+ {
+  "file": "insurance",
+  "title": "Insurance",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "loan-calculator",
+  "title": "Loan calculator",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "loan-finder",
+  "title": "Find the right loan",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "open-account",
+  "title": "Open an account",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "digital-banking",
+  "title": "Digital banking and U-Connect",
+  "img": "gallery/uconnect-4.jpg",
+  "index": true
+ },
+ {
+  "file": "branches",
+  "title": "Branches and opening hours",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-head-office",
+  "title": "Head Office, Odumase-Krobo",
+  "img": "head-office.jpg",
+  "index": true
+ },
+ {
+  "file": "branch-abanse",
+  "title": "Abanse Branch, Odumase-Krobo",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-somanya",
+  "title": "Somanya Branch, Somanya",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-kpong",
+  "title": "Kpong Branch, Kpong",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-akuse",
+  "title": "Akuse Branch, Akuse",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-agormanya",
+  "title": "Agormanya Market Mobilisation Centre, Agormanya",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-madina",
+  "title": "Madina Branch, Madina",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-ashiyie",
+  "title": "Ashiyie Branch, Ashiyie",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-ashale-botwe",
+  "title": "Ashale Botwe Branch, Ashale Botwe",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-ashaiman",
+  "title": "Ashaiman Branch, Ashaiman",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-kakasunaka",
+  "title": "Kakasunaka No.1 Mobilisation Centre, Kakasunaka No.1",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "branch-zenu",
+  "title": "Zenu Mobilisation Centre, Zenu, Ashaiman",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "about",
+  "title": "Our story",
+  "img": "head-office.jpg",
+  "index": true
+ },
+ {
+  "file": "board",
+  "title": "Board of directors",
+  "img": "about-staff.jpg",
+  "index": true
+ },
+ {
+  "file": "management",
+  "title": "Management team",
+  "img": "about-staff.jpg",
+  "index": true
+ },
+ {
+  "file": "community",
+  "title": "In the community",
+  "img": "scholarship.jpg",
+  "index": true
+ },
+ {
+  "file": "news",
+  "title": "News and notices",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "news-notice-of-45th-annual-general-meeting",
+  "title": "Notice of the 45th Annual General Meeting",
+  "img": "news-agm-2026.jpg",
+  "index": true
+ },
+ {
+  "file": "news-scholarships-for-36-tertiary-students",
+  "title": "Scholarships for 36 tertiary students",
+  "img": "scholarship.jpg",
+  "index": true
+ },
+ {
+  "file": "news-board-chairmans-report-43rd-agm",
+  "title": "Board Chairman's report at the 43rd Annual General…",
+  "img": "agm-43.jpg",
+  "index": true
+ },
+ {
+  "file": "news-notice-of-43rd-annual-general-meeting",
+  "title": "Notice of the 43rd Annual General Meeting",
+  "img": "news-agm-2024.jpg",
+  "index": true
+ },
+ {
+  "file": "news-notice-of-dormant-accounts",
+  "title": "Notice of dormant accounts",
+  "img": "news-dormant.jpg",
+  "index": true
+ },
+ {
+  "file": "news-sanctions-for-dud-cheques",
+  "title": "Sanctions for issuing dud cheques",
+  "img": "news-dud-cheques.jpg",
+  "index": true
+ },
+ {
+  "file": "news-ashale-botwe-branch-opens",
+  "title": "Ashale Botwe branch now open",
+  "img": "news-ashale-botwe.jpg",
+  "index": true
+ },
+ {
+  "file": "news-ghana-club-100-2018",
+  "title": "Back in the Ghana Club 100",
+  "img": "news-ghana-club-2018.jpg",
+  "index": true
+ },
+ {
+  "file": "news-forty-years-of-successful-banking",
+  "title": "40 years of successful banking",
+  "img": "news-40-years.jpg",
+  "index": true
+ },
+ {
+  "file": "news-independent-auditors-report-2017",
+  "title": "Independent auditor's report on the 2017 financial…",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "news-notice-of-37th-annual-general-meeting",
+  "title": "Notice of the 37th Annual General Meeting",
+  "img": "news-agm-2018.jpg",
+  "index": true
+ },
+ {
+  "file": "news-community-support",
+  "title": "Support for schools, hospitals and festivals",
+  "img": "news-community-support.jpg",
+  "index": true
+ },
+ {
+  "file": "news-zenu-mobilisation-centre-opens",
+  "title": "Zenu mobilisation centre opens",
+  "img": "news-zenu.jpg",
+  "index": true
+ },
+ {
+  "file": "news-kakasunaka-mobilisation-centre-opens",
+  "title": "Kakasunaka No.1 mobilisation centre opens",
+  "img": "news-kakasunaka.jpg",
+  "index": true
+ },
+ {
+  "file": "news-ghana-club-100-2016",
+  "title": "Number 31 in the Ghana Club 100",
+  "img": "news-ghana-club-2016.jpg",
+  "index": true
+ },
+ {
+  "file": "news-mtn-mobile-money-super-merchant",
+  "title": "MTN Mobile Money super merchant",
+  "img": "news-mtn.jpg",
+  "index": true
+ },
+ {
+  "file": "news-scholarships-for-over-130-students",
+  "title": "Scholarships for over 130 students",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "news-ngmayem-festival-2016",
+  "title": "Headline sponsor of the 2016 Ngmayem Festival",
+  "img": "news-ngmayem.jpg",
+  "index": true
+ },
+ {
+  "file": "news-donations-to-institutions-2016",
+  "title": "Donations to police, schools and farmers",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "news-abanse-banking-hall-upgrade",
+  "title": "Upgrade of the Abanse banking hall",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "gallery",
+  "title": "Gallery",
+  "img": "gallery/madina-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-madina",
+  "title": "Madina branch inauguration",
+  "img": "gallery/madina-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-uconnect",
+  "title": "Launch of U-Connect",
+  "img": "gallery/uconnect-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-agm-39",
+  "title": "39th Annual General Meeting",
+  "img": "gallery/agm-39-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-banking-week",
+  "title": "6th National Rural Banking Week",
+  "img": "gallery/banking-week-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-krogis",
+  "title": "Donation to KROGIS",
+  "img": "gallery/krogis-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-akuse-police",
+  "title": "Donations to Akuse Police Station, Nuaso Police…",
+  "img": "gallery/akuse-police-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-makrosec",
+  "title": "Desks for Manya Krobo Senior High School",
+  "img": "gallery/makrosec-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-fatima",
+  "title": "Presentation to Our Lady of Fatima",
+  "img": "gallery/fatima-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-somanya-hospital",
+  "title": "Polytank for Somanya Municipal Hospital",
+  "img": "gallery/somanya-hospital-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-odumase-police",
+  "title": "Donation to Odumase Police Station",
+  "img": "gallery/odumase-police-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-mayday",
+  "title": "May Day games with Anigyei FM",
+  "img": "gallery/mayday-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-year-end",
+  "title": "End of year service",
+  "img": "gallery/year-end-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-strategic-2021",
+  "title": "2021 strategic meeting at Star Villa",
+  "img": "gallery/strategic-2021-1.jpg",
+  "index": true
+ },
+ {
+  "file": "gallery-managers",
+  "title": "16th National Managers' Conference",
+  "img": "gallery/managers-1.jpg",
+  "index": true
+ },
+ {
+  "file": "reports",
+  "title": "Annual reports and financial statements",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "investors",
+  "title": "Investor relations",
+  "img": "agm-43.jpg",
+  "index": true
+ },
+ {
+  "file": "dormant-accounts",
+  "title": "Dormant accounts",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "forms",
+  "title": "Forms and checklists",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "rates",
+  "title": "Rates and fees",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "contact",
+  "title": "Contact us",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "md-direct",
+  "title": "MD Direct: write to the Managing Director",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "faq",
+  "title": "Questions and answers",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "security",
+  "title": "Security and fraud",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "privacy",
+  "title": "Privacy notice",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "terms",
+  "title": "Terms of use",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "cookies",
+  "title": "Cookies and local storage",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "complaints",
+  "title": "Complaints",
+  "img": "",
+  "index": true
+ },
+ {
+  "file": "error-404",
+  "title": "Page not found",
+  "img": "",
+  "index": false
+ },
+ {
+  "file": "sitemap",
+  "title": "Sitemap",
+  "img": "",
+  "index": true
+ }
+]
