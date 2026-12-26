@@ -4,34 +4,53 @@
 
 export const confirm = (v) => ({ v, confirm: true })
 
+// The site's public address. Canonical links, sitemap.xml, robots.txt, Open Graph images and JSON-LD all use it.
+// This is the review copy; change it to the bank's own domain (https://www.mkcbghana.com/) at launch.
+export const SITE_URL = 'https://templates.looqtemplates.workers.dev/bank-5/'
+// The year the pages were generated: copyright lines and "years serving" claims are worked out from it.
+export const THIS_YEAR = new Date().getFullYear()
+
+// Every way to reach the bank, in one place. Pages, the sticky action bar, the footer and the JSON-LD all read
+// these values: change a number here and it changes everywhere.
+export const CONTACT = {
+  phone: '+233 50 822 2743', // hotline, as printed on the bank's previous site
+  phoneAlt: '+233 20 996 9302', // head office line given in the dormant accounts notice
+  whatsapp: confirm('+233 50 822 2743'), // assumed to be the hotline; the bank has to confirm
+  email: 'info@mkcbghana.com', // as published on https://www.mkcbghana.com/contact
+}
+
 export const BANK = {
-  name: 'Manya Krobo Rural Bank PLC',
-  short: 'Manya Krobo Rural Bank',
-  abbr: 'MKRB',
-  ringTop: 'MANYA KROBO RURAL', // text around the logo ring
+  name: 'Manya Krobo Community Bank PLC',
+  short: 'Manya Krobo Community Bank',
+  formerly: 'Manya Krobo Rural Bank', // used once on the About page and once in the home page description
+  abbr: 'MKCB',
+  ringTop: 'MANYA KROBO COMMUNITY', // text around the logo ring
   tagline: '…your family banking centre',
   founded: 1978,
   // The date staff last checked the facts on the site. Shown on the stamp in every inner-page hero.
   checked: confirm('5 November 2026'),
   // The 45th AGM (29 August 2026) ratified the change of name. show: true uses the new name and logo everywhere.
   rename: { show: true, to: 'Manya Krobo Community Bank PLC', ringTop: 'MANYA KROBO COMMUNITY', note: 'Same bank, same people, same accounts. Our name changed to meet a Bank of Ghana requirement for rural and community banks. You do not need to do anything.' },
-  domain: 'manyakroboruralbank.com',
-  email: 'info@manyakroboruralbank.com',
-  phone: '+233 50 822 2743', // hotline, as printed on the site
-  phoneAlt: '+233 20 996 9302', // head office line given in the dormant accounts notice
-  whatsapp: confirm('+233 50 822 2743'),
+  domain: 'www.mkcbghana.com',
+  email: CONTACT.email,
+  phone: CONTACT.phone,
+  phoneAlt: CONTACT.phoneAlt,
+  whatsapp: CONTACT.whatsapp,
   postal: 'P.O. Box 176, Odumase-Krobo',
   gps: 'EL-0028-1828',
   address: 'Head Office, Abanse, Odumase-Krobo, Eastern Region',
+  geo: { lat: 6.13, lon: -0.01 }, // approximate, for the branch globe and JSON-LD
   licence: confirm('Licensed by the Bank of Ghana as a rural and community bank. A member of the ARB Apex Bank network.'),
-  social: { facebook: 'https://www.facebook.com/manyakroboruralbankplc/', linkedin: confirm('https://www.linkedin.com/company/manya-krobo-lommunity-bank-plc/'), x: null },
-  app: { name: 'U-Connect', ios: confirm('https://apps.apple.com/'), android: confirm('https://play.google.com/store/'), ussd: confirm(null) },
+  social: { facebook: 'https://www.facebook.com/manyakroboruralbankplc/', linkedin: 'https://www.linkedin.com/company/manya-krobo-lommunity-bank-plc', x: null },
+  // App store listings: null hides the store badges. Add the real App Store and Google Play URLs once the bank confirms them.
+  app: { name: 'U-Connect', ios: confirm(null), android: confirm(null), ussd: confirm(null) },
   secretary: 'Ignatius Kutu Acheampong & Associates PRUC',
   // Opening hours for every branch unless a branch overrides them. From the Ashale Botwe and Zenu opening notices.
+  // The bank's current site shows Monday to Friday 08:00 to 17:00 and Saturday 09:00 to 13:00: see NEEDS-CONFIRMATION.md.
   hours: confirm({ weekdays: ['08:30', '16:00'], saturday: null }),
 }
-// Once the new name is in use, every page says it, except old news stories, which keep the name of their time
-if (BANK.rename.show) BANK.short = BANK.rename.to.replace(/ PLC$/, '')
+// Years serving the community, from the founding year: never write "48 years" by hand
+export const YEARS = THIS_YEAR - BANK.founded
 
 export const KEY_FACTS = [
   ['Since 1978', 'Founded by the Krobo Women Association at Abanse'],
@@ -54,7 +73,7 @@ export const HISTORY = [
 
 // Branch network. type: branch | head | centre. region groups the finder. Phones as published on the site.
 export const BRANCHES = [
-  { slug: 'head-office', name: 'Head Office', town: 'Odumase-Krobo', region: 'krobo', type: 'head', where: '176 Odumase-Krobo, Abanse', phone: '+233 50 822 2743', gps: 'EL-0028-1828', img: 'head-office.jpg', note: 'Our head office and the home of the bank since 1978.' },
+  { slug: 'head-office', name: 'Head Office', town: 'Odumase-Krobo', region: 'krobo', type: 'head', where: '176 Odumase-Krobo, Abanse', phone: CONTACT.phone, gps: 'EL-0028-1828', img: 'head-office.jpg', note: 'Our head office and the home of the bank since 1978.' },
   { slug: 'abanse', name: 'Abanse Branch', town: 'Odumase-Krobo', region: 'krobo', type: 'branch', where: 'Abanse, Odumase-Krobo', phone: '+233 54 388 0511', gps: confirm(null) },
   { slug: 'somanya', name: 'Somanya Branch', town: 'Somanya', region: 'krobo', type: 'branch', where: 'Near the traffic light, Somanya', phone: '+233 20 517 8133', gps: confirm(null) },
   { slug: 'kpong', name: 'Kpong Branch', town: 'Kpong', region: 'krobo', type: 'branch', where: 'Opposite the main lorry station, Kpong', phone: '+233 20 491 2071', gps: confirm(null) },
@@ -162,7 +181,7 @@ export const PRODUCTS = [
   { slug: 'funeral-insurance', group: 'insure', name: 'Farewell and Funeral Insurance', icon: 'dove', short: 'Help with funeral costs, so your family can say goodbye with dignity.',
     summary: 'Pays a lump sum to your family when a covered person dies, to help with funeral costs at a difficult time.',
     who: 'Families who want to plan ahead for funeral costs.',
-    benefits: ['A lump sum paid to your family', 'Cover for yourself and your relatives', 'Small, regular premiums from your account', 'Quick payment to help with arrangements'],
+    benefits: ['A lump sum paid to your family', 'Cover for yourself and your relatives', 'Small, regular premiums from your account', 'Payment to help with the arrangements'],
     docs: ['Your Ghana Card', 'Names and ages of the relatives you want to cover'], facts: { 'Insurer': confirm(null), 'Cover': null, 'Premium': null, 'Waiting period': null },
     faq: [] },
   // Borrow
@@ -175,7 +194,7 @@ export const PRODUCTS = [
   { slug: 'personal-loans', group: 'borrow', name: 'Personal Loans', icon: 'user', short: 'For rent, building, emergencies, and the plans that cannot wait.', calc: { min: 500, max: 50000, months: 24 },
     summary: 'A loan for personal needs: rent advance, building materials, medical bills, a wedding or a family emergency.',
     who: 'Salaried workers and self-employed customers with a regular income.',
-    benefits: ['Use it for what matters to you', 'Repay in fixed monthly instalments', 'Quick decisions for existing customers', 'Repay from your account automatically'],
+    benefits: ['Use it for what matters to you', 'Repay in fixed monthly instalments', 'Existing customers can apply at their own branch', 'Repay from your account automatically'],
     docs: ['Your Ghana Card', 'Proof of income: payslips or six months of bank statements', 'A guarantor, if required'], facts: { 'Amount': null, 'Repayment period': null, 'Interest': null, 'Processing fee': null },
     faq: [] },
   { slug: 'business-loans', group: 'borrow', name: 'Business Loans', icon: 'store', short: 'Working capital and equipment for small and growing businesses.', calc: { min: 2000, max: 200000, months: 36 },
@@ -211,7 +230,7 @@ export const PRODUCTS = [
   { slug: 'christmas-easter-loans', group: 'borrow', name: 'Christmas and Easter Loans', icon: 'gift', seasonal: confirm('Available before Christmas and Easter. Ask at any branch for this year\'s dates.'), short: 'Short loans for the festive season, repaid in the months after.', calc: { min: 300, max: 10000, months: 6 },
     summary: 'A short-term loan for festive costs: stock for the busy season, travel home, gifts and celebrations.',
     who: 'Salaried workers and traders preparing for the festive season.',
-    benefits: ['Money ready before the holidays', 'Traders can stock up for the busy season', 'Short repayment period', 'Quick decisions for existing customers'],
+    benefits: ['Money ready before the holidays', 'Traders can stock up for the busy season', 'Short repayment period', 'Apply at any branch'],
     docs: ['Your Ghana Card', 'Proof of income'], facts: { 'Amount': null, 'Repayment period': null, 'Interest': null, 'When': 'Before Christmas and Easter' },
     faq: [] },
   { slug: 'business-overdrafts', group: 'borrow', name: 'Business Overdrafts', icon: 'briefcase', short: 'Draw beyond your balance when your business needs it.',

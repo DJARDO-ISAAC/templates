@@ -14,10 +14,10 @@ const phone = `<a href="${tel(BANK.phone)}">${BANK.phone}</a>`
 
 const contactCard = (title = 'Questions about this page?') => `<div class="rounded-[24px] bg-deep p-6 text-white/75 on-dark">
   <p class="font-display text-[1.1rem] font-bold text-white">${title}</p>
-  <p class="mt-2 text-[.92rem]">Write to us or call the hotline. We reply within one working day<span data-confirm></span>.</p>
-  <ul class="mt-5 grid gap-2.5 text-[.92rem]">
-    <li><a class="flex items-start gap-2.5 text-white hover:underline" href="mailto:${BANK.email}"><span class="mt-1 block size-4 flex-none text-glow">${ic.mail}</span><span class="min-w-0 [overflow-wrap:anywhere]">${BANK.email}</span></a></li>
-    <li><a class="flex items-center gap-2.5 text-white hover:underline" href="${tel(BANK.phone)}"><span class="block size-4 text-glow">${ic.phone}</span>${BANK.phone}</a></li>
+  <p class="mt-2 text-[1rem]">Write to us or call the hotline, and we will get back to you.</p>
+  <ul class="mt-5 grid gap-2.5 text-base">
+    <li><a class="flex min-h-[44px] items-center gap-2.5 text-white hover:underline" href="mailto:${BANK.email}"><span class="block size-4 flex-none text-glow">${ic.mail}</span><span class="min-w-0 [overflow-wrap:anywhere]">${BANK.email}</span></a></li>
+    <li><a class="flex min-h-[44px] items-center gap-2.5 text-white hover:underline" href="${tel(BANK.phone)}"><span class="block size-4 text-glow">${ic.phone}</span>${BANK.phone}</a></li>
     <li class="flex items-start gap-2.5"><span class="mt-1 block size-4 flex-none text-glow">${ic.pin}</span><span>${BANK.postal}</span></li>
   </ul>
 </div>`
@@ -34,12 +34,12 @@ ${titleBand({ title, eb, trail: [[title]], intro, aside: `<div class="flex flex-
     <div class="mt-8 hidden lg:block">${contactCard()}</div>
   </aside>
   <div class="min-w-0 max-w-[76ch]">
-    <div class="rounded-[24px] bg-mint p-6 ring-1 ring-mint-2 md:p-8" data-reveal><p class="flex items-center gap-2 font-display text-[1.1rem] font-bold text-ink"><span class="block size-5 text-brand">${ic.info}</span>In short</p><ul class="ticks mt-4 text-[.98rem]">${summary.map((t) => `<li>${ic.check}<span>${t}</span></li>`).join('')}</ul></div>
+    <div class="rounded-[24px] bg-mint p-6 ring-1 ring-mint-2 md:p-8" data-reveal><p class="flex items-center gap-2 font-display text-[1.1rem] font-bold text-ink"><span class="block size-5 text-brand">${ic.info}</span>In short</p><ul class="ticks mt-4 text-base">${summary.map((t) => `<li>${ic.check}<span>${t}</span></li>`).join('')}</ul></div>
     <article class="prose legal mt-4 text-[1.02rem]">${sections.map((s, i) => `<section id="${s.id}" class="legal-sec"><h2><span class="legal-n">${String(i + 1).padStart(2, '0')}</span>${s.h}</h2>${s.body}</section>`).join('')}</article>
     ${extra}
-    <p class="callout mt-12 text-[.92rem]" data-confirm>${ic.info}<span>Sample text prepared for the website. Have this page reviewed by the bank's legal and compliance team before publishing.</span></p>
+    <p class="callout mt-12 text-base" data-confirm>${ic.info}<span>Sample text prepared for the website. Have this page reviewed by the bank's legal and compliance team before publishing.</span></p>
     <div class="mt-8 lg:hidden">${contactCard()}</div>
-    <p class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[.95rem]">${[['Privacy notice', 'privacy'], ['Terms of use', 'terms'], ['Cookies', 'cookies'], ['Complaints', 'complaints']].filter(([, h]) => h !== file).map(([t, h]) => link(t, h)).join('')}</p>
+    <p class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-base">${[['Privacy notice', 'privacy'], ['Terms of use', 'terms'], ['Cookies', 'cookies'], ['Complaints', 'complaints']].filter(([, h]) => h !== file).map(([t, h]) => link(t, h)).join('')}</p>
   </div>
 </div></section>
 ` })
@@ -147,7 +147,7 @@ doc({
     { id: 'calculators', h: 'Calculators and estimates', body: p('Our loan calculator and susu planner give estimates based on the figures you enter and an example interest rate. They are not a loan offer and do not include every fee. Before you sign anything, we tell you the rate, all fees and the total you will repay, in writing.') },
     { id: 'forms', h: 'Online forms and applications', body: `${p('When you send a form on this website:')}${ul([
       'It is a request for us to contact you. It is not an application, and it does not commit you or us to anything.',
-      'We will call you, usually within one working day<span data-confirm></span>, using the details you give.',
+      'We will contact you using the details you give.',
       'To open an account or take out a loan, you must visit a branch so that we can check your Ghana Card and documents, as Bank of Ghana rules require.',
       'Please give accurate information, and do not include your PIN, password or full account number.',
     ])}` },
@@ -203,31 +203,26 @@ const complaintForm = `<form class="form-card grid gap-4" id="complaint-form" da
   <div class="grid gap-4 sm:grid-cols-2">
     <label class="field"><span>Full name <span class="req">Required</span></span><input class="input" name="name" required autocomplete="name"></label>
     <label class="field"><span>Phone number <span class="req">Required</span></span><input class="input" type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="024 000 0000"></label>
-    <label class="field"><span>Email <span class="opt">(optional)</span></span><input class="input" type="email" name="email" autocomplete="email"></label>
-    <label class="field"><span>Your branch <span class="opt">(optional)</span></span><select class="input" name="branch">${branchOptions()}</select></label>
+    <label class="field"><span>Email <span class="opt">(optional)</span></span><input class="input" type="email" name="email" autocomplete="email" inputmode="email"></label>
     <label class="field"><span>What is it about? <span class="req">Required</span></span><select class="input" name="type" required><option value="">Choose one</option><option>Service at a branch</option><option>A transaction or charge</option><option>A loan or overdraft</option><option>Susu collection</option><option>U-Connect or mobile money</option><option>Insurance</option><option>How my information was used</option><option>Fraud or a suspicious contact</option><option>Something else</option></select></label>
-    <label class="field"><span>When did it happen? <span class="opt">(optional)</span></span><input class="input" type="date" name="when"></label>
-    <label class="field"><span>Last 4 digits of your account <span class="opt">(optional)</span></span><input class="input" name="acct" inputmode="numeric" maxlength="4" placeholder="e.g. 4821" data-hint="acct-hint" aria-describedby="acct-hint"><span class="hint" id="acct-hint">Never send your full account number, PIN or password.</span></label>
-    <label class="field"><span>How should we contact you?</span><select class="input" name="contact"><option>Phone call</option><option>WhatsApp</option><option>Email</option><option>Letter</option></select></label>
   </div>
-  <label class="field"><span>What happened? <span class="req">Required</span></span><textarea class="input" name="message" required placeholder="Tell us what happened, who you dealt with, and any amounts or references."></textarea></label>
-  <label class="field"><span>How would you like us to put it right? <span class="opt">(optional)</span></span><textarea class="input !min-h-[90px]" name="outcome"></textarea></label>
+  <label class="field"><span>What happened? <span class="req">Required</span></span><textarea class="input" name="message" required placeholder="What happened and when, the branch or staff involved, any amounts or references, and how you would like us to put it right." data-hint="msg-hint" aria-describedby="msg-hint"></textarea><span class="hint" id="msg-hint">Never send your full account number, PIN or password.</span></label>
   <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label class="check"><input type="checkbox" name="consent" required data-msg="Please agree so that we can investigate and reply."><span class="text-[.95rem]">I agree that ${esc(BANK.short)} may use these details to investigate my complaint and reply to me, as set out in the <a class="prose-link" href="privacy">privacy notice</a>.</span></label>
+  <label class="check"><input type="checkbox" name="consent" required data-msg="Please agree so that we can investigate and reply."><span class="text-base">I agree that ${esc(BANK.short)} may use these details to investigate my complaint and reply to me, as set out in the <a class="prose-link" href="privacy">privacy notice</a>.</span></label>
   <button class="btn btn-brand justify-self-start" type="submit"><span>Send my complaint</span>${ic.send}</button>
 </form>
-<div class="success" data-form-ok="complaint-form" hidden role="status"><p class="flex items-center gap-2 font-display text-[1.3rem] font-bold text-deep"><span class="block size-6 text-brand">${ic.check}</span>Complaint received</p><p class="mt-2">Thank you for telling us. Your reference is <strong data-ref></strong>. Keep it safe: you will need it if you follow up.</p><p class="mt-2">We will acknowledge your complaint within 24 hours on working days<span data-confirm></span>, with the name of the person handling it.</p></div>`
+<div class="success" data-form-ok="complaint-form" hidden role="status"><p class="flex items-center gap-2 font-display text-[1.3rem] font-bold text-deep"><span class="block size-6 text-brand">${ic.check}</span>Complaint received</p><p class="mt-2">Thank you for telling us. Your reference is <strong data-ref></strong>. Keep it safe: you will need it if you follow up.</p><p class="mt-2">We will contact you to acknowledge your complaint and tell you who is handling it.</p></div>`
 
 const STEPS = [
   ['clock', 'Straight away', 'You tell us', `In a branch, by phone, by WhatsApp, by email, by letter or with the form below. You get a reference number immediately.`],
-  ['check', 'Within 24 hours', 'We acknowledge it', 'On working days, with the name of the person who is handling your complaint and how to reach them.'],
-  ['doc', 'Within 10 working days', 'We investigate and reply', 'We look at the records, talk to the staff involved and reply in writing with what we found and what we will do. If we need longer, we tell you why and when to expect an answer.'],
+  ['check', 'Next', 'We acknowledge it', 'We contact you with the name of the person who is handling your complaint and how to reach them.'],
+  ['doc', 'Then', 'We investigate and reply', 'We look at the records, talk to the staff involved and reply in writing with what we found and what we will do. If we need longer, we tell you why and when to expect an answer.'],
   ['scale', 'If you disagree', 'Internal review', 'Ask for your complaint to be reviewed by the Head of Risk and Compliance at the head office, who was not involved in the first decision.'],
   ['building', 'Still not resolved', 'Outside the bank', 'You can take your complaint to the Bank of Ghana. For complaints about personal information, you can also go to the Data Protection Commission.'],
 ]
 
 page({ file: 'complaints', title: `Complaints | ${NAME}`, description: 'How to complain, what to include, how long each step takes, and where to go if you are not satisfied with our answer.', current: 'help', kind: 'Help', body: `
-${titleBand({ title: 'We want to put it right', eb: 'Complaints', trail: [['Contact us', 'contact'], ['Complaints']], intro: 'If something has gone wrong, tell us. Every complaint gets a reference number, a named person and a clear timetable, and complaining never affects your accounts.', aside: `<div class="flex flex-wrap gap-2" data-confirm><span class="chip !cursor-default">${ic.check}<span>Reference straight away</span></span><span class="chip !cursor-default">${ic.clock}<span>Acknowledged within 24 hours</span></span><span class="chip !cursor-default">${ic.doc}<span>Answer within 10 working days</span></span></div><div class="mt-6 flex flex-wrap gap-3">${btn('Make a complaint', '#complaint')}${btn(`Call ${BANK.phone}`, tel(BANK.phone), 'btn-line', ic.phone)}</div>` })}
+${titleBand({ title: 'We want to put it right', eb: 'Complaints', trail: [['Contact us', 'contact'], ['Complaints']], intro: 'If something has gone wrong, tell us. Every complaint gets a reference number and a named person, and complaining never affects your accounts.', aside: `<div class="flex flex-wrap gap-2" data-confirm><span class="chip !cursor-default">${ic.check}<span>Reference straight away</span></span><span class="chip !cursor-default">${ic.user}<span>A named person handles it</span></span><span class="chip !cursor-default">${ic.doc}<span>A written answer</span></span></div><div class="mt-6 flex flex-wrap gap-3">${btn('Make a complaint', '#complaint')}${btn(`Call ${BANK.phone}`, tel(BANK.phone), 'btn-line', ic.phone)}</div>` })}
 
 <section class="sec !pt-10"><div class="wrap">
   ${head('Ways to complain', 'Choose whatever is <em class="serif text-brand">easiest for you</em>')}
@@ -237,21 +232,21 @@ ${titleBand({ title: 'We want to put it right', eb: 'Complaints', trail: [['Cont
     ['wa', 'WhatsApp', `Message ${val(BANK.whatsapp)} and we will reply in working hours.`, wa(val(BANK.whatsapp)), 'Open WhatsApp'],
     ['mail', 'Email or letter', `${BANK.email}, or write to Customer Service, ${BANK.postal}.`, 'mailto:' + BANK.email, 'Send an email'],
     ['send', 'Online form', 'Use the form below, any time of day.', '#complaint', 'Go to the form'],
-  ].map(([i, t, d, h, l], k) => `<a class="card p-6" href="${h}" data-reveal style="--d:${k * 60}ms"><span class="card-ic">${ic[i]}</span><span class="h-sm mt-6 block">${t}</span><span class="mt-2 block flex-1 text-[.93rem] text-muted [overflow-wrap:anywhere]">${d}</span><span class="mt-5 inline-flex items-center gap-1.5 text-[.9rem] font-semibold text-brand-2">${l}<span class="block size-4">${ic.arrow}</span></span></a>`).join('')}</div>
+  ].map(([i, t, d, h, l], k) => `<a class="card p-6" href="${h}" data-reveal style="--d:${k * 60}ms"><span class="card-ic">${ic[i]}</span><span class="h-sm mt-6 block">${t}</span><span class="mt-2 block flex-1 text-base text-muted [overflow-wrap:anywhere]">${d}</span><span class="mt-5 inline-flex items-center gap-1.5 text-[.9rem] font-semibold text-brand-2">${l}<span class="block size-4">${ic.arrow}</span></span></a>`).join('')}</div>
 </div></section>
 
 <section class="pb-[clamp(72px,9vw,128px)]"><div class="wrap">
   <div class="rounded-[clamp(28px,4vw,44px)] bg-white p-[clamp(24px,5vw,64px)] shadow-[0_0_0_1px_var(--color-line)]">
-    ${head('What happens next', 'A clear timetable, <em class="serif text-brand">every time</em>', 'You will always know who is handling your complaint and when to expect an answer.')}
-    <ol class="ctl mt-12" data-confirm>${STEPS.map(([i, when, t, d], k) => `<li data-reveal style="--d:${k * 80}ms"><span class="ctl-dot">${ic[i]}</span><p class="text-[.75rem] font-semibold uppercase tracking-[.14em] text-brand-2">${when}</p><h3 class="h-sm mt-1.5">${t}</h3><p class="mt-2 text-[.95rem] text-muted">${d}</p></li>`).join('')}</ol>
+    ${head('What happens next', 'Clear steps, <em class="serif text-brand">every time</em>', 'You will always know who is handling your complaint and what happens next.')}
+    <ol class="ctl mt-12" data-confirm>${STEPS.map(([i, when, t, d], k) => `<li data-reveal style="--d:${k * 80}ms"><span class="ctl-dot">${ic[i]}</span><p class="text-[.75rem] font-semibold uppercase tracking-[.14em] text-brand-2">${when}</p><h3 class="h-sm mt-1.5">${t}</h3><p class="mt-2 text-base text-muted">${d}</p></li>`).join('')}</ol>
   </div>
 </div></section>
 
 <section class="pb-[clamp(72px,9vw,128px)]" id="complaint"><div class="wrap grid gap-12 lg:grid-cols-[1fr_1.45fr]">
   <div class="grid content-start gap-5">
     <div><p class="eyebrow">Complaint form</p><h2 class="h-lg mt-5">Tell us what happened</h2><p class="lede mt-4 text-muted">The more detail you give, the faster we can sort it out.</p></div>
-    <div class="form-card"><h3 class="h-sm">Helpful to include</h3><ul class="ticks mt-4 text-[.95rem]">${['What happened, and when', 'The branch or staff member involved, if you know', 'Any amounts, dates and transaction references', 'Copies of receipts or messages, which you can bring to a branch', 'What you would like us to do'].map((t) => `<li>${ic.check}<span>${t}</span></li>`).join('')}</ul></div>
-    <div class="form-card"><h3 class="h-sm">Need help to complain?</h3><p class="mt-2 text-[.95rem] text-muted">Staff at any branch can write your complaint down for you, in English, Dangme, Twi or Ga<span data-confirm></span>. Someone you trust can also complain on your behalf, with your written permission.</p></div>
+    <div class="form-card"><h3 class="h-sm">Helpful to include</h3><ul class="ticks mt-4 text-base">${['What happened, and when', 'The branch or staff member involved, if you know', 'Any amounts, dates and transaction references', 'Copies of receipts or messages, which you can bring to a branch', 'What you would like us to do'].map((t) => `<li>${ic.check}<span>${t}</span></li>`).join('')}</ul></div>
+    <div class="form-card"><h3 class="h-sm">Need help to complain?</h3><p class="mt-2 text-base text-muted">Staff at any branch can write your complaint down for you, in English, Dangme, Twi or Ga<span data-confirm></span>. Someone you trust can also complain on your behalf, with your written permission.</p></div>
     <p class="callout callout-danger">${ic.alert}<span><strong>Fraud or a lost phone?</strong> Do not wait for the form. Call ${BANK.phone} straight away so that we can protect your account.</span></p>
   </div>
   <div>${complaintForm}</div>

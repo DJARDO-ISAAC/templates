@@ -1,0 +1,19 @@
+# Keyboard checks
+PASS  mega menu mega-save: Enter opens, Tab moves into it, Escape closes and returns focus  (open=true tabInside=true closed=true focusBack=true)
+PASS  mega menu mega-borrow: Enter opens, Tab moves into it, Escape closes and returns focus  (open=true tabInside=true closed=true focusBack=true)
+PASS  mega menu mega-about: Enter opens, Tab moves into it, Escape closes and returns focus  (open=true tabInside=true closed=true focusBack=true)
+PASS  mega menu mega-help: Enter opens, Tab moves into it, Escape closes and returns focus  (open=true tabInside=true closed=true focusBack=true)
+PASS  home product tabs: ArrowRight / End / Home move focus and selection, panel follows  ({"id":"t-borrow","sel":"true","tabindex":"0","panelShown":true,"others":0,"end":"t-invest","home":"t-save"})
+PASS  mobile menu: Enter opens (aria-expanded true), section accordions toggle with Enter, Escape closes (aria-expanded false)  (open=true accordion=true closed=true)
+PASS  FAQ: all 11 questions open and close with the keyboard  (11/11; custom aria-expanded buttons in main: 0)
+PASS  loan calculator: amount and months sliders and the rate field work from the keyboard; result says it is indicative  (GH₵ 25,100 | 12 months | GH₵ 2,447  →  GH₵ 25,600 | 12 months | GH₵ 2,496  →  GH₵ 25,600 | 11 months | GH₵ 2,691  →  GH₵ 25,600 | 11 months | GH₵ 2,628)
+
+# Form checks (390 px)
+PASS  contact #contact-form: empty submit -> 5 invalid fields, 5 with a linked visible error, focus on first=true [name,phone,topic,message,consent] | valid submit -> thank-you shown=true, focus moved there=true: "Message received Thank you. Your reference is CON-261224-7365. Keep it in case you need to follow up."
+PASS  complaints #complaint-form: empty submit -> 5 invalid fields, 5 with a linked visible error, focus on first=true [name,phone,type,message,consent] | valid submit -> thank-you shown=true, focus moved there=true: "Complaint received Thank you for telling us. Your reference is COM-261224-4046. Keep it safe: you will need it"
+PASS  salary-loans #apply-form: empty submit -> 5 invalid fields, 5 with a linked visible error, focus on first=true [name,phone,branch,employer,consent] | valid submit -> thank-you shown=true, focus moved there=true: "Request received Thank you. We will contact you to complete your application. Your reference is SAL-261224-751"
+FAIL  open-account #open-form: empty submit -> 0 invalid fields, 0 with a linked visible error, focus on first=undefined [] | valid submit -> thank-you shown=true, focus moved there=true: "We have your details We will contact you to complete your application. Your reference is OPE-261224-7774. See "
+PASS  md-direct #md-form: empty submit -> 5 invalid fields, 5 with a linked visible error, focus on first=true [name,phone,subject,message,consent] | valid submit -> thank-you shown=true, focus moved there=true: "Message received Thank you. Your reference is MD--261224-2657. Keep it in case you need to follow up."
+PASS  susu-savings-account #apply-form: empty submit -> 5 invalid fields, 5 with a linked visible error, focus on first=true [name,phone,place,branch,consent] | valid submit -> thank-you shown=true, focus moved there=true: "Visit requested We will contact you to agree the first visit. Have your Ghana Card ready when they come. Your "
+PASS  savings-account #apply-form: empty submit -> 4 invalid fields, 4 with a linked visible error, focus on first=true [name,phone,branch,consent] | valid submit -> thank-you shown=true, focus moved there=true: "Request received Thank you. We will contact you to complete your application. Your reference is SAV-261224-973"
+open-account is a multi-step form: Continue on step 1 with nothing chosen marks the account type invalid, shows the linked error "Please choose one." and moves focus to it (checked separately).

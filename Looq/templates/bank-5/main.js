@@ -202,6 +202,10 @@
   if (sDlg) {
     $$('[data-open-search]').forEach(function (b) { b.addEventListener('click', function () { setMenu(false); openDialog(sDlg); setTimeout(function () { sIn.focus() }, 30) }) })
     sIn.addEventListener('input', runSearch)
+    // A search box in the page (the 404 page) hands its words to the site search. Without JavaScript it opens the sitemap
+    $$('[data-search-handoff]').forEach(function (f) {
+      f.addEventListener('submit', function (e) { e.preventDefault(); setMenu(false); openDialog(sDlg); sIn.value = f.elements.q.value; sIn.dispatchEvent(new Event('focus')); runSearch(); setTimeout(function () { sIn.focus() }, 30) })
+    })
     $('[data-search-form]').addEventListener('submit', function (e) { e.preventDefault(); var a = $('a', sOut); if (a) location.href = a.getAttribute('href') })
     sIn.addEventListener('focus', function () {
       if (index) return
@@ -322,7 +326,7 @@
     var amt = $('input[data-amount]', c), mon = $('input[data-months]', c), rate = $('input[data-rate]', c)
     var fill = function (r) { r.style.setProperty('--fill', ((r.value - r.min) / (r.max - r.min) * 100) + '%') }
     var calc = function () {
-      var P = +amt.value, n = +mon.value, a = (+rate.value || 0) / 100 / 12
+      var P = +amt.value, n = +mon.value, a = Math.min(Math.max(+rate.value || 0, +rate.min || 0), +rate.max || 99) / 100 / 12 // stays within the field's own limits
       var pay = a ? P * a / (1 - Math.pow(1 + a, -n)) : P / n
       $('[data-amount-out]', c).textContent = money(P)
       $('[data-months-out]', c).textContent = n + (n === 1 ? ' month' : ' months')
@@ -450,7 +454,7 @@
     docs()
     function review() {
       var get = function (n) { var el = $('[name="' + n + '"]', wiz); if (!el) return ''; if (el.type === 'radio') { var c = $('input[name="' + n + '"]:checked', wiz); return c ? c.dataset.label : '' } return el.tagName === 'SELECT' ? el.selectedOptions[0].text : el.value }
-      $('[data-review]', wiz).innerHTML = [['Account', get('account')], ['Name', get('first') + ' ' + get('last')], ['Phone', get('phone')], ['Email', get('email') || 'Not given'], ['Branch', get('branch')], ['Best time to call', get('time')]].map(function (r) { return '<div class="flex justify-between gap-4 border-b border-line py-3"><dt class="text-muted">' + r[0] + '</dt><dd class="text-right font-semibold text-ink">' + esc(r[1]) + '</dd></div>' }).join('')
+      $('[data-review]', wiz).innerHTML = [['Account', get('account')], ['Name', get('name')], ['Phone', get('phone')], ['Email', get('email') || 'Not given'], ['Branch', get('branch')], ['Best time to call', get('time')]].map(function (r) { return '<div class="flex justify-between gap-4 border-b border-line py-3"><dt class="text-muted">' + r[0] + '</dt><dd class="text-right font-semibold text-ink">' + esc(r[1]) + '</dd></div>' }).join('')
     }
     // First load: show step 1 without moving focus or scrolling
     go(0, true)
@@ -596,6 +600,7 @@
   var LAND = {"step":2.4,"rows":[[-88.8,3,"0"],[-86.4,9,"000"],[-84.0,16,"7fff"],[-81.6,22,"3efff8"],[-79.2,28,"7f3fffe"],[-76.8,34,"1fc3ffff0"],[-74.4,40,"00783ffffc"],[-72.0,46,"000603fffff8"],[-69.6,52,"00008001f7ff8"],[-67.2,58,"000020000417f80"],[-64.8,64,"0000000000000000"],[-62.4,69,"000000000000000000"],[-60.0,75,"0000000000000000000"],[-57.6,80,"00000000000000000000"],[-55.2,86,"0000002000000000000000"],[-52.8,91,"00000010000000000000000"],[-50.4,96,"0000000c0000000000000000"],[-48.0,100,"0000000700000000000000000"],[-45.6,105,"000000018000000000000000040"],[-43.2,109,"00000000e0000000000000000020"],[-40.8,114,"00000000380000000000000000008"],[-38.4,118,"000000001f00000000000000002008"],[-36.0,121,"000000000f80000000000000001e000"],[-33.6,125,"0000000003f000000700000003c7e000"],[-31.2,128,"0000000001fc000003e00000007ffc00"],[-28.8,131,"0000000001ff000001f80000001fff800"],[-26.4,134,"00000000007f8000007e00000007fff000"],[-24.0,137,"00000000003fe000003fc6000000fffc000"],[-21.6,139,"00000000003ffc00001fe30000003ffe040"],[-19.2,142,"00000000001ffe00000ff8c0000001ff8000"],[-16.8,144,"00000000001fff000007ff300000007ec000"],[-14.4,145,"00000000003fff800007ff880000001600000"],[-12.0,147,"00000000003fffc00001ffc00000000090000"],[-9.6,148,"00000000003fffe00001ffc00000000001000"],[-7.2,149,"00000000007ffff00000ffe0000001800e1000"],[-4.8,149,"00000000007fffe00001ffe0000004001e4000"],[-2.4,150,"00000000007fff000001fff000000674080000"],[0.0,150,"00000000003ffc000001fff800000cf0000000"],[2.4,150,"00000000003ffc000001fffc00000c70000000"],[4.8,149,"00000000003ff8000107fffc00002830000000"],[7.2,149,"00000000003fc00007fffffe00000002000000"],[9.6,148,"00000000011780000ffffffe0040240800000"],[12.0,147,"00000000020000001fffffe000c01c0800000"],[14.4,145,"000000001e0000003fffffb00180f04000000"],[16.8,144,"00000000f80000007fffff7c0783e0800000"],[19.2,142,"00400003903000007ffffdfc0f0fa0000000"],[21.6,139,"0080000701000001fffff7f0fe7e8000000"],[24.0,137,"0000002e00000001ffffdfc3ffffa000000"],[26.4,134,"0000003e08000003ffff7cffffff000000"],[28.8,131,"0000007e10000003ffffeffffffc00000"],[31.2,128,"000000ffe0000007fddfffffffe20000"],[33.6,125,"000003ffe000000fc01fffffff000000"],[36.0,121,"00000fffe0000007007ffffff930000"],[38.4,118,"00001fffc00000e02fe7ffffc80000"],[40.8,114,"00003fffc0000387ffbffffec4000"],[43.2,109,"00007fff80000fae1bfffffe4000"],[45.6,105,"0000ffffe0000f7bcffffff8000"],[48.0,100,"0001ffff20007fffffffffc00"],[50.4,96,"0001ffff0000fffffffff800"],[52.8,91,"0007ffbe001dffffffffc40"],[55.2,86,"000ffef80020ffffffe0c0"],[57.6,80,"003fe1c00117fffffe10"],[60.0,75,"1effc60001affffffd0"],[62.4,69,"1fffa4400dfffffff0"],[64.8,64,"3fff31883fffffff"],[67.2,58,"7ffffffe0800000"],[69.6,52,"3de91e0407ffd"],[72.0,46,"01f8f0007e40"],[74.4,40,"0203c02300"],[76.8,34,"007e20000"],[79.2,28,"0179040"],[81.6,22,"07c000"],[84.0,16,"0000"],[86.4,9,"000"],[88.8,3,"0"]]}
   $$('[data-globe]').forEach(function (el) {
     var cv = $('canvas', el), ctx = cv.getContext('2d')
+    el.classList.add('is-live') // until now (or with no JavaScript) the branch links show as a plain list
     var D = Math.PI / 180, TILT = 10 * D, ST = Math.sin(TILT), CT = Math.cos(TILT), SPIN = 3400
     var pin = (el.dataset.pin || '0,0').split(',').map(function (v) { return +v * D })
     var cols = [0, 1].map(function (c) { return { cap: $('[data-globe-cap][data-col="' + c + '"]', el), links: $$('[data-globe-br][data-col="' + c + '"]', el) } })
@@ -635,7 +640,7 @@
       var gap = Math.max(18, Math.min(56, W * 0.07))
       cols.forEach(function (c, ci) {
         if (!c.links.length) return
-        var ch = c.links[0].offsetHeight, capH = c.cap ? c.cap.offsetHeight + 6 : 0, step = ch + 6
+        var ch = c.links[0].offsetHeight, capH = c.cap ? c.cap.offsetHeight + 6 : 0, step = Math.max(ch, 44) + 8 // 44px tap areas, 8px apart
         var colH = capH + c.links.length * step - 6
         var cw = Math.max.apply(null, c.links.map(function (a) { return a.offsetWidth }))
         var x0 = ci ? ppx - gap - cw : ppx + gap
